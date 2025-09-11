@@ -18,11 +18,11 @@
       devShells = forEachSupportedSystem (pkgs: {
         default = pkgs.mkShell {
           buildInputs = with pkgs; [
+            biome
             nodejs_22
             pnpm
-            vtsls
             tailwindcss-language-server
-            biome
+            vtsls
           ];
         };
       });
