@@ -5,7 +5,7 @@
 - `docs/requirements.md` に要件を定義した
 - `docs/backend.md` にバックエンドの設計を記載した
 - `docs/test.md` にテストの設計を記載した
-- `docs/usecases.tsv` に想定されるページ構成とユースケースを定義した
+- `docs/usecases/${domain}/${usecase}.tsv` にユースケースごとのテストケースを定義した
 
 ## タスク
 

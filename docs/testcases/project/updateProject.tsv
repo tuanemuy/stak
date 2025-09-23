@@ -1,0 +1,21 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+プロジェクトの基本情報を正常に更新する	projectId: "proj123", updateData: {name: "Updated Name", description: "Updated Desc"}	更新結果（成功）、更新されたプロジェクト情報	指定したプロジェクトが存在し、更新権限がある	正常系	未実装
+プロジェクト名のみを更新	projectId: "proj123", updateData: {name: "New Name"}	更新結果（成功）、名前のみ更新されたプロジェクト情報	指定したプロジェクトが存在し、更新権限がある	正常系	未実装
+プロジェクト説明のみを更新	projectId: "proj123", updateData: {description: "New Description"}	更新結果（成功）、説明のみ更新されたプロジェクト情報	指定したプロジェクトが存在し、更新権限がある	正常系	未実装
+プロジェクトステータスを更新	projectId: "proj123", updateData: {status: "published"}	更新結果（成功）、ステータス更新されたプロジェクト情報	指定したプロジェクトが存在し、更新権限がある	正常系	未実装
+説明を空文字に更新	projectId: "proj123", updateData: {description: ""}	更新結果（成功）、説明が空のプロジェクト情報	指定したプロジェクトが存在し、更新権限がある	正常系	未実装
+特殊文字を含む名前に更新	projectId: "proj123", updateData: {name: "Project-2024_v2.0"}	更新結果（成功）、特殊文字含む名前のプロジェクト情報	指定したプロジェクトが存在し、更新権限がある	正常系	未実装
+日本語名に更新	projectId: "proj123", updateData: {name: "私のプロジェクト"}	更新結果（成功）、日本語名のプロジェクト情報	指定したプロジェクトが存在し、更新権限がある	正常系	未実装
+最小文字数の名前に更新	projectId: "proj123", updateData: {name: "A"}	更新結果（成功）、最小長の名前	指定したプロジェクトが存在し、更新権限がある	境界値	未実装
+最大文字数の名前に更新	projectId: "proj123", updateData: {name: "A" * 100}	更新結果（成功）、最大長の名前	指定したプロジェクトが存在し、更新権限がある	境界値	未実装
+最大文字数の説明に更新	projectId: "proj123", updateData: {description: "A" * 1000}	更新結果（成功）、最大長の説明	指定したプロジェクトが存在し、更新権限がある	境界値	未実装
+存在しないプロジェクトの更新を試行	projectId: "nonexistent", updateData: {name: "New Name"}	プロジェクト不存在エラー（404）	指定したプロジェクトが存在しない	異常系	未実装
+名前を空文字に更新	projectId: "proj123", updateData: {name: ""}	バリデーションエラー	指定したプロジェクトが存在する	異常系	未実装
+名前が最大長を超過	projectId: "proj123", updateData: {name: "A" * 200}	バリデーションエラー	指定したプロジェクトが存在する	異常系	未実装
+説明が最大長を超過	projectId: "proj123", updateData: {description: "A" * 2000}	バリデーションエラー	指定したプロジェクトが存在する	異常系	未実装
+不正なステータスに更新	projectId: "proj123", updateData: {status: "invalid_status"}	バリデーションエラー	指定したプロジェクトが存在する	異常系	未実装
+空の更新データ	projectId: "proj123", updateData: {}	バリデーションエラーまたは更新なし	指定したプロジェクトが存在する	異常系	未実装
+未ログイン状態でのアクセス	projectId: "proj123", updateData: {name: "New Name"}	認証エラー（401）	ユーザーが未ログイン	異常系	未実装
+他のユーザーのプロジェクト更新を試行	projectId: "otherUserProj", updateData: {name: "New Name"}	認可エラー（403）またはアクセス制限	他のユーザーのプロジェクトを指定	異常系	未実装
+更新日時の正確な記録	projectId: "proj123", updateData: {name: "New Name"}	更新結果と正確な更新日時	指定したプロジェクトが存在し、更新権限がある	正常系	未実装
+同時更新時の競合制御	projectId: "proj123", updateData: {name: "Name1"} / {name: "Name2"}	適切な競合制御（楽観的ロック等）	複数ユーザーが同時に更新を試行	正常系	未実装

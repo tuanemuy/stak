@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な初期プロフィール作成	userId: "new-user-id", defaultSettings: { theme: "light", language: "en" }	プロフィール情報作成成功	新規作成されたユーザーIDが存在する	正常系	未実装
+存在しないユーザーIDでのプロフィール作成	userId: "nonexistent-user-id", defaultSettings: { theme: "light", language: "en" }	エラー（ユーザー未発見）	該当ユーザーが存在しない	異常系	未実装
+空のユーザーIDでのプロフィール作成	userId: "", defaultSettings: { theme: "light", language: "en" }	バリデーションエラー	なし	異常系	未実装
+無効なユーザーIDフォーマットでのプロフィール作成	userId: "invalid-uuid", defaultSettings: { theme: "light", language: "en" }	バリデーションエラー	なし	異常系	未実装
+デフォルト設定なしでのプロフィール作成	userId: "new-user-id", defaultSettings: null	システムデフォルト設定でプロフィール作成	新規作成されたユーザーIDが存在する	正常系	未実装
+既存プロフィールがあるユーザーでの再作成	userId: "existing-profile-user-id", defaultSettings: { theme: "dark", language: "ja" }	エラー（プロフィール既存）	既にプロフィールが存在するユーザー	異常系	未実装
+無効なテーマ設定でのプロフィール作成	userId: "new-user-id", defaultSettings: { theme: "invalid-theme", language: "en" }	バリデーションエラー	なし	異常系	未実装
+無効な言語設定でのプロフィール作成	userId: "new-user-id", defaultSettings: { theme: "light", language: "invalid-lang" }	バリデーションエラー	なし	異常系	未実装
+カスタム設定でのプロフィール作成	userId: "new-user-id", defaultSettings: { theme: "dark", language: "ja", notifications: false }	カスタム設定でプロフィール作成成功	新規作成されたユーザーIDが存在する	正常系	未実装
+削除されたユーザーでのプロフィール作成	userId: "deleted-user-id", defaultSettings: { theme: "light", language: "en" }	エラー（ユーザー削除済み）	削除されたユーザーIDが存在する	異常系	未実装

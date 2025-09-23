@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なユーザー作成記録	userId: "new-user-id", timestamp: "2024-01-01T10:00:00Z", ipAddress: "192.168.1.1"	記録成功	新規作成されたユーザーIDが存在する	正常系	未実装
+存在しないユーザーIDでの作成記録	userId: "nonexistent-user-id", timestamp: "2024-01-01T10:00:00Z", ipAddress: "192.168.1.1"	エラー（ユーザー未発見）	該当ユーザーが存在しない	異常系	未実装
+無効なタイムスタンプでの作成記録	userId: "new-user-id", timestamp: "invalid-timestamp", ipAddress: "192.168.1.1"	バリデーションエラー	なし	異常系	未実装
+無効なIPアドレスでの作成記録	userId: "new-user-id", timestamp: "2024-01-01T10:00:00Z", ipAddress: "invalid-ip"	バリデーションエラー	なし	異常系	未実装
+空のユーザーIDでの作成記録	userId: "", timestamp: "2024-01-01T10:00:00Z", ipAddress: "192.168.1.1"	バリデーションエラー	なし	異常系	未実装
+IPv6アドレスでの作成記録	userId: "new-user-id", timestamp: "2024-01-01T10:00:00Z", ipAddress: "2001:0db8:85a3::8a2e:0370:7334"	記録成功	新規作成されたユーザーIDが存在する	正常系	未実装
+プライベートIPアドレスでの作成記録	userId: "new-user-id", timestamp: "2024-01-01T10:00:00Z", ipAddress: "10.0.0.1"	記録成功	新規作成されたユーザーIDが存在する	正常系	未実装
+重複したユーザー作成記録	userId: "new-user-id", timestamp: "2024-01-01T10:00:00Z", ipAddress: "192.168.1.1" (複数回)	最初は成功、2回目以降はエラー	新規作成されたユーザーIDが存在する	異常系	未実装
+未来のタイムスタンプでの作成記録	userId: "new-user-id", timestamp: "2030-01-01T10:00:00Z", ipAddress: "192.168.1.1"	バリデーションエラー	なし	異常系	未実装
+過去すぎるタイムスタンプでの作成記録	userId: "new-user-id", timestamp: "1990-01-01T10:00:00Z", ipAddress: "192.168.1.1"	バリデーションエラー	なし	異常系	未実装

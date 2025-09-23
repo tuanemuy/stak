@@ -1,0 +1,4 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+プロジェクトの設定を更新する	projectId: "proj123", settings: {theme: "dark", language: "ja"}	更新結果（成功）	プロジェクトが存在し、設定権限がある	正常系	未実装
+存在しないプロジェクトの設定更新	projectId: "nonexistent", settings: {theme: "dark"}	プロジェクト不存在エラー	指定したプロジェクトが存在しない	異常系	未実装
+設定権限のないユーザーが設定更新を試行	projectId: "proj123", settings: {theme: "dark"}	認可エラー（403）	ユーザーに設定権限がない	異常系	未実装

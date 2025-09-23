@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なユーザー登録	email: "newuser@example.com", password: "validPassword123", name: "New User"	ユーザーID、登録成功メッセージ	該当メールアドレスのアカウントが存在しない	正常系	未実装
+既存メールアドレスでの登録	email: "existing@example.com", password: "validPassword123", name: "Duplicate User"	エラー（メールアドレス重複）	該当メールアドレスのアカウントが既に存在する	異常系	未実装
+無効なメールフォーマットでの登録	email: "invalid-email-format", password: "validPassword123", name: "Invalid User"	バリデーションエラー	なし	異常系	未実装
+空のメールアドレスでの登録	email: "", password: "validPassword123", name: "Empty Email User"	バリデーションエラー	なし	異常系	未実装
+短すぎるパスワードでの登録	email: "shortpass@example.com", password: "123", name: "Short Pass User"	バリデーションエラー	なし	異常系	未実装
+長すぎるパスワードでの登録	email: "longpass@example.com", password: "very_long_password_over_limit_characters_...", name: "Long Pass User"	バリデーションエラー	なし	異常系	未実装
+空の名前での登録	email: "noname@example.com", password: "validPassword123", name: ""	バリデーションエラー	なし	異常系	未実装
+長すぎる名前での登録	email: "longname@example.com", password: "validPassword123", name: "very_long_name_over_limit_characters_..."	バリデーションエラー	なし	異常系	未実装
+特殊文字を含む名前での登録	email: "special@example.com", password: "validPassword123", name: "Special@Name#123"	登録成功または適切なバリデーションエラー	なし	境界値	未実装
+大文字小文字混在メールアドレスでの登録	email: "MiXeD@ExAmPlE.CoM", password: "validPassword123", name: "Mixed Case User"	登録成功、正規化されたメールアドレス	なし	正常系	未実装

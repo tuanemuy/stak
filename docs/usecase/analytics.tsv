@@ -1,0 +1,20 @@
+ユースケース名	入力	出力	対象パス	説明	実装ステータス
+analyzeUserBehavior	プロジェクトID、期間	行動分析データ	/projects/:id	ユーザー行動の分析（ページ遷移、滞在時間等）	未実装
+linkAnalytics	プロジェクトID、アナリティクス設定	連携結果	/projects/:id	Google Analytics等の連携設定	未実装
+updateSEOSettings	プロジェクトID、SEO設定	更新結果	/projects/:id	SEOメタデータの更新	未実装
+generateSEOReport	プロジェクトID	SEOレポート	/projects/:id	SEO最適化レポートの生成	未実装
+generateSEOInsights	プロジェクトID	インサイトデータ	/projects/:id	SEOインサイトの生成	未実装
+optimizeMetadata	プロジェクトID、メタデータ	最適化結果	/projects/:id	メタデータの最適化	未実装
+generateSitemap	プロジェクトID	サイトマップXML	/projects/:id	サイトマップの自動生成	未実装
+setupStructuredData	プロジェクトID、構造化データ	設定結果	/projects/:id	構造化データの設定	未実装
+configureGoogleAnalytics	プロジェクトID、GA設定	設定結果	/projects/:id	Google Analyticsの設定	未実装
+setupGoogleSearchConsole	プロジェクトID、GSC設定	設定結果	/projects/:id	Google Search Consoleの設定	未実装
+connectGooglePageSpeed	プロジェクトID、PageSpeed設定	設定結果	/projects/:id	Google PageSpeedの連携	未実装
+configureHeatmapTracking	プロジェクトID、ヒートマップ設定	設定結果	/projects/:id	ヒートマップトラッキングの設定	未実装
+integrateThirdPartyTools	プロジェクトID、ツール設定	連携結果	/projects/:id	サードパーティ分析ツールの連携	未実装
+monitorPagePerformance	プロジェクトID	パフォーマンスデータ	/projects/:id	ページパフォーマンスの監視	未実装
+trackVisitorStats	プロジェクトID、期間	訪問者統計	/projects/:id	訪問者統計の追跡	未実装
+trackConversions	プロジェクトID、コンバージョン設定	コンバージョンデータ	/projects/:id	コンバージョンの追跡	未実装
+generateTrafficReport	プロジェクトID、期間	トラフィックレポート	/projects/:id	トラフィックレポートの生成	未実装
+setupAnalytics	プロジェクトID、分析設定	設定結果	/projects/:id	アナリティクス全般の設定	未実装
+manageSEO	プロジェクトID、SEO管理設定	管理結果	/projects/:id	SEO設定の管理	未実装

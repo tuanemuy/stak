@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なページ構造の検証	{pageContent: {components: [{type: "header", props: {...}}, {type: "content", props: {...}}]}}	{success: true, data: {isValid: true, warnings: []}}	正しい構造のページコンテンツ	正常系	未実装
+無効なコンポーネント構造の検証	{pageContent: {components: [{invalid: "structure"}]}}	{success: true, data: {isValid: false, errors: ["Invalid component structure"]}}	不正な構造のコンポーネントを含む	異常系	未実装
+存在しないコンポーネントタイプ	{pageContent: {components: [{type: "non-existent-component", props: {...}}]}}	{success: true, data: {isValid: false, errors: ["Unknown component type: non-existent-component"]}}	未定義のコンポーネントタイプを含む	異常系	未実装
+必須プロパティが不足したコンポーネント	{pageContent: {components: [{type: "button", props: {}}]}}	{success: true, data: {isValid: false, errors: ["Missing required property: text"]}}	必須プロパティが欠如している	異常系	未実装
+無効なプロパティ値を持つコンポーネント	{pageContent: {components: [{type: "image", props: {src: "invalid-url"}}]}}	{success: true, data: {isValid: false, errors: ["Invalid URL format for src property"]}}	プロパティの値が不正	異常系	未実装
+ネストしたコンポーネント構造の検証	{pageContent: {components: [{type: "container", children: [{type: "text", props: {...}}]}]}}	{success: true, data: {isValid: true, warnings: []}}	正しくネストされたコンポーネント	正常系	未実装
+循環参照を含む構造	{pageContent: {components: [{type: "container", children: [circular-reference]}]}}	{success: true, data: {isValid: false, errors: ["Circular reference detected"]}}	コンポーネント間で循環参照が発生	異常系	未実装
+空のページコンテンツ	{pageContent: {}}	{success: true, data: {isValid: true, warnings: ["Page content is empty"]}}	コンテンツが空のページ	正常系	未実装
+最大ネスト深度を超える構造	{pageContent: {components: [deeply-nested-structure]}}	{success: true, data: {isValid: false, errors: ["Maximum nesting depth exceeded"]}}	許可された最大ネスト深度を超過	境界値	未実装
+無効なJSON形式	{pageContent: "invalid-json"}	{success: false, error: "Invalid JSON format"}	JSONとしてパースできない入力	異常系	未実装

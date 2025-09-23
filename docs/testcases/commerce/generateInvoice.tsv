@@ -1,0 +1,13 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な請求書生成（個人顧客）	orderId: "order_001"	{"success": true, "invoiceId": "inv_123", "pdfUrl": "https://example.com/invoice/inv_123.pdf", "invoiceNumber": "INV-2024-001"}	完了済みの注文が存在する	正常系	未実装
+正常な請求書生成（法人顧客）	orderId: "order_002", customerType: "business"	{"success": true, "invoiceId": "inv_456", "pdfUrl": "https://example.com/invoice/inv_456.pdf", "invoiceNumber": "INV-2024-002", "vatIncluded": true}	法人顧客の完了済み注文が存在する	正常系	未実装
+税金詳細付き請求書生成	orderId: "order_003"	{"success": true, "invoiceId": "inv_789", "pdfUrl": "https://example.com/invoice/inv_789.pdf", "taxBreakdown": {"subtotal": 2700, "tax": 270, "total": 2970}}	税金計算が必要な注文が存在する	正常系	未実装
+割引適用済み請求書生成	orderId: "order_004"	{"success": true, "invoiceId": "inv_101", "pdfUrl": "https://example.com/invoice/inv_101.pdf", "discountApplied": {"code": "SAVE20", "amount": 400}}	割引適用済みの注文が存在する	正常系	未実装
+複数アイテムの請求書生成	orderId: "order_005"	{"success": true, "invoiceId": "inv_202", "pdfUrl": "https://example.com/invoice/inv_202.pdf", "itemCount": 5, "totalAmount": 15200}	複数アイテムの注文が存在する	正常系	未実装
+既に請求書が生成済みの注文	orderId: "order_invoiced"	{"success": true, "invoiceId": "inv_existing", "pdfUrl": "https://example.com/invoice/inv_existing.pdf", "alreadyGenerated": true}	既に請求書が生成済みの注文が存在する	正常系	未実装
+存在しない注文IDでの生成	orderId: "order_nonexistent"	エラーメッセージ: "指定された注文が見つかりません"	該当注文が存在しない	異常系	未実装
+未完了注文での請求書生成	orderId: "order_pending"	エラーメッセージ: "未完了の注文には請求書を生成できません"	決済処理中の注文が存在する	異常系	未実装
+キャンセル済み注文での請求書生成	orderId: "order_cancelled"	エラーメッセージ: "キャンセル済みの注文には請求書を生成できません"	キャンセル済みの注文が存在する	異常系	未実装
+返金済み注文での請求書生成	orderId: "order_refunded"	{"success": true, "invoiceId": "inv_303", "pdfUrl": "https://example.com/invoice/inv_303.pdf", "refundNote": "この注文は返金済みです"}	全額返金済みの注文が存在する	正常系	未実装
+顧客情報不足での請求書生成	orderId: "order_incomplete"	エラーメッセージ: "請求書生成に必要な顧客情報が不足しています"	顧客情報が不完全な注文が存在する	異常系	未実装
+PDF生成エラーでの処理	orderId: "order_006"	{"success": false, "error": "pdf_generation_failed", "message": "PDFの生成に失敗しました", "retryable": true}	PDF生成システムでエラーが発生	異常系	未実装

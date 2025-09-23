@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なライブプレビューの生成	{templateId: "temp-uuid", userId: "user-uuid"}	{success: true, data: {previewUrl: "https://preview.example.com/temp-uuid", expiresAt: Date}}	テンプレートが存在し、ユーザーがアクセス権限を持つ	正常系	未実装
+存在しないテンプレートのプレビュー生成	{templateId: "non-existent-uuid", userId: "user-uuid"}	{success: false, error: "Template not found"}	指定されたテンプレートIDが存在しない	異常系	未実装
+権限のないテンプレートのプレビュー生成	{templateId: "private-temp-uuid", userId: "unauthorized-user"}	{success: false, error: "Access denied"}	プライベートテンプレートのライブプレビュー生成	異常系	未実装
+カスタムデータでのプレビュー生成	{templateId: "temp-uuid", userId: "user-uuid", customData: {siteName: "Demo Site", logo: "demo-logo.png"}}	{success: true, data: {previewUrl: "https://preview.example.com/custom-uuid", customDataApplied: true}}	カスタムデータを適用したライブプレビュー	正常系	未実装
+レスポンシブプレビューの生成	{templateId: "temp-uuid", userId: "user-uuid", viewport: "mobile"}	{success: true, data: {previewUrl: "https://preview.example.com/mobile-uuid", viewport: "mobile"}}	モバイルビューポート用のライブプレビュー	正常系	未実装
+有効期限付きプレビューの生成	{templateId: "temp-uuid", userId: "user-uuid", expiresIn: 24}	{success: true, data: {previewUrl: "https://preview.example.com/temp-uuid", expiresAt: Date, validFor: "24 hours"}}	24時間後に失効するライブプレビュー	正常系	未実装
+既存のプレビューがある場合	{templateId: "temp-with-existing-preview", userId: "user-uuid"}	{success: true, data: {previewUrl: "https://preview.example.com/existing-uuid", isExisting: true, createdAt: Date}}	既に生成済みのプレビューを再利用	正常系	未実装
+インタラクティブ要素を含むプレビュー	{templateId: "interactive-temp-uuid", userId: "user-uuid", enableInteractivity: true}	{success: true, data: {previewUrl: "https://preview.example.com/interactive-uuid", hasInteractivity: true}}	フォームやボタンが動作するプレビュー	正常系	未実装
+大きなテンプレートのプレビュー生成	{templateId: "large-temp-uuid", userId: "user-uuid"}	{success: true, data: {previewUrl: "https://preview.example.com/large-uuid", generationTime: 15000}}	多数のページやアセットを含む大きなテンプレート	境界値	未実装
+プレビュー生成のタイムアウト	{templateId: "complex-temp-uuid", userId: "user-uuid"}	{success: false, error: "Preview generation timeout"}	生成に時間がかかりすぎる複雑なテンプレート	境界値	未実装

@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な設定更新	設定データ: {category: "security", settings: {twoFactorAuth: true}}	更新成功、新しい設定値	管理者権限を持つ	正常系	未実装
+複数設定の同時更新	設定データ: {category: "email", settings: {smtp: "smtp.example.com", port: 587}}	更新成功、新しい設定値	管理者権限を持つ	正常系	未実装
+メンテナンスモードの有効化	設定データ: {category: "system", settings: {maintenanceMode: true}}	更新成功、メンテナンスモード有効	管理者権限を持つ	正常系	未実装
+APIレート制限の更新	設定データ: {category: "api", settings: {rateLimit: 1000}}	更新成功、新しいレート制限値	管理者権限を持つ	正常系	未実装
+権限不足での更新	設定データ: {category: "security", settings: {twoFactorAuth: false}}	権限エラーメッセージ	一般ユーザー権限のみ	異常系	未実装
+無効な設定値	設定データ: {category: "api", settings: {rateLimit: -1}}	バリデーションエラー	管理者権限を持つ	異常系	未実装
+存在しないカテゴリへの更新	設定データ: {category: "invalid", settings: {}}	エラーメッセージ	管理者権限を持つ	異常系	未実装
+必須項目の欠落	設定データ: {category: "email", settings: {smtp: ""}}	バリデーションエラー	管理者権限を持つ	異常系	未実装
+設定値の型エラー	設定データ: {category: "api", settings: {rateLimit: "not-a-number"}}	バリデーションエラー	管理者権限を持つ	異常系	未実装
+設定のロールバック	設定データ: {category: "system", settings: {rollback: true}}	以前の設定値に復元	管理者権限、バックアップ存在	境界値	未実装

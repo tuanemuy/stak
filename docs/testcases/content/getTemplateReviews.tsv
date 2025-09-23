@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なテンプレートレビュー一覧の取得	{templateId: "temp-uuid", userId: "user-uuid"}	{success: true, data: {reviews: [{id: "review1", rating: 4, title: "Great", author: "User1", submittedAt: Date}, ...], averageRating: 4.2, count: 15}}	テンプレートが存在し、複数のレビューがある	正常系	未実装
+存在しないテンプレートのレビュー取得	{templateId: "non-existent-uuid", userId: "user-uuid"}	{success: false, error: "Template not found"}	指定されたテンプレートIDが存在しない	異常系	未実装
+レビューが存在しないテンプレート	{templateId: "no-reviews-temp-uuid", userId: "user-uuid"}	{success: true, data: {reviews: [], averageRating: 0, count: 0}}	レビューが投稿されていないテンプレート	正常系	未実装
+ページネーション付きレビュー取得	{templateId: "temp-uuid", userId: "user-uuid", pagination: {page: 2, limit: 10}}	{success: true, data: {reviews: [...], count: 50, currentPage: 2, totalPages: 5}}	多数のレビューがある場合の2ページ目	正常系	未実装
+評価フィルター付きレビュー取得	{templateId: "temp-uuid", userId: "user-uuid", filter: {rating: 5}}	{success: true, data: {reviews: [...5-star reviews...], count: 8}}	5つ星のレビューのみをフィルタリング	正常系	未実装
+ソート順指定でのレビュー取得	{templateId: "temp-uuid", userId: "user-uuid", sortBy: "helpful", sortOrder: "desc"}	{success: true, data: {reviews: [...sorted by helpfulness...], count: 15}}	有用性の高い順でソート	正常系	未実装
+詳細情報を含むレビュー取得	{templateId: "temp-uuid", userId: "user-uuid", includeDetails: true}	{success: true, data: {reviews: [...with user info, images, votes...], count: 15}}	投稿者情報や画像、投票数も含む	正常系	未実装
+認証済みユーザーのレビューのみ	{templateId: "temp-uuid", userId: "user-uuid", filter: {verifiedOnly: true}}	{success: true, data: {reviews: [...verified users only...], count: 8}}	認証済みユーザーのレビューのみを表示	正常系	未実装
+最新レビューのみ取得	{templateId: "temp-uuid", userId: "user-uuid", filter: {recentOnly: true, days: 30}}	{success: true, data: {reviews: [...last 30 days...], count: 5}}	過去30日以内のレビューのみ	正常系	未実装
+自分のレビューを含む取得	{templateId: "temp-uuid", userId: "user-uuid", includeOwnReview: true}	{success: true, data: {reviews: [...], ownReview: {id: "my-review", rating: 4, ...}, count: 15}}	自分が投稿したレビューも別途取得	正常系	未実装

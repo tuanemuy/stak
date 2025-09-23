@@ -1,0 +1,24 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な未返信レビュー取得	{sellerId: "seller-uuid"}	{success: true, data: {pendingReviews: [{id: "review1", itemId: "item1", itemTitle: "Button Component", userId: "user1", rating: 4, comment: "Good component but needs improvement", createdAt: "2025-09-20T10:00:00Z", daysSincePosted: 3}, ...], totalCount: 8, averageRating: 4.2}}	販売者のアイテムに未返信レビューが存在する	正常系	未実装
+アイテム別未返信レビュー取得	{sellerId: "seller-uuid", itemId: "item-uuid"}	{success: true, data: {pendingReviews: [...item specific reviews...], totalCount: 3, itemId: "item-uuid", itemTitle: "Button Component"}}	指定アイテムに未返信レビューが存在する	正常系	未実装
+優先度順レビュー取得	{sellerId: "seller-uuid", sortBy: "priority", order: "desc"}	{success: true, data: {pendingReviews: [...high priority first...], totalCount: 8, sortBy: "priority", order: "desc"}}	異なる優先度のレビューが存在する	正常系	未実装
+日付順レビュー取得	{sellerId: "seller-uuid", sortBy: "createdAt", order: "desc"}	{success: true, data: {pendingReviews: [...newest first...], totalCount: 8, sortBy: "createdAt", order: "desc"}}	異なる投稿日のレビューが存在する	正常系	未実装
+評価別フィルタ取得	{sellerId: "seller-uuid", rating: 3}	{success: true, data: {pendingReviews: [...3 star reviews...], totalCount: 2, filteredRating: 3}}	3つ星評価のレビューが存在する	正常系	未実装
+期間フィルタ取得	{sellerId: "seller-uuid", period: "week"}	{success: true, data: {pendingReviews: [...last week reviews...], totalCount: 5, period: "week"}}	過去1週間の未返信レビューが存在する	正常系	未実装
+緊急対応レビュー取得	{sellerId: "seller-uuid", urgent: true}	{success: true, data: {pendingReviews: [...urgent reviews...], totalCount: 2, urgentCount: 2, reasons: ["low_rating", "complaint"]}}	緊急対応が必要なレビューが存在する	正常系	未実装
+ページネーション付き取得	{sellerId: "seller-uuid", pagination: {page: 1, limit: 5}}	{success: true, data: {pendingReviews: [...first 5 reviews...], totalCount: 8, page: 1, limit: 5, hasMore: true}}	多数の未返信レビューが存在する	正常系	未実装
+詳細情報付き取得	{sellerId: "seller-uuid", includeDetails: true}	{success: true, data: {pendingReviews: [{...review..., user: {name: "John D.", purchaseDate: "2025-09-15T00:00:00Z", totalReviews: 15}, item: {totalReviews: 45, averageRating: 4.3}}, ...], totalCount: 8}}	レビュアーとアイテムの詳細情報が存在する	正常系	未実装
+統計情報付き取得	{sellerId: "seller-uuid", includeStats: true}	{success: true, data: {pendingReviews: [...], totalCount: 8, statistics: {averageResponseTime: "2.5 days", responseRate: 85.5, ratingDistribution: {5: 2, 4: 3, 3: 2, 2: 1, 1: 0}}}}	レビュー統計情報が集計されている	正常系	未実装
+検索機能付き取得	{sellerId: "seller-uuid", search: "improvement"}	{success: true, data: {pendingReviews: [...matching improvement...], totalCount: 2, searchQuery: "improvement"}}	検索キーワードに一致するレビューが存在する	正常系	未実装
+カテゴリ別レビュー取得	{sellerId: "seller-uuid", category: "UI Components"}	{success: true, data: {pendingReviews: [...UI Components reviews...], totalCount: 5, filteredCategory: "UI Components"}}	指定カテゴリのアイテムレビューが存在する	正常系	未実装
+言語別レビュー取得	{sellerId: "seller-uuid", language: "en"}	{success: true, data: {pendingReviews: [...english reviews...], totalCount: 6, language: "en"}}	英語のレビューが存在する	正常系	未実装
+未返信レビューなし	{sellerId: "responsive-seller-uuid"}	{success: true, data: {pendingReviews: [], totalCount: 0, message: "All reviews have been responded to"}}	すべてのレビューに返信済みの販売者	正常系	未実装
+レビューが存在しない	{sellerId: "new-seller-uuid"}	{success: true, data: {pendingReviews: [], totalCount: 0, message: "No reviews found for your items"}}	レビューがない新規販売者	正常系	未実装
+存在しない販売者	{sellerId: "non-existent-uuid"}	{success: false, error: "Seller not found"}	指定された販売者IDが存在しない	異常系	未実装
+無効な販売者ID	{sellerId: "invalid-uuid"}	{success: false, error: "Invalid seller ID"}	無効な販売者IDを指定	異常系	未実装
+無効なアイテムID	{sellerId: "seller-uuid", itemId: "invalid-uuid"}	{success: false, error: "Invalid item ID"}	無効なアイテムIDを指定	異常系	未実装
+存在しないアイテム	{sellerId: "seller-uuid", itemId: "non-existent-uuid"}	{success: false, error: "Item not found"}	存在しないアイテムIDを指定	異常系	未実装
+無効な評価値	{sellerId: "seller-uuid", rating: 6}	{success: false, error: "Invalid rating value. Must be between 1 and 5"}	5を超える評価値を指定	異常系	未実装
+無効な期間指定	{sellerId: "seller-uuid", period: "invalid"}	{success: false, error: "Invalid period specified"}	存在しない期間パラメータを指定	異常系	未実装
+無効なソート条件	{sellerId: "seller-uuid", sortBy: "invalid"}	{success: false, error: "Invalid sort field"}	存在しないソートフィールドを指定	異常系	未実装
+アクセス権限なし	{sellerId: "other-seller-uuid", requestUserId: "unauthorized-user"}	{success: false, error: "Access denied: You can only view your own pending reviews"}	他の販売者の未返信レビューを要求	異常系	未実装

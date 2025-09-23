@@ -1,0 +1,16 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な一括通知の送信	userIds: ["user1", "user2", "user3"], content: "System announcement"	送信成功レスポンス	有効なユーザーIDリストと通知内容	正常系	未実装
+空のユーザーIDリストでの一括通知送信	userIds: [], content: "Announcement"	バリデーションエラー	なし	異常系	未実装
+一部存在しないユーザーIDを含む一括通知送信	userIds: ["user1", "nonexistent-user", "user3"], content: "Announcement"	部分成功レスポンス（失敗ユーザー含む）	一部のユーザーIDが存在しない	正常系	未実装
+無効なユーザーIDフォーマットを含む一括通知送信	userIds: ["user1", "invalid-format", "user3"], content: "Announcement"	部分成功レスポンス（失敗ユーザー含む）	無効なユーザーIDフォーマットが含まれる	異常系	未実装
+削除されたユーザーを含む一括通知送信	userIds: ["user1", "deleted-user", "user3"], content: "Announcement"	部分成功レスポンス（失敗ユーザー含む）	削除されたユーザーIDが含まれる	正常系	未実装
+BANされたユーザーを含む一括通知送信	userIds: ["user1", "banned-user", "user3"], content: "Announcement"	部分成功レスポンス（失敗ユーザー含む）	BANされたユーザーIDが含まれる	正常系	未実装
+空の通知内容での一括通知送信	userIds: ["user1", "user2"], content: ""	バリデーションエラー	なし	異常系	未実装
+過度に長い通知内容での一括通知送信	userIds: ["user1", "user2"], content: "very long notification content..."	バリデーションエラー	最大長を超える通知内容	境界値	未実装
+大量ユーザーへの一括通知送信	userIds: ["user1", "user2", ... "user1000"], content: "Announcement"	大量送信成功レスポンス	1000人のユーザーへの送信	境界値	未実装
+重複ユーザーIDを含む一括通知送信	userIds: ["user1", "user2", "user1"], content: "Announcement"	重複除去送信成功レスポンス	重複するユーザーIDが含まれる	正常系	未実装
+通知無効ユーザーを含む一括通知送信	userIds: ["user1", "notification-disabled-user", "user3"], content: "Announcement"	部分成功レスポンス（スキップユーザー含む）	通知を無効にしたユーザーが含まれる	正常系	未実装
+優先度付き一括通知の送信	userIds: ["user1", "user2"], content: "Urgent announcement", priority: "high"	優先度付き送信成功レスポンス	高優先度の一括通知	正常系	未実装
+カテゴリ付き一括通知の送信	userIds: ["user1", "user2"], content: "Product update", category: "product_news"	カテゴリ付き送信成功レスポンス	特定カテゴリの一括通知	正常系	未実装
+スケジュール付き一括通知の送信	userIds: ["user1", "user2"], content: "Scheduled announcement", scheduledTime: "2024-01-01T12:00:00Z"	スケジュール送信成功レスポンス	指定時刻での一括通知送信	正常系	未実装
+通知サービス障害時の一括通知送信	userIds: ["user1", "user2"], content: "Announcement"	エラー（送信サービス障害）	通知サービスが利用不可	異常系	未実装

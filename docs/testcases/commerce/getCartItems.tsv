@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なカートアイテム取得	userId: "user_001"	{"cartItems": [{"itemId": "item_001", "name": "Premium Template", "price": 2980, "quantity": 1}, {"itemId": "item_002", "name": "Basic Component", "price": 1480, "quantity": 2}], "totalItems": 3}	カートにアイテムが追加されているユーザーが存在する	正常系	未実装
+空のカート取得	userId: "user_002"	{"cartItems": [], "totalItems": 0, "message": "カートは空です"}	カートが空のユーザーが存在する	正常系	未実装
+カート詳細情報付き取得	userId: "user_003", includeDetails: true	{"cartItems": [...], "summary": {"subtotal": 4460, "estimatedTax": 446, "total": 4906}, "availableDiscounts": ["SAVE10", "FIRST_TIME"]}	カートアイテムと税金・割引情報があるユーザーが存在する	正常系	未実装
+一部無効アイテムを含むカート取得	userId: "user_004"	{"cartItems": [{"itemId": "item_001", "price": 2980, "status": "available"}, {"itemId": "item_deleted", "status": "unavailable", "reason": "Item no longer available"}], "hasUnavailableItems": true}	有効・無効アイテムが混在するカートのユーザーが存在する	正常系	未実装
+価格変更があったアイテムを含むカート取得	userId: "user_005"	{"cartItems": [{"itemId": "item_001", "originalPrice": 2980, "currentPrice": 3480, "priceChanged": true}], "priceChanges": true, "requiresConfirmation": true}	価格変更があったアイテムがカートにあるユーザーが存在する	正常系	未実装
+大量アイテムのカート取得	userId: "user_006"	{"cartItems": [...], "totalItems": 50, "pagination": {"page": 1, "limit": 20, "hasMore": true}}	50個のアイテムがカートにあるユーザーが存在する	正常系	未実装
+存在しないユーザーIDでの取得	userId: "user_nonexistent"	エラーメッセージ: "ユーザーが見つかりません"	該当ユーザーが存在しない	異常系	未実装
+BANされたユーザーでの取得	userId: "user_banned"	エラーメッセージ: "アカウントが停止されているためカートにアクセスできません"	BANされたユーザーが存在する	異常系	未実装
+セッション期限切れでの取得	userId: "user_007", sessionExpired: true	エラーメッセージ: "セッションが期限切れです。再ログインしてください"	セッション期限切れのユーザー	異常系	未実装
+空のユーザーIDでの取得	userId: ""	バリデーションエラー: "ユーザーIDが必要です"	なし	異常系	未実装

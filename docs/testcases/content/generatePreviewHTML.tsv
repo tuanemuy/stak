@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なプレビューHTMLの生成	{pageId: "page-uuid", userId: "user-uuid"}	{success: true, data: {html: "<!DOCTYPE html>...", previewUrl: "https://preview.example.com/uuid"}}	ページが存在し、ユーザーがアクセス権限を持つ	正常系	未実装
+存在しないページのプレビュー生成	{pageId: "non-existent-uuid", userId: "user-uuid"}	{success: false, error: "Page not found"}	指定されたページIDが存在しない	異常系	未実装
+権限のないページのプレビュー生成	{pageId: "page-uuid", userId: "unauthorized-user"}	{success: false, error: "Access denied"}	他ユーザーのページのプレビュー生成を試行	異常系	未実装
+空のページコンテンツのプレビュー	{pageId: "empty-page-uuid", userId: "user-uuid"}	{success: true, data: {html: "<!DOCTYPE html><html>...</html>", previewUrl: "..."}}	コンテンツが空のページのプレビュー	正常系	未実装
+無効なコンポーネントを含むページ	{pageId: "invalid-page-uuid", userId: "user-uuid"}	{success: false, error: "Invalid page structure"}	破損したコンポーネントを含むページ	異常系	未実装
+レスポンシブプレビューの生成	{pageId: "page-uuid", userId: "user-uuid", viewport: "mobile"}	{success: true, data: {html: "...", previewUrl: "...", viewport: "mobile"}}	モバイルビューポートでのプレビュー生成	正常系	未実装
+カスタムCSSを含むプレビュー	{pageId: "page-uuid", userId: "user-uuid", includeCustomCSS: true}	{success: true, data: {html: "...<style>custom styles</style>...", previewUrl: "..."}}	カスタムCSSを適用したプレビュー	正常系	未実装
+アセット参照を含むページのプレビュー	{pageId: "page-with-assets", userId: "user-uuid"}	{success: true, data: {html: "...", previewUrl: "...", referencedAssets: [...]}}	画像やファイルを参照するページ	正常系	未実装
+プレビュー生成のタイムアウト	{pageId: "complex-page-uuid", userId: "user-uuid"}	{success: false, error: "Preview generation timeout"}	生成に時間がかかりすぎる複雑なページ	境界値	未実装
+テーマ指定でのプレビュー生成	{pageId: "page-uuid", userId: "user-uuid", theme: "dark"}	{success: true, data: {html: "...", previewUrl: "...", appliedTheme: "dark"}}	ダークテーマを適用したプレビュー	正常系	未実装

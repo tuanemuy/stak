@@ -1,0 +1,16 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なウェルカムメールの送信	userId: "valid-user-id", email: "user@example.com"	送信成功レスポンス	有効なユーザーIDとメールアドレス	正常系	未実装
+存在しないユーザーIDでのウェルカムメール送信	userId: "nonexistent-user-id", email: "user@example.com"	エラー（ユーザー未発見）	該当ユーザーが存在しない	異常系	未実装
+空のユーザーIDでのウェルカムメール送信	userId: "", email: "user@example.com"	バリデーションエラー	なし	異常系	未実装
+無効なユーザーIDフォーマットでのウェルカムメール送信	userId: "invalid-uuid-format", email: "user@example.com"	バリデーションエラー	なし	異常系	未実装
+削除されたユーザーへのウェルカムメール送信	userId: "deleted-user-id", email: "deleted-user@example.com"	エラー（ユーザー削除済み）	削除されたユーザーIDが存在する	異常系	未実装
+BANされたユーザーへのウェルカムメール送信	userId: "banned-user-id", email: "banned-user@example.com"	エラー（アカウント停止）	BANされたユーザーIDが存在する	異常系	未実装
+無効なメールアドレスでのウェルカムメール送信	userId: "valid-user-id", email: "invalid-email"	バリデーションエラー	無効なメールアドレス形式	異常系	未実装
+空のメールアドレスでのウェルカムメール送信	userId: "valid-user-id", email: ""	バリデーションエラー	なし	異常系	未実装
+ユーザーとメールアドレスが不一致でのウェルカムメール送信	userId: "valid-user-id", email: "other-user@example.com"	エラー（メールアドレス不一致）	ユーザーのメールアドレスと異なる	異常系	未実装
+既にウェルカムメール送信済みユーザーへの再送信	userId: "welcomed-user-id", email: "welcomed@example.com"	エラー（既に送信済み）	既にウェルカムメールを送信済み	異常系	未実装
+メール通知無効ユーザーへのウェルカムメール送信	userId: "email-disabled-user-id", email: "disabled@example.com"	エラー（通知無効）	メール通知を無効にしたユーザー	異常系	未実装
+特殊文字を含むユーザー名でのウェルカムメール送信	userId: "valid-user-id", email: "user@example.com", userName: "田中太郎"	送信成功レスポンス	特殊文字を含むユーザー名	正常系	未実装
+プレミアムユーザーへのウェルカムメール送信	userId: "premium-user-id", email: "premium@example.com", userType: "premium"	プレミアム用ウェルカムメール送信成功レスポンス	プレミアムユーザーが存在する	正常系	未実装
+国際化対応ウェルカムメールの送信	userId: "valid-user-id", email: "user@example.com", locale: "ja"	日本語ウェルカムメール送信成功レスポンス	日本語ロケール設定のユーザー	正常系	未実装
+メール送信サービス障害時のウェルカムメール送信	userId: "valid-user-id", email: "user@example.com"	エラー（送信サービス障害）	メール送信サービスが利用不可	異常系	未実装

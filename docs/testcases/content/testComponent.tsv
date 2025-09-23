@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なコンポーネントのテスト実行	{componentId: "comp-uuid", userId: "user-uuid", testData: {text: "Hello", color: "#ff0000"}}	{success: true, data: {testResult: "passed", renderTime: 120, outputHtml: "<button>Hello</button>"}}	コンポーネントが存在し、有効なテストデータを提供	正常系	未実装
+存在しないコンポーネントのテスト	{componentId: "non-existent-uuid", userId: "user-uuid", testData: {...}}	{success: false, error: "Component not found"}	指定されたコンポーネントIDが存在しない	異常系	未実装
+権限のないコンポーネントのテスト	{componentId: "comp-uuid", userId: "unauthorized-user", testData: {...}}	{success: false, error: "Access denied"}	他ユーザーのコンポーネントのテスト実行	異常系	未実装
+無効なテストデータ	{componentId: "comp-uuid", userId: "user-uuid", testData: {requiredProp: null}}	{success: true, data: {testResult: "failed", errors: ["Required property missing: requiredProp"]}}	必須プロパティが欠如したテストデータ	異常系	未実装
+型不一致のテストデータ	{componentId: "comp-uuid", userId: "user-uuid", testData: {count: "invalid-number"}}	{success: true, data: {testResult: "failed", errors: ["Type mismatch for property: count"]}}	プロパティの型が不一致	異常系	未実装
+制約違反のテストデータ	{componentId: "comp-uuid", userId: "user-uuid", testData: {age: -5}}	{success: true, data: {testResult: "failed", errors: ["Value out of range for property: age"]}}	プロパティの制約条件に違反	異常系	未実装
+複数テストケースの一括実行	{componentId: "comp-uuid", userId: "user-uuid", testCases: [{name: "default", data: {...}}, {name: "edge-case", data: {...}}]}	{success: true, data: {results: [{name: "default", result: "passed"}, {name: "edge-case", result: "failed"}]}}	複数のテストケースを同時実行	正常系	未実装
+レスポンシブテストの実行	{componentId: "comp-uuid", userId: "user-uuid", testData: {...}, viewports: ["mobile", "tablet", "desktop"]}	{success: true, data: {results: [{viewport: "mobile", result: "passed"}, ...]}}	異なるビューポートでのテスト	正常系	未実装
+パフォーマンステストの実行	{componentId: "comp-uuid", userId: "user-uuid", testData: {...}, performanceTest: true}	{success: true, data: {testResult: "passed", performance: {renderTime: 120, memoryUsage: 1024}}}	レンダリング性能の測定	正常系	未実装
+テスト実行のタイムアウト	{componentId: "slow-comp-uuid", userId: "user-uuid", testData: {...}}	{success: false, error: "Test execution timeout"}	処理時間が制限を超えるコンポーネント	境界値	未実装

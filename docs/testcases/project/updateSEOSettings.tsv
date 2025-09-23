@@ -1,0 +1,5 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+プロジェクトのSEOメタデータを更新する	projectId: "proj123", seoData: {title: "New Title", description: "New Desc", keywords: "web,design"}	更新結果（成功）	プロジェクトが存在し、SEO設定権限がある	正常系	未実装
+SEOメタデータの一部のみ更新	projectId: "proj123", seoData: {title: "Updated Title"}	部分更新結果（成功）	プロジェクトが存在し、SEO設定権限がある	正常系	未実装
+存在しないプロジェクトのSEO設定更新	projectId: "nonexistent", seoData: {title: "Title"}	プロジェクト不存在エラー	指定したプロジェクトが存在しない	異常系	未実装
+SEO設定権限のないユーザーが設定更新を試行	projectId: "proj123", seoData: {title: "Title"}	認可エラー（403）	ユーザーにSEO設定権限がない	異常系	未実装

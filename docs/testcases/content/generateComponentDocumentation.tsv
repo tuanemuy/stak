@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なドキュメントの自動生成	{componentId: "comp-uuid", userId: "user-uuid", options: {includeExamples: true, format: "markdown"}}	{success: true, data: {documentation: "# Button Component\n...", generatedAt: Date}}	コンポーネントが存在し、ユーザーがアクセス権限を持つ	正常系	未実装
+存在しないコンポーネントのドキュメント生成	{componentId: "non-existent-uuid", userId: "user-uuid", options: {...}}	{success: false, error: "Component not found"}	指定されたコンポーネントIDが存在しない	異常系	未実装
+権限のないコンポーネントのドキュメント生成	{componentId: "comp-uuid", userId: "unauthorized-user", options: {...}}	{success: false, error: "Access denied"}	他ユーザーのコンポーネントのドキュメント生成	異常系	未実装
+プロパティドキュメントの生成	{componentId: "comp-uuid", userId: "user-uuid", options: {sections: ["properties"], includeTypes: true}}	{success: true, data: {documentation: "## Properties\n| Name | Type | Required |\n...", generatedAt: Date}}	プロパティ一覧表の生成	正常系	未実装
+使用例を含むドキュメント生成	{componentId: "comp-uuid", userId: "user-uuid", options: {includeExamples: true, exampleCount: 3}}	{success: true, data: {documentation: "...\n## Examples\n```jsx\n<Button text=\"Click me\" />\n```", generatedAt: Date}}	コード例を含む詳細なドキュメント	正常系	未実装
+API参照ドキュメントの生成	{componentId: "comp-uuid", userId: "user-uuid", options: {format: "json", apiReference: true}}	{success: true, data: {documentation: {properties: {...}, methods: {...}, events: {...}}, format: "json"}}	JSON形式のAPI参照	正常系	未実装
+多言語ドキュメントの生成	{componentId: "comp-uuid", userId: "user-uuid", options: {language: "ja", includeTranslations: true}}	{success: true, data: {documentation: "# ボタンコンポーネント\n...", language: "ja", generatedAt: Date}}	日本語でのドキュメント生成	正常系	未実装
+カスタムテンプレート使用	{componentId: "comp-uuid", userId: "user-uuid", options: {template: "custom-template-id", customSections: [...]}}	{success: true, data: {documentation: "...", templateUsed: "custom-template-id", generatedAt: Date}}	カスタムドキュメントテンプレートを使用	正常系	未実装
+画像を含むドキュメント生成	{componentId: "comp-with-assets", userId: "user-uuid", options: {includeScreenshots: true, generatePreviews: true}}	{success: true, data: {documentation: "...\n![Preview](preview.png)", assets: ["preview.png"], generatedAt: Date}}	スクリーンショットや画像を含むドキュメント	正常系	未実装
+ドキュメント生成のタイムアウト	{componentId: "complex-comp-uuid", userId: "user-uuid", options: {includeAllSections: true}}	{success: false, error: "Documentation generation timeout"}	生成に時間がかかりすぎる複雑なコンポーネント	境界値	未実装

@@ -4,7 +4,7 @@
 
 - `docs/requirements.tsv` に要件を定義した
 - `docs/backend.md` にバックエンドの実装例を記載した
-- `docs/usecase/${domain}.md` にドメインごとにユースケースを定義した
+- `docs/usecase/${domain}.tsv` にドメインごとにユースケースを定義した
 
 ## タスク
 

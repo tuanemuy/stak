@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なコンポーネント使用状況の確認	{componentId: "comp-uuid", userId: "user-uuid"}	{success: true, data: {usages: [{pageId: "page1", pageName: "Home", usageCount: 3}, ...], totalUsages: 15}}	コンポーネントが存在し、複数のページで使用されている	正常系	未実装
+存在しないコンポーネントの使用状況確認	{componentId: "non-existent-uuid", userId: "user-uuid"}	{success: false, error: "Component not found"}	指定されたコンポーネントIDが存在しない	異常系	未実装
+権限のないコンポーネントの使用状況確認	{componentId: "comp-uuid", userId: "unauthorized-user"}	{success: false, error: "Access denied"}	他ユーザーのコンポーネントの使用状況確認	異常系	未実装
+使用されていないコンポーネント	{componentId: "unused-comp-uuid", userId: "user-uuid"}	{success: true, data: {usages: [], totalUsages: 0}}	どのページでも使用されていないコンポーネント	正常系	未実装
+削除されたページでの使用状況	{componentId: "comp-uuid", userId: "user-uuid", includeDeleted: true}	{success: true, data: {usages: [...], deletedUsages: [{pageId: "deleted-page", deletedAt: Date}]}}	削除されたページでの使用履歴も含む	正常系	未実装
+プロジェクト別の使用状況	{componentId: "comp-uuid", userId: "user-uuid", groupBy: "project"}	{success: true, data: {projectUsages: [{projectId: "proj1", projectName: "Website", usageCount: 10}, ...]}}	プロジェクト別の使用状況統計	正常系	未実装
+詳細な使用位置情報	{componentId: "comp-uuid", userId: "user-uuid", includePosition: true}	{success: true, data: {usages: [{pageId: "page1", positions: [{section: "header", index: 0}, ...]}]}}	ページ内の具体的な使用位置を含む	正常系	未実装
+日付範囲での使用状況フィルタ	{componentId: "comp-uuid", userId: "user-uuid", dateRange: {start: "2024-01-01", end: "2024-12-31"}}	{success: true, data: {usages: [...filtered by date...], totalUsages: 8}}	指定期間内での使用状況のみを取得	正常系	未実装
+依存関係のあるコンポーネント使用状況	{componentId: "parent-comp-uuid", userId: "user-uuid", includeDependents: true}	{success: true, data: {directUsages: [...], dependentUsages: [{componentId: "child-comp", usages: [...]}]}}	依存する子コンポーネントの使用状況も含む	正常系	未実装
+大量使用されているコンポーネント	{componentId: "popular-comp-uuid", userId: "user-uuid"}	{success: true, data: {usages: [...first 100...], totalUsages: 1000, hasMore: true}}	1000回以上使用されているコンポーネント	境界値	未実装

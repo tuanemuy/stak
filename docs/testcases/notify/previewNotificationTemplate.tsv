@@ -1,0 +1,16 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な通知テンプレートのプレビュー	templateId: "valid-template-id", previewData: {name: "John", email: "john@example.com"}	プレビュー成功レスポンス	有効なテンプレートIDとプレビューデータ	正常系	未実装
+存在しないテンプレートIDでの通知テンプレートプレビュー	templateId: "nonexistent-template-id", previewData: {name: "John"}	エラー（テンプレート未発見）	該当テンプレートが存在しない	異常系	未実装
+空のテンプレートIDでの通知テンプレートプレビュー	templateId: "", previewData: {name: "John"}	バリデーションエラー	なし	異常系	未実装
+無効なテンプレートIDフォーマットでの通知テンプレートプレビュー	templateId: "invalid-template-format", previewData: {name: "John"}	バリデーションエラー	なし	異常系	未実装
+削除されたテンプレートでの通知テンプレートプレビュー	templateId: "deleted-template-id", previewData: {name: "John"}	エラー（テンプレート削除済み）	削除されたテンプレートIDが存在する	異常系	未実装
+空のプレビューデータでの通知テンプレートプレビュー	templateId: "valid-template-id", previewData: {}	デフォルトプレビュー成功レスポンス	プレビューデータなし	正常系	未実装
+不足する変数でのテンプレートプレビュー	templateId: "template-with-variables", previewData: {name: "John"}	部分プレビュー成功レスポンス（未定義変数表示）	必要な変数の一部が不足	正常系	未実装
+余分な変数でのテンプレートプレビュー	templateId: "simple-template", previewData: {name: "John", extra: "value"}	プレビュー成功レスポンス（余分変数無視）	テンプレートに不要な変数が含まれる	正常系	未実装
+HTML形式テンプレートのプレビュー	templateId: "html-template-id", previewData: {title: "Welcome", name: "John"}	HTMLプレビュー成功レスポンス	HTML形式のテンプレート	正常系	未実装
+プッシュ通知テンプレートのプレビュー	templateId: "push-template-id", previewData: {title: "Alert", message: "Important"}	プッシュプレビュー成功レスポンス	プッシュ通知テンプレート	正常系	未実装
+アプリ内通知テンプレートのプレビュー	templateId: "in-app-template-id", previewData: {user: "John", action: "View"}	アプリ内プレビュー成功レスポンス	アプリ内通知テンプレート	正常系	未実装
+長い変数値でのテンプレートプレビュー	templateId: "valid-template-id", previewData: {name: "Very Long Name...", description: "Very long description..."}	長文プレビュー成功レスポンス	長い値を含む変数	境界値	未実装
+特殊文字を含む変数でのテンプレートプレビュー	templateId: "valid-template-id", previewData: {name: "田中太郎", message: "こんにちは🎉"}	特殊文字プレビュー成功レスポンス	特殊文字を含む変数値	正常系	未実装
+無効な変数値でのテンプレートプレビュー	templateId: "valid-template-id", previewData: {name: null, age: undefined}	エラー（無効な変数値）	null/undefinedを含む変数値	異常系	未実装
+権限不足での通知テンプレートプレビュー	templateId: "private-template-id", previewData: {name: "John"}, viewer: "regular-user"	権限エラー	一般ユーザーがプライベートテンプレートをプレビューしようとする	異常系	未実装

@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なプラン選択（新規ユーザー）	userId: "newuser123", planId: "premium"	{"success": true, "selectedPlan": "premium", "amount": 2980, "features": [...], "redirectUrl": "/payment"}	新規ユーザーが存在する	正常系	未実装
+無料プラン選択	userId: "newuser456", planId: "free"	{"success": true, "selectedPlan": "free", "features": [...], "redirectUrl": "/dashboard"}	新規ユーザーが存在する	正常系	未実装
+ベーシックプラン選択	userId: "newuser789", planId: "basic"	{"success": true, "selectedPlan": "basic", "amount": 1480, "features": [...], "redirectUrl": "/payment"}	新規ユーザーが存在する	正常系	未実装
+既存ユーザーの異なるプラン選択	userId: "user123", planId: "premium"	{"success": true, "selectedPlan": "premium", "currentPlan": "basic", "upgradeRequired": true}	ベーシックプランのユーザーが存在する	正常系	未実装
+既存ユーザーの同一プラン選択	userId: "user456", planId: "premium"	{"success": true, "selectedPlan": "premium", "currentPlan": "premium", "noChangeRequired": true}	プレミアムプランのユーザーが存在する	正常系	未実装
+存在しないプランIDの選択	userId: "user123", planId: "nonexistent"	エラーメッセージ: "指定されたプランが存在しません"	有効なユーザーが存在する	異常系	未実装
+存在しないユーザーIDでの選択	userId: "nonexistent", planId: "premium"	エラーメッセージ: "ユーザーが見つかりません"	該当ユーザーが存在しない	異常系	未実装
+無効なプランIDの選択	userId: "user123", planId: "inactive_plan"	エラーメッセージ: "選択されたプランは現在利用できません"	無効化されたプランが存在する	異常系	未実装
+BANされたユーザーでの選択	userId: "banned001", planId: "premium"	エラーメッセージ: "アカウントが停止されているためプランを選択できません"	BANされたユーザーが存在する	異常系	未実装
+無効なパラメータでの選択	userId: "", planId: ""	バリデーションエラー: "必須パラメータが不足しています"	なし	異常系	未実装

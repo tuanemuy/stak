@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なリセットトークンの無効化	resetToken: "valid-reset-token"	無効化成功	有効なリセットトークンが存在する	正常系	未実装
+存在しないリセットトークンの無効化	resetToken: "nonexistent-token"	エラー（トークン未発見）	該当トークンが存在しない	異常系	未実装
+既に無効化されたトークンの無効化	resetToken: "already-invalidated-token"	エラー（トークン既に無効）	既に無効化されたリセットトークンが存在する	異常系	未実装
+期限切れトークンの無効化	resetToken: "expired-token"	無効化成功（期限切れでも無効化処理）	期限切れのリセットトークンが存在する	正常系	未実装
+空のリセットトークンの無効化	resetToken: ""	バリデーションエラー	なし	異常系	未実装
+無効なトークンフォーマットの無効化	resetToken: "invalid-format-token"	バリデーションエラー	なし	異常系	未実装
+使用済みトークンの無効化	resetToken: "used-token"	エラー（トークン既に使用済み）	使用済みのリセットトークンが存在する	異常系	未実装
+長すぎるトークンの無効化	resetToken: "very_long_token_over_limit_characters_..."	バリデーションエラー	なし	異常系	未実装
+nullトークンの無効化	resetToken: null	バリデーションエラー	なし	異常系	未実装
+複数トークンの一括無効化	resetTokens: ["token1", "token2", "token3"]	一括無効化成功	複数の有効なリセットトークンが存在する	正常系	未実装

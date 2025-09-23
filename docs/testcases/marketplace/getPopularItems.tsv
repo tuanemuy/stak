@@ -1,0 +1,15 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な人気アイテム取得	{category: null, limit: 10}	{success: true, data: {items: [{id: "item1", title: "Popular Component", downloads: 5000, rating: 4.8, popularityScore: 0.95}, ...], count: 10}}	人気アイテムが存在する	正常系	未実装
+カテゴリ指定人気アイテム取得	{category: "UI Components", limit: 10}	{success: true, data: {items: [...category filtered...], count: 8, category: "UI Components"}}	UI Componentsカテゴリに人気アイテムが存在する	正常系	未実装
+ダウンロード数による人気順	{category: null, limit: 10, sortBy: "downloads"}	{success: true, data: {items: [...sorted by downloads...], count: 10, sortBy: "downloads"}}	ダウンロード数順でソートされたアイテムが返される	正常系	未実装
+評価による人気順	{category: null, limit: 10, sortBy: "rating"}	{success: true, data: {items: [...sorted by rating...], count: 10, sortBy: "rating"}}	評価順でソートされたアイテムが返される	正常系	未実装
+複合スコアによる人気順	{category: null, limit: 10, sortBy: "popularity"}	{success: true, data: {items: [...sorted by popularity score...], count: 10, sortBy: "popularity"}}	人気スコア順でソートされたアイテムが返される	正常系	未実装
+最小ダウンロード数フィルタ	{category: null, limit: 10, minDownloads: 1000}	{success: true, data: {items: [...min downloads filtered...], count: 6}}	指定された最小ダウンロード数以上のアイテムが返される	正常系	未実装
+最小評価フィルタ	{category: null, limit: 10, minRating: 4.0}	{success: true, data: {items: [...min rating filtered...], count: 7}}	指定された最小評価以上のアイテムが返される	正常系	未実装
+人気アイテムが存在しない場合	{category: "EmptyCategory", limit: 10}	{success: true, data: {items: [], count: 0, category: "EmptyCategory"}}	指定カテゴリに人気アイテムが存在しない	正常系	未実装
+無効なカテゴリ指定	{category: "NonExistentCategory", limit: 10}	{success: true, data: {items: [], count: 0, category: "NonExistentCategory"}}	存在しないカテゴリを指定	異常系	未実装
+負の制限数指定	{category: null, limit: -5}	{success: false, error: "Invalid limit value"}	負の数値を制限に指定	異常系	未実装
+制限数ゼロ指定	{category: null, limit: 0}	{success: true, data: {items: [], count: 0}}	制限数0を指定	境界値	未実装
+最大制限数超過	{category: null, limit: 1000}	{success: false, error: "Limit exceeds maximum allowed"}	制限を超える大きな数値を指定	境界値	未実装
+無効なソート条件	{category: null, limit: 10, sortBy: "invalid"}	{success: false, error: "Invalid sort criteria"}	無効なソート条件を指定	異常系	未実装
+期間指定での人気アイテム	{category: null, limit: 10, period: "month"}	{success: true, data: {items: [...monthly popular...], count: 10, period: "month"}}	指定期間内での人気アイテムが返される	正常系	未実装

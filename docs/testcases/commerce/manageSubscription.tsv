@@ -1,0 +1,9 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なサブスクリプション管理画面表示	userId: "user123"	{"subscription": {"plan": "premium", "status": "active"}, "actions": ["upgrade", "downgrade", "cancel"], "billingInfo": {...}}	アクティブなサブスクリプションが存在する	正常系	未実装
+キャンセル済みサブスクリプション管理画面表示	userId: "user456"	{"subscription": {"plan": "premium", "status": "cancelled"}, "actions": ["reactivate"], "endDate": "2024-01-31"}	キャンセル済みサブスクリプションが存在する	正常系	未実装
+無料プランユーザーの管理画面表示	userId: "user789"	{"subscription": {"plan": "free", "status": "active"}, "actions": ["upgrade"], "availablePlans": ["basic", "premium"]}	無料プランのユーザーが存在する	正常系	未実装
+試用期間中のユーザー管理画面表示	userId: "trial001"	{"subscription": {"plan": "premium", "status": "trial"}, "actions": ["convert", "cancel"], "trialEndDate": "2024-01-15"}	試用期間中のサブスクリプションが存在する	正常系	未実装
+支払い失敗状態のユーザー管理画面表示	userId: "user999"	{"subscription": {"plan": "premium", "status": "payment_failed"}, "actions": ["update_payment", "cancel"], "retryDate": "2024-01-03"}	支払い失敗状態のサブスクリプションが存在する	正常系	未実装
+存在しないユーザーIDでの管理画面表示	userId: "nonexistent"	エラーメッセージ: "ユーザーが見つかりません"	該当ユーザーが存在しない	異常系	未実装
+BANされたユーザーの管理画面表示	userId: "banned001"	エラーメッセージ: "アカウントが停止されているため管理できません"	BANされたユーザーが存在する	異常系	未実装
+空のユーザーIDでの管理画面表示	userId: ""	バリデーションエラー: "ユーザーIDが必要です"	なし	異常系	未実装

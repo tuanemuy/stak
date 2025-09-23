@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なプロフィール更新	userId: "valid-user-id", profileData: { name: "New Name", bio: "New bio" }	更新成功	有効なユーザーIDとプロフィールが存在する	正常系	未実装
+存在しないユーザーIDでのプロフィール更新	userId: "nonexistent-user-id", profileData: { name: "New Name" }	エラー（ユーザー未発見）	該当ユーザーが存在しない	異常系	未実装
+空のユーザーIDでのプロフィール更新	userId: "", profileData: { name: "New Name" }	バリデーションエラー	なし	異常系	未実装
+無効なプロフィールデータでの更新	userId: "valid-user-id", profileData: { name: "", bio: null }	バリデーションエラー	なし	異常系	未実装
+長すぎる名前での更新	userId: "valid-user-id", profileData: { name: "very_long_name_over_limit_..." }	バリデーションエラー	なし	異常系	未実装
+長すぎる自己紹介での更新	userId: "valid-user-id", profileData: { bio: "very_long_bio_over_limit_..." }	バリデーションエラー	なし	異常系	未実装
+特殊文字を含む名前での更新	userId: "valid-user-id", profileData: { name: "Name@#$%" }	更新成功または適切なバリデーションエラー	なし	境界値	未実装
+削除されたユーザーのプロフィール更新	userId: "deleted-user-id", profileData: { name: "New Name" }	エラー（ユーザー削除済み）	削除されたユーザーIDが存在する	異常系	未実装
+BANされたユーザーのプロフィール更新	userId: "banned-user-id", profileData: { name: "New Name" }	エラー（アカウント停止）	BANされたユーザーIDが存在する	異常系	未実装
+部分的なプロフィール更新	userId: "valid-user-id", profileData: { bio: "Updated bio only" }	部分更新成功	有効なユーザーIDとプロフィールが存在する	正常系	未実装

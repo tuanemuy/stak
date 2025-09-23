@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なテンプレート検索	{searchQuery: "blog", userId: "user-uuid"}	{success: true, data: {templates: [{id: "temp1", name: "Blog Template", relevanceScore: 0.95}, ...], count: 8}}	検索クエリに一致するテンプレートが存在する	正常系	未実装
+存在しないキーワードでの検索	{searchQuery: "nonexistent", userId: "user-uuid"}	{success: true, data: {templates: [], count: 0}}	検索クエリに一致するテンプレートが存在しない	正常系	未実装
+空の検索クエリ	{searchQuery: "", userId: "user-uuid"}	{success: false, error: "Search query is required"}	空文字での検索試行	異常系	未実装
+非常に短い検索クエリ	{searchQuery: "a", userId: "user-uuid"}	{success: false, error: "Search query too short"}	1文字での検索試行	境界値	未実装
+非常に長い検索クエリ	{searchQuery: "very-long-search-query-that-exceeds-the-maximum-allowed-length", userId: "user-uuid"}	{success: false, error: "Search query too long"}	制限を超える長さの検索クエリ	境界値	未実装
+特殊文字を含む検索	{searchQuery: "e-commerce & business", userId: "user-uuid"}	{success: true, data: {templates: [...], count: 5}}	特殊文字を含む検索クエリ	正常系	未実装
+複数キーワードでの検索	{searchQuery: "portfolio modern responsive", userId: "user-uuid"}	{success: true, data: {templates: [...sorted by relevance...], count: 12}}	スペース区切りの複数キーワード	正常系	未実装
+カテゴリ指定での検索	{searchQuery: "responsive", userId: "user-uuid", category: "Portfolio"}	{success: true, data: {templates: [...filtered by category...], count: 6}}	カテゴリを限定した検索	正常系	未実装
+タグベースの検索	{searchQuery: "dark-theme", userId: "user-uuid", searchBy: "tags"}	{success: true, data: {templates: [...matched by tags...], count: 4}}	タグで検索	正常系	未実装
+権限のないテンプレートの除外	{searchQuery: "premium", userId: "user-uuid"}	{success: true, data: {templates: [...accessible only...], count: 10}}	プライベートテンプレートはアクセス権限がある場合のみ表示	正常系	未実装

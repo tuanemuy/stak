@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なコンポーネント一覧の取得	{projectId: "project-uuid", userId: "user-uuid"}	{success: true, data: {components: [{id: "comp1", name: "Button", category: "UI"}, ...], count: 15}}	プロジェクトにコンポーネントが存在し、ユーザーがアクセス権限を持つ	正常系	未実装
+存在しないプロジェクトの指定	{projectId: "non-existent-uuid", userId: "user-uuid"}	{success: false, error: "Project not found"}	指定されたプロジェクトIDが存在しない	異常系	未実装
+権限のないプロジェクトへのアクセス	{projectId: "project-uuid", userId: "unauthorized-user"}	{success: false, error: "Access denied"}	他ユーザーのプロジェクトのコンポーネント取得を試行	異常系	未実装
+コンポーネントが存在しないプロジェクト	{projectId: "empty-project-uuid", userId: "user-uuid"}	{success: true, data: {components: [], count: 0}}	コンポーネントが一つも登録されていないプロジェクト	正常系	未実装
+カテゴリフィルター付き取得	{projectId: "project-uuid", userId: "user-uuid", category: "UI"}	{success: true, data: {components: [...filtered...], count: 5}}	UIカテゴリのコンポーネントのみを取得	正常系	未実装
+検索キーワード付き取得	{projectId: "project-uuid", userId: "user-uuid", search: "button"}	{success: true, data: {components: [...filtered...], count: 3}}	"button"を含む名前のコンポーネントを検索	正常系	未実装
+ページネーション付き取得	{projectId: "project-uuid", userId: "user-uuid", pagination: {page: 2, limit: 10}}	{success: true, data: {components: [...], count: 25, currentPage: 2}}	2ページ目のコンポーネントを取得	正常系	未実装
+ソート順指定での取得	{projectId: "project-uuid", userId: "user-uuid", sortBy: "name", sortOrder: "asc"}	{success: true, data: {components: [...sorted...], count: 15}}	名前の昇順でソート	正常系	未実装
+プライベートコンポーネントの表示制御	{projectId: "project-uuid", userId: "user-uuid", includePrivate: false}	{success: true, data: {components: [...public only...], count: 10}}	パブリックコンポーネントのみを取得	正常系	未実装
+グローバルコンポーネントの含有	{projectId: "project-uuid", userId: "user-uuid", includeGlobal: true}	{success: true, data: {components: [...project + global...], count: 25}}	プロジェクト固有とグローバルコンポーネントを含む	正常系	未実装

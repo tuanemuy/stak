@@ -1,0 +1,19 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なクイックプレビュー生成	{itemId: "item-uuid"}	{success: true, data: {preview: {title: "Button Component", description: "Modern button component", thumbnail: "https://...", tags: ["react", "ui"], price: 29.99, rating: 4.5, downloads: 1250}, generatedAt: "2025-09-23T15:30:00Z"}}	プレビュー対象のアイテムが存在する	正常系	未実装
+画像付きプレビュー生成	{itemId: "item-uuid", includeImages: true}	{success: true, data: {preview: {...basic info..., images: [{url: "https://...", type: "screenshot", caption: "Main view"}], imageCount: 3}, generatedAt: "2025-09-23T15:30:00Z"}}	アイテムに画像が関連付けられている	正常系	未実装
+詳細情報付きプレビュー	{itemId: "item-uuid", includeDetails: true}	{success: true, data: {preview: {...basic info..., details: {features: [...], compatibility: [...], lastUpdated: "2025-09-20T10:00:00Z", version: "1.2.0"}}, generatedAt: "2025-09-23T15:30:00Z"}}	アイテムの詳細情報が存在する	正常系	未実装
+評価・レビュー付きプレビュー	{itemId: "item-uuid", includeReviews: true}	{success: true, data: {preview: {...basic info..., reviews: {averageRating: 4.5, totalReviews: 28, recentReviews: [{rating: 5, comment: "Great component!", author: "user1"}]}, generatedat: "2025-09-23T15:30:00Z"}}	アイテムにレビューが存在する	正常系	未実装
+販売者情報付きプレビュー	{itemId: "item-uuid", includeSeller: true}	{success: true, data: {preview: {...basic info..., seller: {id: "seller-uuid", name: "ComponentCorp", verified: true, totalItems: 15, averageRating: 4.7}}, generatedAt: "2025-09-23T15:30:00Z"}}	販売者情報が存在する	正常系	未実装
+関連アイテム付きプレビュー	{itemId: "item-uuid", includeRelated: true, relatedLimit: 3}	{success: true, data: {preview: {...basic info..., relatedItems: [{id: "related1", title: "Similar Component", price: 25.99}, ...]}, generatedAt: "2025-09-23T15:30:00Z"}}	関連アイテムが存在する	正常系	未実装
+圧縮プレビュー生成	{itemId: "item-uuid", compressed: true}	{success: true, data: {preview: {title: "Button Component", price: 29.99, rating: 4.5, thumbnail: "https://...compressed"}, size: "compressed", generatedAt: "2025-09-23T15:30:00Z"}}	圧縮プレビューオプションが有効	正常系	未実装
+キャッシュされたプレビュー	{itemId: "item-uuid", useCache: true}	{success: true, data: {preview: {...}, generatedAt: "2025-09-23T10:00:00Z", fromCache: true, cacheAge: "5h30m"}}	プレビューのキャッシュが存在する	正常系	未実装
+リアルタイムプレビュー生成	{itemId: "item-uuid", realtime: true}	{success: true, data: {preview: {...current data...}, generatedAt: "2025-09-23T15:30:00Z", fromCache: false, processingTime: "250ms"}}	リアルタイム生成が要求されている	正常系	未実装
+多言語プレビュー生成	{itemId: "item-uuid", locale: "ja-JP"}	{success: true, data: {preview: {title: "ボタンコンポーネント", description: "モダンなボタンコンポーネント", ...}, locale: "ja-JP", generatedAt: "2025-09-23T15:30:00Z"}}	多言語対応のアイテム情報が存在する	正常系	未実装
+存在しないアイテム	{itemId: "non-existent-uuid"}	{success: false, error: "Item not found"}	指定されたアイテムIDが存在しない	異常系	未実装
+無効なアイテムID	{itemId: "invalid-uuid"}	{success: false, error: "Invalid item ID"}	無効なアイテムIDを指定	異常系	未実装
+削除されたアイテム	{itemId: "deleted-item-uuid"}	{success: false, error: "Item has been deleted"}	削除済みのアイテムIDを指定	異常系	未実装
+非公開アイテム	{itemId: "private-item-uuid"}	{success: false, error: "Item is not publicly accessible"}	非公開のアイテムIDを指定	異常系	未実装
+無効なロケール	{itemId: "item-uuid", locale: "invalid-locale"}	{success: false, error: "Invalid locale format"}	無効なロケール形式を指定	異常系	未実装
+生成エラー	{itemId: "corrupted-item-uuid"}	{success: false, error: "Preview generation failed", details: "Corrupted item data"}	データが破損したアイテムを指定	異常系	未実装
+タイムアウト	{itemId: "slow-item-uuid", timeout: 1000}	{success: false, error: "Preview generation timeout"}	プレビュー生成に時間がかかるアイテム	異常系	未実装
+関連アイテム制限超過	{itemId: "item-uuid", includeRelated: true, relatedLimit: 1000}	{success: false, error: "Related items limit exceeds maximum allowed"}	制限を超える関連アイテム数を指定	境界値	未実装

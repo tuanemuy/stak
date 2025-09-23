@@ -1,0 +1,15 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+公開ステータスでのフィルタリング	filter: {status: "published"}, userId: "user123"	公開済みプロジェクトのみのリスト	公開・非公開のプロジェクトが存在する	正常系	未実装
+作成日期間でのフィルタリング	filter: {createdAfter: "2024-01-01", createdBefore: "2024-12-31"}, userId: "user123"	指定期間内に作成されたプロジェクトリスト	異なる作成日のプロジェクトが存在する	正常系	未実装
+最終更新日でのフィルタリング	filter: {updatedAfter: "2024-06-01"}, userId: "user123"	指定日以降に更新されたプロジェクトリスト	異なる更新日のプロジェクトが存在する	正常系	未実装
+複数条件での複合フィルタリング	filter: {status: "published", updatedAfter: "2024-01-01"}, userId: "user123"	全ての条件を満たすプロジェクトリスト	複数条件に該当するプロジェクトが存在する	正常系	未実装
+タグでのフィルタリング	filter: {tags: ["portfolio", "business"]}, userId: "user123"	指定タグを持つプロジェクトリスト	タグ付きプロジェクトが存在する	正常系	未実装
+条件に該当するプロジェクトがない場合	filter: {status: "archived"}, userId: "user123"	空のプロジェクトリスト	アーカイブされたプロジェクトが存在しない	正常系	未実装
+フィルタ条件なし	filter: {}, userId: "user123"	全プロジェクトリスト	ユーザーがプロジェクトを持っている	境界値	未実装
+日付境界での検索	filter: {createdAfter: "2024-12-31"}, userId: "user123"	境界日以降のプロジェクトリスト	境界日付近にプロジェクトが存在する	境界値	未実装
+不正な日付形式を指定	filter: {createdAfter: "invalid-date"}, userId: "user123"	バリデーションエラー	-	異常系	未実装
+存在しないステータスを指定	filter: {status: "invalid_status"}, userId: "user123"	バリデーションエラー	-	異常系	未実装
+存在しないユーザーIDを指定	filter: {status: "published"}, userId: "nonexistent"	ユーザー不存在エラーまたは空のリスト	指定したユーザーが存在しない	異常系	未実装
+未ログイン状態でのアクセス	filter: {status: "published"}, userId: "user123"	認証エラー（401）	ユーザーが未ログイン	異常系	未実装
+他のユーザーのプロジェクトフィルタリングを試行	filter: {status: "published"}, userId: "otherUser"	認可エラー（403）またはアクセス制限	ログインユーザーとは異なるユーザーIDを指定	異常系	未実装
+複雑なフィルタ条件でのパフォーマンス	filter: {複数の条件}, userId: "userWithManyProjects"	フィルタ結果（レスポンス時間が許容範囲内）	ユーザーが大量のプロジェクトを持っている	正常系	未実装

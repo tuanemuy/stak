@@ -1,0 +1,17 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な全文検索	{query: "button component", filters: {}, pagination: {page: 1, limit: 10}}	{success: true, data: {items: [{id: "item1", title: "Button Component", relevanceScore: 0.95}, ...], totalCount: 45, searchTime: 120, page: 1, limit: 10}}	検索対象アイテムが存在する	正常系	未実装
+タイトル検索	{query: "navigation", searchFields: ["title"], filters: {}, pagination: {page: 1, limit: 10}}	{success: true, data: {items: [...title matched...], totalCount: 12, searchTime: 80}}	タイトルに検索語を含むアイテムが存在する	正常系	未実装
+説明文検索	{query: "responsive design", searchFields: ["description"], filters: {}, pagination: {page: 1, limit: 10}}	{success: true, data: {items: [...description matched...], totalCount: 28, searchTime: 150}}	説明文に検索語を含むアイテムが存在する	正常系	未実装
+タグ検索	{query: "react", searchFields: ["tags"], filters: {}, pagination: {page: 1, limit: 10}}	{success: true, data: {items: [...tag matched...], totalCount: 67, searchTime: 90}}	指定タグを持つアイテムが存在する	正常系	未実装
+完全一致検索	{query: "\"Button Component\"", exactMatch: true, filters: {}, pagination: {page: 1, limit: 10}}	{success: true, data: {items: [...exact matches...], totalCount: 3, searchTime: 60}}	完全一致するアイテムが存在する	正常系	未実装
+部分一致検索	{query: "butt", fuzzySearch: true, filters: {}, pagination: {page: 1, limit: 10}}	{success: true, data: {items: [...fuzzy matches...], totalCount: 15, searchTime: 200}}	部分一致するアイテムが存在する	正常系	未実装
+複数キーワード検索	{query: "button primary blue", operator: "AND", filters: {}, pagination: {page: 1, limit: 10}}	{success: true, data: {items: [...all keywords...], totalCount: 8, searchTime: 180}}	すべてのキーワードを含むアイテムが存在する	正常系	未実装
+OR演算子検索	{query: "button OR input", operator: "OR", filters: {}, pagination: {page: 1, limit: 10}}	{success: true, data: {items: [...any keyword...], totalCount: 125, searchTime: 140}}	いずれかのキーワードを含むアイテムが存在する	正常系	未実装
+検索結果なし	{query: "nonexistentitem", filters: {}, pagination: {page: 1, limit: 10}}	{success: true, data: {items: [], totalCount: 0, searchTime: 50}}	検索クエリに一致するアイテムが存在しない	正常系	未実装
+空のクエリ	{query: "", filters: {}, pagination: {page: 1, limit: 10}}	{success: false, error: "Search query is required"}	空文字列での検索試行	異常系	未実装
+短すぎるクエリ	{query: "a", filters: {}, pagination: {page: 1, limit: 10}}	{success: false, error: "Search query too short"}	1文字での検索試行	境界値	未実装
+長すぎるクエリ	{query: "very-long-search-query-that-exceeds-maximum-length...", filters: {}, pagination: {page: 1, limit: 10}}	{success: false, error: "Search query too long"}	制限を超える長さの検索クエリ	境界値	未実装
+特殊文字検索	{query: "component@#$%", filters: {}, pagination: {page: 1, limit: 10}}	{success: true, data: {items: [...special chars...], totalCount: 2, searchTime: 110}}	特殊文字を含む検索クエリ	正常系	未実装
+数値検索	{query: "12345", filters: {}, pagination: {page: 1, limit: 10}}	{success: true, data: {items: [...numeric matches...], totalCount: 5, searchTime: 70}}	数値での検索	正常系	未実装
+無効なページネーション	{query: "button", filters: {}, pagination: {page: -1, limit: 10}}	{success: false, error: "Invalid page number"}	負のページ番号を指定	異常系	未実装
+制限数超過	{query: "button", filters: {}, pagination: {page: 1, limit: 1000}}	{success: false, error: "Limit exceeds maximum allowed"}	制限を超える大きな数値を指定	境界値	未実装

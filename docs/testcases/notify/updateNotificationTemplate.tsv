@@ -1,0 +1,16 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な通知テンプレートの更新	templateId: "valid-template-id", updateData: {subject: "Updated Subject", body: "Updated Body"}	更新成功レスポンス	有効なテンプレートIDと更新データ	正常系	未実装
+存在しないテンプレートIDでの通知テンプレート更新	templateId: "nonexistent-template-id", updateData: {subject: "Subject"}	エラー（テンプレート未発見）	該当テンプレートが存在しない	異常系	未実装
+空のテンプレートIDでの通知テンプレート更新	templateId: "", updateData: {subject: "Subject"}	バリデーションエラー	なし	異常系	未実装
+無効なテンプレートIDフォーマットでの通知テンプレート更新	templateId: "invalid-template-format", updateData: {subject: "Subject"}	バリデーションエラー	なし	異常系	未実装
+削除されたテンプレートでの通知テンプレート更新	templateId: "deleted-template-id", updateData: {subject: "Subject"}	エラー（テンプレート削除済み）	削除されたテンプレートIDが存在する	異常系	未実装
+空の更新データでの通知テンプレート更新	templateId: "valid-template-id", updateData: {}	バリデーションエラー	なし	異常系	未実装
+無効な件名での通知テンプレート更新	templateId: "valid-template-id", updateData: {subject: ""}	バリデーションエラー	空の件名	異常系	未実装
+無効な本文での通知テンプレート更新	templateId: "valid-template-id", updateData: {body: ""}	バリデーションエラー	空の本文	異常系	未実装
+過度に長い件名での通知テンプレート更新	templateId: "valid-template-id", updateData: {subject: "very long subject..."}	バリデーションエラー	最大長を超える件名	境界値	未実装
+過度に長い本文での通知テンプレート更新	templateId: "valid-template-id", updateData: {body: "very long body..."}	バリデーションエラー	最大長を超える本文	境界値	未実装
+部分的な通知テンプレート更新	templateId: "valid-template-id", updateData: {subject: "New Subject Only"}	部分更新成功レスポンス	一部フィールドのみ更新	正常系	未実装
+変数付きテンプレートの更新	templateId: "valid-template-id", updateData: {body: "Hello {{name}}, welcome to {{service}}", variables: ["name", "service"]}	変数付き更新成功レスポンス	変数を含む更新	正常系	未実装
+HTMLテンプレートの更新	templateId: "html-template-id", updateData: {body: "<h1>Updated {{title}}</h1>", format: "html"}	HTML更新成功レスポンス	HTML形式への更新	正常系	未実装
+テンプレートタイプの変更	templateId: "email-template-id", updateData: {type: "push", title: "Push Title"}	タイプ変更更新成功レスポンス	テンプレートタイプの変更	正常系	未実装
+権限不足での通知テンプレート更新	templateId: "valid-template-id", updateData: {subject: "Subject"}, updater: "regular-user"	権限エラー	一般ユーザーがテンプレート更新しようとする	異常系	未実装

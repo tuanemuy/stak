@@ -1,0 +1,12 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な注目アイテム取得	{filters: {category: null, limit: 10}}	{success: true, data: {items: [{id: "item1", title: "Component A", price: 29.99, featured: true}, ...], count: 10}}	注目アイテムが存在する	正常系	未実装
+カテゴリフィルタ付き注目アイテム取得	{filters: {category: "UI Components", limit: 5}}	{success: true, data: {items: [...filtered items...], count: 5}}	UI Components カテゴリに注目アイテムが存在する	正常系	未実装
+制限数指定での注目アイテム取得	{filters: {category: null, limit: 3}}	{success: true, data: {items: [...], count: 3}}	3件以上の注目アイテムが存在する	境界値	未実装
+注目アイテムが存在しない場合	{filters: {category: "Empty Category", limit: 10}}	{success: true, data: {items: [], count: 0}}	指定カテゴリに注目アイテムが存在しない	正常系	未実装
+無効なカテゴリ指定	{filters: {category: "NonExistentCategory", limit: 10}}	{success: true, data: {items: [], count: 0}}	存在しないカテゴリを指定	異常系	未実装
+負の制限数指定	{filters: {category: null, limit: -1}}	{success: false, error: "Invalid limit value"}	負の数値を制限に指定	異常系	未実装
+制限数ゼロ指定	{filters: {category: null, limit: 0}}	{success: true, data: {items: [], count: 0}}	制限数0を指定	境界値	未実装
+非常に大きな制限数指定	{filters: {category: null, limit: 1000}}	{success: false, error: "Limit exceeds maximum allowed"}	制限を超える大きな数値を指定	境界値	未実装
+価格範囲フィルタ付き取得	{filters: {category: null, priceRange: {min: 10, max: 50}, limit: 10}}	{success: true, data: {items: [...filtered by price...], count: 5}}	価格範囲内の注目アイテムが存在する	正常系	未実装
+ソート順指定での取得	{filters: {category: null, sortBy: "price_asc", limit: 10}}	{success: true, data: {items: [...sorted by price...], count: 10}}	価格昇順でソートされたアイテムが返される	正常系	未実装
+アルゴリズムベースの選定確認	{filters: {category: null, limit: 10}}	{success: true, data: {items: [...algorithm selected...], metadata: {algorithm: "popularity_score"}}}	アルゴリズムによる選定結果が返される	正常系	未実装

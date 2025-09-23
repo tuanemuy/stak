@@ -1,0 +1,16 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な審査フィードバックの送信	itemId: "valid-item-id", feedback: "Item approved"	送信成功レスポンス	有効なアイテムIDとフィードバック内容	正常系	未実装
+存在しないアイテムIDでの審査フィードバック送信	itemId: "nonexistent-item-id", feedback: "Item review"	エラー（アイテム未発見）	該当アイテムが存在しない	異常系	未実装
+空のアイテムIDでの審査フィードバック送信	itemId: "", feedback: "Item review"	バリデーションエラー	なし	異常系	未実装
+無効なアイテムIDフォーマットでの審査フィードバック送信	itemId: "invalid-item-format", feedback: "Item review"	バリデーションエラー	なし	異常系	未実装
+削除されたアイテムへの審査フィードバック送信	itemId: "deleted-item-id", feedback: "Deleted item review"	エラー（アイテム削除済み）	削除されたアイテムIDが存在する	異常系	未実装
+空のフィードバック内容での審査フィードバック送信	itemId: "valid-item-id", feedback: ""	バリデーションエラー	なし	異常系	未実装
+過度に長いフィードバック内容での審査フィードバック送信	itemId: "valid-item-id", feedback: "very long feedback..."	バリデーションエラー	最大長を超えるフィードバック内容	境界値	未実装
+承認フィードバックの送信	itemId: "pending-item-id", feedback: "Approved: meets standards", status: "approved"	承認フィードバック送信成功レスポンス	審査待ちのアイテムIDが存在する	正常系	未実装
+拒否フィードバックの送信	itemId: "pending-item-id", feedback: "Rejected: policy violation", status: "rejected"	拒否フィードバック送信成功レスポンス	審査待ちのアイテムIDが存在する	正常系	未実装
+条件付き承認フィードバックの送信	itemId: "pending-item-id", feedback: "Approved with conditions", status: "conditional"	条件付き承認フィードバック送信成功レスポンス	審査待ちのアイテムIDが存在する	正常系	未実装
+特殊文字を含むフィードバック内容での審査フィードバック送信	itemId: "valid-item-id", feedback: "Item <b>approved</b>"	送信成功レスポンス（サニタイズ済み）	特殊文字を含むフィードバック内容	正常系	未実装
+既に審査済みアイテムへの審査フィードバック送信	itemId: "reviewed-item-id", feedback: "Re-review feedback"	エラー（既に審査済み）	既に審査済みのアイテムIDが存在する	異常系	未実装
+作成者へのメール通知を含む審査フィードバック送信	itemId: "valid-item-id", feedback: "Item approved", notifyCreator: true	作成者通知付きフィードバック送信成功レスポンス	アイテム作成者が存在する	正常系	未実装
+権限不足での審査フィードバック送信	itemId: "valid-item-id", feedback: "Review comment", reviewer: "regular-user"	権限エラー	一般ユーザーが審査フィードバックを送信しようとする	異常系	未実装
+通知サービス障害時の審査フィードバック送信	itemId: "valid-item-id", feedback: "Item approved"	エラー（送信サービス障害）	通知サービスが利用不可	異常系	未実装

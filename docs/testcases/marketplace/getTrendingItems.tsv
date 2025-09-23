@@ -1,0 +1,13 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なトレンドアイテム取得	{period: "week", category: null, limit: 10}	{success: true, data: {items: [{id: "item1", title: "Trending Component", downloads: 1250, trendScore: 0.95}, ...], count: 10, period: "week"}}	過去1週間のトレンドデータが存在する	正常系	未実装
+月間トレンドアイテム取得	{period: "month", category: null, limit: 10}	{success: true, data: {items: [...monthly trending...], count: 10, period: "month"}}	過去1ヶ月のトレンドデータが存在する	正常系	未実装
+日間トレンドアイテム取得	{period: "day", category: null, limit: 5}	{success: true, data: {items: [...daily trending...], count: 5, period: "day"}}	過去24時間のトレンドデータが存在する	正常系	未実装
+年間トレンドアイテム取得	{period: "year", category: null, limit: 20}	{success: true, data: {items: [...yearly trending...], count: 20, period: "year"}}	過去1年のトレンドデータが存在する	正常系	未実装
+カテゴリ指定トレンド取得	{period: "week", category: "UI Components", limit: 10}	{success: true, data: {items: [...category filtered...], count: 8, period: "week", category: "UI Components"}}	UI Componentsカテゴリにトレンドアイテムが存在する	正常系	未実装
+無効な期間指定	{period: "invalid", category: null, limit: 10}	{success: false, error: "Invalid period specified. Valid options: day, week, month, year"}	無効な期間パラメータを指定	異常系	未実装
+トレンドデータが存在しない期間	{period: "week", category: null, limit: 10}	{success: true, data: {items: [], count: 0, period: "week"}}	指定期間にトレンドデータが存在しない	正常系	未実装
+負の制限数指定	{period: "week", category: null, limit: -5}	{success: false, error: "Invalid limit value"}	負の数値を制限に指定	異常系	未実装
+制限数ゼロ指定	{period: "week", category: null, limit: 0}	{success: true, data: {items: [], count: 0, period: "week"}}	制限数0を指定	境界値	未実装
+最大制限数超過	{period: "week", category: null, limit: 1000}	{success: false, error: "Limit exceeds maximum allowed"}	制限を超える大きな数値を指定	境界値	未実装
+存在しないカテゴリ指定	{period: "week", category: "NonExistent", limit: 10}	{success: true, data: {items: [], count: 0, period: "week", category: "NonExistent"}}	存在しないカテゴリを指定	異常系	未実装
+トレンドスコア閾値指定	{period: "week", category: null, limit: 10, minTrendScore: 0.7}	{success: true, data: {items: [...high trend score...], count: 5, period: "week"}}	指定されたトレンドスコア以上のアイテムが返される	正常系	未実装

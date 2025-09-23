@@ -1,0 +1,22 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な関連アイテム取得	{itemId: "item-uuid"}	{success: true, data: {relatedItems: [{id: "related1", title: "Similar Component", price: 25.99, rating: 4.3, similarity: 0.85, reason: "same_category"}, {id: "related2", title: "Complementary Tool", price: 39.99, rating: 4.7, similarity: 0.72, reason: "often_bought_together"}], totalCount: 8, algorithm: "hybrid"}}	関連アイテムが存在する	正常系	未実装
+カテゴリベース関連取得	{itemId: "item-uuid", algorithm: "category"}	{success: true, data: {relatedItems: [...same category items...], totalCount: 5, algorithm: "category", category: "UI Components"}}	同じカテゴリのアイテムが存在する	正常系	未実装
+タグベース関連取得	{itemId: "item-uuid", algorithm: "tags"}	{success: true, data: {relatedItems: [...similar tags items...], totalCount: 7, algorithm: "tags", matchedTags: ["react", "typescript", "ui"]}}	類似タグを持つアイテムが存在する	正常系	未実装
+購入履歴ベース関連取得	{itemId: "item-uuid", algorithm: "collaborative"}	{success: true, data: {relatedItems: [...bought together items...], totalCount: 6, algorithm: "collaborative", basedOn: "purchase_patterns"}}	購入パターンデータが存在する	正常系	未実装
+価格帯別関連取得	{itemId: "item-uuid", priceRange: "similar"}	{success: true, data: {relatedItems: [...similar price items...], totalCount: 4, priceRange: {min: 25, max: 35}, targetPrice: 29.99}}	類似価格帯のアイテムが存在する	正常系	未実装
+販売者の他商品取得	{itemId: "item-uuid", algorithm: "same_seller"}	{success: true, data: {relatedItems: [...other seller items...], totalCount: 12, algorithm: "same_seller", sellerId: "seller-uuid", sellerName: "ComponentCorp"}}	同じ販売者の他の商品が存在する	正常系	未実装
+制限数指定関連取得	{itemId: "item-uuid", limit: 5}	{success: true, data: {relatedItems: [...top 5 items...], totalCount: 5, limit: 5, hasMore: true}}	5件以上の関連アイテムが存在する	正常系	未実装
+評価順関連取得	{itemId: "item-uuid", sortBy: "rating", limit: 10}	{success: true, data: {relatedItems: [...highest rated first...], totalCount: 10, sortBy: "rating", order: "desc"}}	異なる評価の関連アイテムが存在する	正常系	未実装
+人気順関連取得	{itemId: "item-uuid", sortBy: "downloads", limit: 10}	{success: true, data: {relatedItems: [...most downloaded first...], totalCount: 10, sortBy: "downloads", order: "desc"}}	異なるダウンロード数の関連アイテムが存在する	正常系	未実装
+新着順関連取得	{itemId: "item-uuid", sortBy: "createdAt", limit: 10}	{success: true, data: {relatedItems: [...newest first...], totalCount: 10, sortBy: "createdAt", order: "desc"}}	異なる作成日の関連アイテムが存在する	正常系	未実装
+ユーザー行動ベース関連取得	{itemId: "item-uuid", userId: "user-uuid", algorithm: "personalized"}	{success: true, data: {relatedItems: [...personalized items...], totalCount: 6, algorithm: "personalized", basedOn: "user_behavior"}}	ユーザーの行動履歴が存在する	正常系	未実装
+除外条件付き関連取得	{itemId: "item-uuid", exclude: ["item2", "item3"]}	{success: true, data: {relatedItems: [...excluding specified items...], totalCount: 6, excluded: ["item2", "item3"]}}	除外するアイテムが指定されている	正常系	未実装
+フィルタ付き関連取得	{itemId: "item-uuid", filters: {minRating: 4.0, maxPrice: 50}}	{success: true, data: {relatedItems: [...filtered items...], totalCount: 4, filters: {minRating: 4.0, maxPrice: 50}}}	フィルタ条件に一致する関連アイテムが存在する	正常系	未実装
+関連アイテムが存在しない	{itemId: "unique-item-uuid"}	{success: true, data: {relatedItems: [], totalCount: 0, reason: "no_similar_items_found"}}	関連アイテムが存在しない独特なアイテム	正常系	未実装
+存在しないアイテム	{itemId: "non-existent-uuid"}	{success: false, error: "Item not found"}	指定されたアイテムIDが存在しない	異常系	未実装
+無効なアイテムID	{itemId: "invalid-uuid"}	{success: false, error: "Invalid item ID"}	無効なアイテムIDを指定	異常系	未実装
+無効なアルゴリズム指定	{itemId: "item-uuid", algorithm: "invalid"}	{success: false, error: "Invalid recommendation algorithm"}	存在しないアルゴリズムを指定	異常系	未実装
+無効な制限数	{itemId: "item-uuid", limit: -5}	{success: false, error: "Invalid limit value"}	負の制限数を指定	異常系	未実装
+制限数ゼロ	{itemId: "item-uuid", limit: 0}	{success: true, data: {relatedItems: [], totalCount: 0, limit: 0}}	制限数0を指定	境界値	未実装
+最大制限数超過	{itemId: "item-uuid", limit: 1000}	{success: false, error: "Limit exceeds maximum allowed", maxLimit: 50}	制限を超える大きな数値を指定	境界値	未実装
+無効なソート条件	{itemId: "item-uuid", sortBy: "invalid"}	{success: false, error: "Invalid sort field"}	存在しないソートフィールドを指定	異常系	未実装

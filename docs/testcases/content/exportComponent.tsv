@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なコンポーネントのエクスポート	{componentId: "comp-uuid", userId: "user-uuid", format: "json"}	{success: true, data: {exportFile: "component.json", downloadUrl: "https://export.example.com/uuid.json"}}	コンポーネントが存在し、ユーザーがアクセス権限を持つ	正常系	未実装
+存在しないコンポーネントのエクスポート	{componentId: "non-existent-uuid", userId: "user-uuid", format: "json"}	{success: false, error: "Component not found"}	指定されたコンポーネントIDが存在しない	異常系	未実装
+権限のないコンポーネントのエクスポート	{componentId: "comp-uuid", userId: "unauthorized-user", format: "json"}	{success: false, error: "Access denied"}	他ユーザーのコンポーネントのエクスポート	異常系	未実装
+サポートされていない形式でのエクスポート	{componentId: "comp-uuid", userId: "user-uuid", format: "xml"}	{success: false, error: "Unsupported export format"}	サポートされていないファイル形式	異常系	未実装
+依存関係を含むエクスポート	{componentId: "comp-uuid", userId: "user-uuid", format: "json", includeDependencies: true}	{success: true, data: {exportFile: "component-with-deps.json", dependencies: ["dep1", "dep2"]}}	依存するコンポーネントも含めてエクスポート	正常系	未実装
+アセットを含むコンポーネントのエクスポート	{componentId: "comp-with-assets", userId: "user-uuid", format: "zip"}	{success: true, data: {exportFile: "component.zip", includedAssets: ["image1.png", "style.css"]}}	画像やCSSファイルを含むコンポーネント	正常系	未実装
+プライベートコンポーネントのエクスポート	{componentId: "private-comp-uuid", userId: "owner-user", format: "json"}	{success: true, data: {exportFile: "private-component.json", isPrivate: true}}	プライベート設定のコンポーネント	正常系	未実装
+バージョン指定でのエクスポート	{componentId: "comp-uuid", userId: "user-uuid", format: "json", version: "1.2.0"}	{success: true, data: {exportFile: "component-v1.2.0.json", version: "1.2.0"}}	特定バージョンのコンポーネントをエクスポート	正常系	未実装
+複数コンポーネントの一括エクスポート	{componentIds: ["comp1", "comp2", "comp3"], userId: "user-uuid", format: "zip"}	{success: true, data: {exportFile: "components.zip", exportedCount: 3}}	複数のコンポーネントをZIP形式で一括エクスポート	正常系	未実装
+エクスポート処理のタイムアウト	{componentId: "very-complex-comp", userId: "user-uuid", format: "json"}	{success: false, error: "Export timeout"}	処理時間が制限を超える複雑なコンポーネント	境界値	未実装

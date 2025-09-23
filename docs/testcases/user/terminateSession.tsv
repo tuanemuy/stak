@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なセッション終了	sessionId: "valid-session-id"	終了成功	有効なセッションIDが存在する	正常系	未実装
+存在しないセッションIDでの終了	sessionId: "nonexistent-session-id"	エラー（セッション未発見）	該当セッションが存在しない	異常系	未実装
+空のセッションIDでの終了	sessionId: ""	バリデーションエラー	なし	異常系	未実装
+無効なセッションIDフォーマットでの終了	sessionId: "invalid-uuid-format"	バリデーションエラー	なし	異常系	未実装
+既に終了済みセッションの終了	sessionId: "already-terminated-session-id"	エラー（セッション既に終了）	既に終了済みのセッションIDが存在する	異常系	未実装
+期限切れセッションの終了	sessionId: "expired-session-id"	終了成功（期限切れでも終了処理）	期限切れのセッションIDが存在する	正常系	未実装
+他のユーザーのセッション終了	sessionId: "other-user-session-id", requestUserId: "different-user-id"	エラー（権限なし）	他のユーザーのセッションIDが存在する	セキュリティ	未実装
+管理者による他ユーザーのセッション終了	sessionId: "user-session-id", requestUserId: "admin-user-id"	終了成功	管理者ユーザーが他ユーザーのセッションを終了	正常系	未実装
+削除されたユーザーのセッション終了	sessionId: "deleted-user-session-id"	終了成功（セッション無効化）	削除されたユーザーのセッションIDが存在する	正常系	未実装
+全セッション一括終了	userId: "valid-user-id", terminateAll: true	全セッション終了成功	複数のアクティブセッションがあるユーザーが存在する	正常系	未実装

@@ -1,0 +1,16 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+DNS検証による所有権確認	{projectId: "project-uuid", userId: "user-uuid", domain: "example.com", method: "dns"}	{success: true, data: {verification: "verified", method: "dns", recordType: "TXT", recordValue: "stak-verification=abc123xyz"}}	DNSレコードが正しく設定済み	正常系	未実装
+HTTP検証による所有権確認	{projectId: "project-uuid", userId: "user-uuid", domain: "example.com", method: "http"}	{success: true, data: {verification: "verified", method: "http", verificationUrl: "http://example.com/.well-known/stak-verification.txt"}}	検証ファイルが正しく配置済み	正常系	未実装
+HTTPS検証による所有権確認	{projectId: "project-uuid", userId: "user-uuid", domain: "example.com", method: "https"}	{success: true, data: {verification: "verified", method: "https", verificationUrl: "https://example.com/.well-known/stak-verification.txt"}}	HTTPS検証ファイルが正しく配置済み	正常系	未実装
+DNS検証の失敗	{projectId: "project-uuid", userId: "user-uuid", domain: "example.com", method: "dns"}	{success: false, error: "DNS verification failed", details: "TXT record not found"}	DNSレコードが設定されていない	異常系	未実装
+HTTP検証の失敗	{projectId: "project-uuid", userId: "user-uuid", domain: "example.com", method: "http"}	{success: false, error: "HTTP verification failed", details: "Verification file not found or incorrect"}	検証ファイルが存在しない	異常系	未実装
+存在しないドメインの検証	{projectId: "project-uuid", userId: "user-uuid", domain: "non-existent-domain.invalid", method: "dns"}	{success: false, error: "Domain does not exist"}	存在しないドメインを指定	異常系	未実装
+無効な検証方法	{projectId: "project-uuid", userId: "user-uuid", domain: "example.com", method: "invalid"}	{success: false, error: "Invalid verification method"}	サポートされていない検証方法	異常系	未実装
+権限のないドメインへの検証試行	{projectId: "other-user-project-uuid", userId: "user-uuid", domain: "example.com", method: "dns"}	{success: false, error: "Insufficient permissions"}	他のユーザーのプロジェクト	異常系	未実装
+既に検証済みのドメインの再検証	{projectId: "project-uuid", userId: "user-uuid", domain: "verified.example.com", method: "dns"}	{success: true, data: {verification: "already_verified", verifiedAt: "2024-01-01T00:00:00Z", method: "dns"}}	既に検証済みのドメイン	正常系	未実装
+検証タイムアウト	{projectId: "project-uuid", userId: "user-uuid", domain: "slow-response.example.com", method: "http"}	{success: false, error: "Verification timeout", timeout: 30000}	レスポンスが遅いドメイン	異常系	未実装
+CNAMEレコードによる検証	{projectId: "project-uuid", userId: "user-uuid", domain: "example.com", method: "cname"}	{success: true, data: {verification: "verified", method: "cname", recordValue: "verify.stak.app"}}	CNAMEレコードでの検証	正常系	未実装
+複数検証方法の並行実行	{projectId: "project-uuid", userId: "user-uuid", domain: "example.com", methods: ["dns", "http"]}	{success: true, data: {verification: "verified", methods: ["dns", "http"], verifiedMethod: "dns"}}	複数の検証方法を同時実行	正常系	未実装
+サブドメインの検証	{projectId: "project-uuid", userId: "user-uuid", domain: "app.example.com", method: "dns"}	{success: true, data: {verification: "verified", method: "dns", subdomain: true}}	サブドメインの所有権検証	正常系	未実装
+国際化ドメインの検証	{projectId: "project-uuid", userId: "user-uuid", domain: "テスト.example.com", method: "dns"}	{success: true, data: {verification: "verified", method: "dns", domain: "xn--wgv71a119e.example.com"}}	国際化ドメインの検証	正常系	未実装
+検証状態の確認	{projectId: "project-uuid", userId: "user-uuid", domain: "example.com", action: "check"}	{success: true, data: {verification: "pending", method: "dns", attempts: 3, nextRetryAt: "2024-01-01T00:05:00Z"}}	検証進行状況の確認	正常系	未実装

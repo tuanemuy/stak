@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な認証メール送信	email: "verify@example.com", token: "valid-verification-token"	送信成功	有効なメールアドレスとトークン	正常系	未実装
+無効なメールアドレスへの送信	email: "invalid-email-format", token: "valid-verification-token"	バリデーションエラー	なし	異常系	未実装
+空のメールアドレスへの送信	email: "", token: "valid-verification-token"	バリデーションエラー	なし	異常系	未実装
+無効なトークンでの送信	email: "verify@example.com", token: "invalid-token"	バリデーションエラー	なし	異常系	未実装
+空のトークンでの送信	email: "verify@example.com", token: ""	バリデーションエラー	なし	異常系	未実装
+存在しないドメインへの送信	email: "user@nonexistentdomain.com", token: "valid-verification-token"	送信失敗（配信エラー）	なし	異常系	未実装
+重複した認証メール送信	email: "verify@example.com", token: "same-token" (複数回)	最初は成功、2回目以降は適切な処理	なし	境界値	未実装
+期限切れトークンでの送信	email: "verify@example.com", token: "expired-token"	送信は成功するが、トークンが無効	期限切れのトークンが存在する	境界値	未実装
+長すぎるトークンでの送信	email: "verify@example.com", token: "very_long_token_over_limit_..."	バリデーションエラー	なし	異常系	未実装
+特殊文字を含むメールアドレスへの送信	email: "special+user@example.com", token: "valid-verification-token"	送信成功	なし	正常系	未実装

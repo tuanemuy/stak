@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+パスワードポリシー設定	セキュリティ設定: {passwordPolicy: {minLength: 12, requireSpecialChar: true}}	設定更新成功	管理者権限を持つ	正常系	未実装
+ログイン試行制限設定	セキュリティ設定: {loginPolicy: {maxAttempts: 5, lockoutDuration: 30}}	設定更新成功	管理者権限を持つ	正常系	未実装
+二要素認証強制設定	セキュリティ設定: {twoFactorPolicy: {required: true, exemptRoles: []}}	設定更新成功	管理者権限を持つ	正常系	未実装
+IPホワイトリスト設定	セキュリティ設定: {ipWhitelist: ["192.168.1.0/24", "10.0.0.0/8"]}	設定更新成功	管理者権限を持つ	正常系	未実装
+セッションタイムアウト設定	セキュリティ設定: {sessionPolicy: {timeout: 3600, warningTime: 300}}	設定更新成功	管理者権限を持つ	正常系	未実装
+権限不足での設定	セキュリティ設定: {passwordPolicy: {minLength: 8}}	権限エラーメッセージ	一般ユーザー権限のみ	異常系	未実装
+無効なポリシー値	セキュリティ設定: {passwordPolicy: {minLength: -1}}	バリデーションエラー	管理者権限を持つ	異常系	未実装
+矛盾する設定	セキュリティ設定: {passwordPolicy: {minLength: 20, maxLength: 10}}	設定矛盾エラー	管理者権限を持つ	異常系	未実装
+セキュリティレベル低下の警告	セキュリティ設定: {passwordPolicy: {minLength: 4}}	警告メッセージ、確認要求	管理者権限を持つ	境界値	未実装
+デフォルト設定へのリセット	セキュリティ設定: {action: "reset_to_default"}	デフォルト設定復元	管理者権限を持つ	境界値	未実装

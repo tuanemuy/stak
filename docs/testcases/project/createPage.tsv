@@ -1,0 +1,8 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+プロジェクト内に新規ページを作成する	projectId: "proj123", pageData: {title: "New Page", path: "/new-page"}	ページID、ページ情報	プロジェクトが存在し、編集権限がある	正常系	未実装
+親ページを指定してページを作成	projectId: "proj123", pageData: {title: "Child Page", parent: "parentPageId"}	子ページID、階層構造	親ページが存在する	正常系	未実装
+テンプレートを使用してページを作成	projectId: "proj123", pageData: {title: "Template Page", template: "blogTemplate"}	テンプレート適用されたページ	テンプレートが存在する	正常系	未実装
+既存ページと同じパスでページ作成を試行	projectId: "proj123", pageData: {title: "Duplicate", path: "/existing-path"}	パス重複エラー	同じパスのページが既に存在する	異常系	未実装
+存在しないプロジェクトでのページ作成	projectId: "nonexistent", pageData: {title: "New Page"}	プロジェクト不存在エラー	指定したプロジェクトが存在しない	異常系	未実装
+未ログイン状態でのアクセス	projectId: "proj123", pageData: {title: "New Page"}	認証エラー（401）	ユーザーが未ログイン	異常系	未実装
+編集権限のないユーザーがページ作成を試行	projectId: "proj123", pageData: {title: "New Page"}	認可エラー（403）	ユーザーに編集権限がない	異常系	未実装

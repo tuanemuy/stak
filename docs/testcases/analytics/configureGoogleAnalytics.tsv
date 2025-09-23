@@ -1,0 +1,13 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+Google Analytics 4の基本設定	プロジェクトID: 1, GA4_MEASUREMENT_ID: "G-XXXXXXXXX"	GA4設定成功レスポンス、測定IDが保存される	プロジェクトが存在し、有効なGA4測定IDが提供される	正常系	未実装
+Universal Analytics（GA3）の設定	プロジェクトID: 1, GA_TRACKING_ID: "UA-XXXXXXX-1"	GA3設定成功レスポンス、トラッキングIDが保存される	プロジェクトが存在し、有効なUA IDが提供される	正常系	未実装
+無効なGA4測定IDでの設定	プロジェクトID: 1, GA4_MEASUREMENT_ID: "invalid-id"	400エラー「無効なGA4測定IDです」	プロジェクトが存在する	異常系	未実装
+無効なUA IDでの設定	プロジェクトID: 1, GA_TRACKING_ID: "invalid-ua-id"	400エラー「無効なUniversal Analytics IDです」	プロジェクトが存在する	異常系	未実装
+カスタムイベント設定を含むGA設定	プロジェクトID: 1, GA4_MEASUREMENT_ID: "G-XXXXXXXXX", カスタムイベント: ["button_click", "form_submit"]	GA4とカスタムイベント設定が保存され、設定成功レスポンスが返却される	プロジェクトが存在する	正常系	未実装
+コンバージョン目標を含むGA設定	プロジェクトID: 1, GA4_MEASUREMENT_ID: "G-XXXXXXXXX", コンバージョン目標: ["purchase", "signup"]	GA4とコンバージョン目標設定が保存され、設定成功レスポンスが返却される	プロジェクトが存在する	正常系	未実装
+存在しないプロジェクトでのGA設定	プロジェクトID: 999999, GA4_MEASUREMENT_ID: "G-XXXXXXXXX"	404エラー「プロジェクトが見つかりません」	プロジェクトが存在しない	異常系	未実装
+権限のないユーザーが他のプロジェクトのGA設定	プロジェクトID: 2（他ユーザー所有）, GA4_MEASUREMENT_ID: "G-XXXXXXXXX"	403エラー「アクセス権限がありません」	ユーザーがログイン済みだが、対象プロジェクトの権限がない	異常系	未実装
+未認証状態でのGA設定	プロジェクトID: 1, GA4_MEASUREMENT_ID: "G-XXXXXXXXX"	401エラー「認証が必要です」	ユーザーが未認証	異常系	未実装
+既存GA設定の更新	プロジェクトID: 1（既存GA設定あり）, GA4_MEASUREMENT_ID: "G-YYYYYYYYY"	既存設定が新しい測定IDで更新され、更新成功レスポンスが返却される	プロジェクトが存在し、既存のGA設定がある	正常系	未実装
+空の測定IDでの設定	プロジェクトID: 1, GA4_MEASUREMENT_ID: ""	400エラー「測定IDが必要です」	プロジェクトが存在する	異常系	未実装
+プライバシー設定を含むGA設定	プロジェクトID: 1, GA4_MEASUREMENT_ID: "G-XXXXXXXXX", プライバシー設定: {cookieConsent: true, anonymizeIP: true}	GA4とプライバシー設定が保存され、設定成功レスポンスが返却される	プロジェクトが存在する	正常系	未実装

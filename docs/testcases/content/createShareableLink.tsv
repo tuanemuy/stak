@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な共有リンクの作成	{pageId: "page-uuid", userId: "user-uuid", expiresIn: 7}	{success: true, data: {shareUrl: "https://share.example.com/token", token: "share-token", expiresAt: Date}}	ページが存在し、ユーザーがアクセス権限を持つ	正常系	未実装
+存在しないページの共有リンク作成	{pageId: "non-existent-uuid", userId: "user-uuid", expiresIn: 7}	{success: false, error: "Page not found"}	指定されたページIDが存在しない	異常系	未実装
+権限のないページの共有リンク作成	{pageId: "page-uuid", userId: "unauthorized-user", expiresIn: 7}	{success: false, error: "Access denied"}	他ユーザーのページの共有リンク作成を試行	異常系	未実装
+無効な有効期限設定	{pageId: "page-uuid", userId: "user-uuid", expiresIn: -1}	{success: false, error: "Invalid expiration period"}	負の値の有効期限を指定	異常系	未実装
+最大有効期限の超過	{pageId: "page-uuid", userId: "user-uuid", expiresIn: 365}	{success: false, error: "Expiration period exceeds maximum"}	最大有効期限（30日）を超える設定	境界値	未実装
+パスワード保護付き共有リンク	{pageId: "page-uuid", userId: "user-uuid", expiresIn: 7, password: "secret123"}	{success: true, data: {shareUrl: "...", token: "...", isPasswordProtected: true, expiresAt: Date}}	パスワード保護を有効にした共有リンク	正常系	未実装
+既存の共有リンクがある場合	{pageId: "page-with-existing-share", userId: "user-uuid", expiresIn: 7}	{success: true, data: {shareUrl: "...", token: "new-token", previousTokenRevoked: true}}	既存の共有リンクを無効化して新規作成	正常系	未実装
+アクセス制限付き共有リンク	{pageId: "page-uuid", userId: "user-uuid", expiresIn: 7, accessLimit: 10}	{success: true, data: {shareUrl: "...", token: "...", maxAccess: 10, expiresAt: Date}}	アクセス回数制限付きの共有リンク	正常系	未実装
+ドメイン制限付き共有リンク	{pageId: "page-uuid", userId: "user-uuid", expiresIn: 7, allowedDomains: ["example.com"]}	{success: true, data: {shareUrl: "...", token: "...", allowedDomains: ["example.com"]}}	特定ドメインからのアクセスのみ許可	正常系	未実装
+共有リンク作成数の上限到達	{pageId: "page-uuid", userId: "user-with-max-shares", expiresIn: 7}	{success: false, error: "Share link limit exceeded"}	ユーザーの共有リンク作成数が上限に達している	境界値	未実装

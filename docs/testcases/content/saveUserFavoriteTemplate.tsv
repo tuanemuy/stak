@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なお気に入りテンプレートの保存	{userId: "user-uuid", templateId: "temp-uuid"}	{success: true, data: {favoriteId: "fav-uuid", savedAt: Date}}	テンプレートが存在し、ユーザーがアクセス可能	正常系	未実装
+存在しないユーザーでの保存	{userId: "non-existent-uuid", templateId: "temp-uuid"}	{success: false, error: "User not found"}	指定されたユーザーIDが存在しない	異常系	未実装
+存在しないテンプレートの保存	{userId: "user-uuid", templateId: "non-existent-uuid"}	{success: false, error: "Template not found"}	指定されたテンプレートIDが存在しない	異常系	未実装
+権限のないテンプレートの保存	{userId: "user-uuid", templateId: "private-temp-uuid"}	{success: false, error: "Access denied"}	アクセス権限のないプライベートテンプレート	異常系	未実装
+既にお気に入り登録済みのテンプレート	{userId: "user-uuid", templateId: "already-favorite-temp"}	{success: false, error: "Template already in favorites"}	既にお気に入りに登録されているテンプレート	異常系	未実装
+削除されたテンプレートの保存試行	{userId: "user-uuid", templateId: "deleted-temp-uuid"}	{success: false, error: "Template not found"}	論理削除されたテンプレートをお気に入りに追加	異常系	未実装
+お気に入り数の上限到達	{userId: "user-with-max-favorites", templateId: "temp-uuid"}	{success: false, error: "Favorites limit exceeded"}	ユーザーのお気に入り数が上限に達している	境界値	未実装
+お気に入り登録とメタデータ保存	{userId: "user-uuid", templateId: "temp-uuid", metadata: {notes: "Great for portfolio sites", tags: ["responsive", "modern"]}}	{success: true, data: {favoriteId: "fav-uuid", hasMetadata: true, savedAt: Date}}	メモやタグも一緒に保存	正常系	未実装
+公開テンプレートのお気に入り登録	{userId: "user-uuid", templateId: "public-temp-uuid"}	{success: true, data: {favoriteId: "fav-uuid", templateType: "public", savedAt: Date}}	パブリックテンプレートをお気に入りに追加	正常系	未実装
+有料テンプレートのお気に入り登録	{userId: "user-uuid", templateId: "premium-temp-uuid"}	{success: true, data: {favoriteId: "fav-uuid", templateType: "premium", requiresPurchase: true}}	有料テンプレートのお気に入り登録（購入は別途必要）	正常系	未実装

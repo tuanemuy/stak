@@ -1,0 +1,16 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なサポートチケットの作成	ticketData: {userId: "valid-user-id", subject: "Login Issue", description: "Cannot login to account", priority: "medium"}	チケット作成成功レスポンス（チケットID）	有効なユーザーIDとチケットデータ	正常系	未実装
+存在しないユーザーIDでのサポートチケット作成	ticketData: {userId: "nonexistent-user-id", subject: "Issue", description: "Description"}	エラー（ユーザー未発見）	該当ユーザーが存在しない	異常系	未実装
+空のユーザーIDでのサポートチケット作成	ticketData: {userId: "", subject: "Issue", description: "Description"}	バリデーションエラー	なし	異常系	未実装
+無効なユーザーIDフォーマットでのサポートチケット作成	ticketData: {userId: "invalid-uuid-format", subject: "Issue", description: "Description"}	バリデーションエラー	なし	異常系	未実装
+削除されたユーザーでのサポートチケット作成	ticketData: {userId: "deleted-user-id", subject: "Issue", description: "Description"}	エラー（ユーザー削除済み）	削除されたユーザーIDが存在する	異常系	未実装
+BANされたユーザーでのサポートチケット作成	ticketData: {userId: "banned-user-id", subject: "Issue", description: "Description"}	制限付きチケット作成成功レスポンス	BANされたユーザーIDが存在する	正常系	未実装
+空の件名でのサポートチケット作成	ticketData: {userId: "valid-user-id", subject: "", description: "Description"}	バリデーションエラー	なし	異常系	未実装
+空の説明でのサポートチケット作成	ticketData: {userId: "valid-user-id", subject: "Issue", description: ""}	バリデーションエラー	なし	異常系	未実装
+無効な優先度でのサポートチケット作成	ticketData: {userId: "valid-user-id", subject: "Issue", description: "Description", priority: "invalid"}	バリデーションエラー	無効な優先度	異常系	未実装
+過度に長い件名でのサポートチケット作成	ticketData: {userId: "valid-user-id", subject: "very long subject...", description: "Description"}	バリデーションエラー	最大長を超える件名	境界値	未実装
+過度に長い説明でのサポートチケット作成	ticketData: {userId: "valid-user-id", subject: "Issue", description: "very long description..."}	バリデーションエラー	最大長を超える説明	境界値	未実装
+緊急優先度でのサポートチケット作成	ticketData: {userId: "valid-user-id", subject: "Critical Issue", description: "System down", priority: "urgent"}	緊急チケット作成成功レスポンス	緊急度が高い問題	正常系	未実装
+添付ファイル付きサポートチケット作成	ticketData: {userId: "valid-user-id", subject: "Bug Report", description: "Screenshot attached", attachments: ["screenshot.png"]}	添付ファイル付きチケット作成成功レスポンス	添付ファイルを含む問題報告	正常系	未実装
+カテゴリ付きサポートチケット作成	ticketData: {userId: "valid-user-id", subject: "Payment Issue", description: "Cannot process payment", category: "billing"}	カテゴリ付きチケット作成成功レスポンス	特定カテゴリの問題	正常系	未実装
+匿名でのサポートチケット作成	ticketData: {email: "anonymous@example.com", subject: "General Inquiry", description: "Question about service"}	匿名チケット作成成功レスポンス	匿名ユーザーからの問い合わせ	正常系	未実装

@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なマーケットプレイスへの公開	{componentId: "comp-uuid", userId: "user-uuid", publishSettings: {title: "Awesome Button", description: "...", price: 10, category: "UI"}}	{success: true, data: {publicationId: "pub-uuid", publishedAt: Date, status: "pending_review"}}	コンポーネントが存在し、ユーザーが公開権限を持つ	正常系	未実装
+存在しないコンポーネントの公開	{componentId: "non-existent-uuid", userId: "user-uuid", publishSettings: {...}}	{success: false, error: "Component not found"}	指定されたコンポーネントIDが存在しない	異常系	未実装
+権限のないコンポーネントの公開	{componentId: "comp-uuid", userId: "unauthorized-user", publishSettings: {...}}	{success: false, error: "Access denied"}	他ユーザーのコンポーネントの公開を試行	異常系	未実装
+既に公開済みのコンポーネント	{componentId: "published-comp-uuid", userId: "user-uuid", publishSettings: {...}}	{success: false, error: "Component already published"}	既にマーケットプレイスに公開済み	異常系	未実装
+無効な公開設定	{componentId: "comp-uuid", userId: "user-uuid", publishSettings: {title: "", price: -10}}	{success: false, error: "Invalid publish settings"}	空のタイトルや負の価格	異常系	未実装
+無料コンポーネントの公開	{componentId: "comp-uuid", userId: "user-uuid", publishSettings: {title: "Free Button", description: "...", price: 0, category: "UI"}}	{success: true, data: {publicationId: "pub-uuid", publishedAt: Date, isFree: true}}	無料のコンポーネントとして公開	正常系	未実装
+スクリーンショット付きの公開	{componentId: "comp-uuid", userId: "user-uuid", publishSettings: {...}, screenshots: ["screenshot1.png", "screenshot2.png"]}	{success: true, data: {publicationId: "pub-uuid", screenshots: ["url1", "url2"], publishedAt: Date}}	プレビュー画像を含む公開	正常系	未実装
+ドキュメント付きの公開	{componentId: "comp-uuid", userId: "user-uuid", publishSettings: {...}, documentation: {readme: "...", examples: [...]}}	{success: true, data: {publicationId: "pub-uuid", hasDocumentation: true, publishedAt: Date}}	使用例やドキュメントを含む公開	正常系	未実装
+ライセンス指定での公開	{componentId: "comp-uuid", userId: "user-uuid", publishSettings: {...}, license: "MIT"}	{success: true, data: {publicationId: "pub-uuid", license: "MIT", publishedAt: Date}}	特定ライセンスでの公開	正常系	未実装
+公開審査の自動承認	{componentId: "verified-comp-uuid", userId: "verified-user", publishSettings: {...}}	{success: true, data: {publicationId: "pub-uuid", status: "approved", publishedAt: Date}}	認証済みユーザーの高品質コンポーネント	正常系	未実装

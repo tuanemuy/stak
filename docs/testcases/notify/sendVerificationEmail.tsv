@@ -1,0 +1,16 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な認証メールの送信	email: "user@example.com", verificationToken: "valid-token"	送信成功レスポンス	有効なメールアドレスと認証トークン	正常系	未実装
+無効なメールアドレスでの認証メール送信	email: "invalid-email", verificationToken: "valid-token"	バリデーションエラー	無効なメールアドレス形式	異常系	未実装
+空のメールアドレスでの認証メール送信	email: "", verificationToken: "valid-token"	バリデーションエラー	なし	異常系	未実装
+無効な認証トークンでの認証メール送信	email: "user@example.com", verificationToken: "invalid-token"	バリデーションエラー	無効な認証トークン形式	異常系	未実装
+空の認証トークンでの認証メール送信	email: "user@example.com", verificationToken: ""	バリデーションエラー	なし	異常系	未実装
+既に認証済みメールアドレスへの認証メール送信	email: "verified@example.com", verificationToken: "valid-token"	エラー（既に認証済み）	既に認証済みのメールアドレス	異常系	未実装
+期限切れ認証トークンでの認証メール送信	email: "user@example.com", verificationToken: "expired-token"	エラー（トークン期限切れ）	期限切れの認証トークン	異常系	未実装
+存在しないメールアドレスへの認証メール送信	email: "nonexistent@example.com", verificationToken: "valid-token"	送信成功レスポンス（但し配信失敗）	存在しないメールアドレス	正常系	未実装
+使用済み認証トークンでの認証メール送信	email: "user@example.com", verificationToken: "used-token"	エラー（トークン使用済み）	使用済みの認証トークン	異常系	未実装
+特殊文字を含むメールアドレスでの認証メール送信	email: "user+test@example.com", verificationToken: "valid-token"	送信成功レスポンス	特殊文字を含む有効なメールアドレス	正常系	未実装
+国際化ドメインメールアドレスでの認証メール送信	email: "user@日本.com", verificationToken: "valid-token"	送信成功レスポンス	国際化ドメインの有効なメールアドレス	正常系	未実装
+長いメールアドレスでの認証メール送信	email: "very-long-email-address@example.com", verificationToken: "valid-token"	送信成功レスポンス	最大長のメールアドレス	境界値	未実装
+短い認証トークンでの認証メール送信	email: "user@example.com", verificationToken: "abc"	バリデーションエラー	最小長未満の認証トークン	境界値	未実装
+長い認証トークンでの認証メール送信	email: "user@example.com", verificationToken: "very-long-token..."	バリデーションエラー	最大長を超える認証トークン	境界値	未実装
+メール送信サービス障害時の認証メール送信	email: "user@example.com", verificationToken: "valid-token"	エラー（送信サービス障害）	メール送信サービスが利用不可	異常系	未実装

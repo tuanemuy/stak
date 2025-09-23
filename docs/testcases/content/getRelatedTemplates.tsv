@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な関連テンプレートの取得	{templateId: "temp-uuid", userId: "user-uuid"}	{success: true, data: {relatedTemplates: [{id: "related1", name: "Similar Blog", similarity: 0.85}, ...], count: 8}}	テンプレートが存在し、類似するテンプレートがある	正常系	未実装
+存在しないテンプレートの関連取得	{templateId: "non-existent-uuid", userId: "user-uuid"}	{success: false, error: "Template not found"}	指定されたテンプレートIDが存在しない	異常系	未実装
+関連テンプレートが存在しない場合	{templateId: "unique-temp-uuid", userId: "user-uuid"}	{success: true, data: {relatedTemplates: [], count: 0}}	類似するテンプレートが存在しない	正常系	未実装
+カテゴリベースの関連テンプレート	{templateId: "blog-temp-uuid", userId: "user-uuid", matchBy: "category"}	{success: true, data: {relatedTemplates: [...same category...], count: 12}}	同じカテゴリのテンプレートを関連として取得	正常系	未実装
+タグベースの関連テンプレート	{templateId: "temp-uuid", userId: "user-uuid", matchBy: "tags"}	{success: true, data: {relatedTemplates: [...similar tags...], count: 6}}	共通タグを持つテンプレートを関連として取得	正常系	未実装
+類似度スコア付きの取得	{templateId: "temp-uuid", userId: "user-uuid", includeSimilarity: true}	{success: true, data: {relatedTemplates: [{..., similarityScore: 0.85}, ...], count: 8}}	類似度スコアも含めて取得	正常系	未実装
+除外条件付きの関連取得	{templateId: "temp-uuid", userId: "user-uuid", exclude: {authorId: "same-author-uuid"}}	{success: true, data: {relatedTemplates: [...different authors...], count: 5}}	同じ作者のテンプレートを除外	正常系	未実装
+価格帯を考慮した関連取得	{templateId: "premium-temp-uuid", userId: "user-uuid", considerPricing: true}	{success: true, data: {relatedTemplates: [...similar price range...], count: 7}}	類似価格帯のテンプレートを優先	正常系	未実装
+人気度を考慮した関連取得	{templateId: "temp-uuid", userId: "user-uuid", boostPopular: true}	{success: true, data: {relatedTemplates: [...popular first...], count: 10}}	人気の高いテンプレートを優先表示	正常系	未実装
+制限数付きの関連取得	{templateId: "temp-uuid", userId: "user-uuid", limit: 5}	{success: true, data: {relatedTemplates: [...top 5...], count: 5, hasMore: true}}	関連テンプレートを最大5件に制限	正常系	未実装

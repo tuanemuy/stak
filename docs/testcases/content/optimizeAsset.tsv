@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な画像の最適化	{assetId: "asset-uuid", userId: "user-uuid", optimization: {quality: 80, format: "webp"}}	{success: true, data: {optimizedUrl: "https://cdn.example.com/optimized/uuid.webp", originalSize: 2048576, optimizedSize: 512000}}	有効な画像アセットで、ユーザーがアクセス権限を持つ	正常系	未実装
+存在しないアセットの最適化	{assetId: "non-existent-uuid", userId: "user-uuid", optimization: {...}}	{success: false, error: "Asset not found"}	指定されたアセットIDが存在しない	異常系	未実装
+権限のないアセットの最適化	{assetId: "asset-uuid", userId: "unauthorized-user", optimization: {...}}	{success: false, error: "Access denied"}	他ユーザーのアセットの最適化を試行	異常系	未実装
+サポートされていないファイル形式の最適化	{assetId: "pdf-asset-uuid", userId: "user-uuid", optimization: {...}}	{success: false, error: "Asset format not supported for optimization"}	画像以外のファイルの最適化を試行	異常系	未実装
+無効な品質設定	{assetId: "asset-uuid", userId: "user-uuid", optimization: {quality: 150}}	{success: false, error: "Invalid quality setting"}	1-100の範囲外の品質設定	異常系	未実装
+サポートされていない出力形式	{assetId: "asset-uuid", userId: "user-uuid", optimization: {format: "unsupported"}}	{success: false, error: "Unsupported output format"}	サポートされていない画像形式を指定	異常系	未実装
+既に最適化されたアセット	{assetId: "optimized-asset-uuid", userId: "user-uuid", optimization: {...}}	{success: true, data: {message: "Asset already optimized", currentUrl: "...", size: 512000}}	既に最適化済みのアセット	正常系	未実装
+複数サイズでの最適化	{assetId: "asset-uuid", userId: "user-uuid", optimization: {sizes: [{width: 800, height: 600}, {width: 400, height: 300}]}}	{success: true, data: {variants: [{size: "800x600", url: "..."}, {size: "400x300", url: "..."}]}}	複数の解像度での最適化	正常系	未実装
+プログレッシブJPEGでの最適化	{assetId: "asset-uuid", userId: "user-uuid", optimization: {format: "jpeg", progressive: true}}	{success: true, data: {optimizedUrl: "...", isProgressive: true}}	プログレッシブJPEG形式での最適化	正常系	未実装
+最適化処理のタイムアウト	{assetId: "very-large-asset-uuid", userId: "user-uuid", optimization: {...}}	{success: false, error: "Optimization timeout"}	処理時間が制限を超える大きなファイル	境界値	未実装

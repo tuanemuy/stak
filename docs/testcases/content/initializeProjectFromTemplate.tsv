@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なテンプレートからのプロジェクト初期化	{templateId: "temp-uuid", userId: "user-uuid", initialSettings: {siteName: "My Website", domain: "mysite.com"}}	{success: true, data: {projectId: "project-uuid", initializationId: "init-uuid", progress: 100, completedAt: Date}}	テンプレートが存在し、ユーザーがアクセス権限を持つ	正常系	未実装
+存在しないテンプレートからの初期化	{templateId: "non-existent-uuid", userId: "user-uuid", initialSettings: {...}}	{success: false, error: "Template not found"}	指定されたテンプレートIDが存在しない	異常系	未実装
+権限のないテンプレートからの初期化	{templateId: "private-temp-uuid", userId: "unauthorized-user", initialSettings: {...}}	{success: false, error: "Access denied"}	プライベートテンプレートから初期化を試行	異常系	未実装
+無効な初期設定	{templateId: "temp-uuid", userId: "user-uuid", initialSettings: {siteName: "", domain: "invalid-domain"}}	{success: false, error: "Invalid initialization settings"}	空のサイト名や無効なドメイン	異常系	未実装
+段階的初期化の開始	{templateId: "large-temp-uuid", userId: "user-uuid", initialSettings: {...}, async: true}	{success: true, data: {initializationId: "init-uuid", status: "in_progress", estimatedTime: 300}}	大きなテンプレートの非同期初期化	正常系	未実装
+カスタムコンテンツでの初期化	{templateId: "temp-uuid", userId: "user-uuid", initialSettings: {...}, customContent: {aboutText: "Custom about text", contactEmail: "test@example.com"}}	{success: true, data: {projectId: "project-uuid", customContentApplied: true, completedAt: Date}}	カスタムコンテンツを適用して初期化	正常系	未実装
+選択ページのみで初期化	{templateId: "temp-uuid", userId: "user-uuid", initialSettings: {...}, selectedPages: ["home", "about"]}	{success: true, data: {projectId: "project-uuid", pagesCreated: 2, skippedPages: 3}}	テンプレートの一部ページのみで初期化	正常系	未実装
+アセット最適化付きの初期化	{templateId: "temp-uuid", userId: "user-uuid", initialSettings: {...}, optimizeAssets: true}	{success: true, data: {projectId: "project-uuid", assetsOptimized: 15, originalSize: 5120000, optimizedSize: 2048000}}	画像等のアセットを最適化して初期化	正常系	未実装
+有料テンプレートからの初期化	{templateId: "premium-temp-uuid", userId: "user-uuid", initialSettings: {...}}	{success: false, error: "Template purchase required"}	購入していない有料テンプレートから初期化	異常系	未実装
+初期化の進行状況取得	{initializationId: "init-uuid", userId: "user-uuid"}	{success: true, data: {initializationId: "init-uuid", status: "in_progress", progress: 65, currentStep: "Processing assets"}}	非同期初期化の進行状況を確認	正常系	未実装

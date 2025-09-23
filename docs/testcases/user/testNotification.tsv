@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なテスト通知送信	userId: "valid-user-id", notificationType: "email"	送信成功	有効なユーザーIDと通知設定が存在する	正常系	未実装
+存在しないユーザーIDでのテスト通知送信	userId: "nonexistent-user-id", notificationType: "email"	エラー（ユーザー未発見）	該当ユーザーが存在しない	異常系	未実装
+無効な通知タイプでのテスト通知送信	userId: "valid-user-id", notificationType: "invalid-type"	バリデーションエラー	なし	異常系	未実装
+無効化された通知タイプでのテスト送信	userId: "valid-user-id", notificationType: "push"	送信失敗（通知無効化済み）	プッシュ通知が無効化されたユーザーが存在する	正常系	未実装
+空のユーザーIDでのテスト通知送信	userId: "", notificationType: "email"	バリデーションエラー	なし	異常系	未実装
+SMS通知のテスト送信	userId: "valid-user-id", notificationType: "sms"	送信成功	SMS通知が有効なユーザーが存在する	正常系	未実装
+プッシュ通知のテスト送信	userId: "valid-user-id", notificationType: "push"	送信成功	プッシュ通知が有効なユーザーが存在する	正常系	未実装
+削除されたユーザーでのテスト通知送信	userId: "deleted-user-id", notificationType: "email"	エラー（ユーザー削除済み）	削除されたユーザーIDが存在する	異常系	未実装
+BANされたユーザーでのテスト通知送信	userId: "banned-user-id", notificationType: "email"	エラー（アカウント停止）	BANされたユーザーIDが存在する	異常系	未実装
+カスタムメッセージでのテスト通知送信	userId: "valid-user-id", notificationType: "email", customMessage: "Test Message"	カスタムメッセージで送信成功	有効なユーザーIDが存在する	正常系	未実装

@@ -1,0 +1,20 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なメディアファイル取得	{itemId: "item-uuid"}	{success: true, data: {media: [{id: "media1", type: "screenshot", url: "https://...", caption: "Main view", order: 1}, {id: "media2", type: "video", url: "https://...", caption: "Demo video", duration: 120}], totalCount: 5}}	アイテムにメディアファイルが関連付けられている	正常系	未実装
+スクリーンショットのみ取得	{itemId: "item-uuid", mediaType: "screenshot"}	{success: true, data: {media: [{id: "media1", type: "screenshot", url: "https://...", caption: "Main view"}, ...], totalCount: 3, filteredType: "screenshot"}}	アイテムにスクリーンショットが存在する	正常系	未実装
+動画のみ取得	{itemId: "item-uuid", mediaType: "video"}	{success: true, data: {media: [{id: "media2", type: "video", url: "https://...", caption: "Demo video", duration: 120, thumbnail: "https://..."}], totalCount: 2, filteredType: "video"}}	アイテムに動画が存在する	正常系	未実装
+サムネイル付きメディア取得	{itemId: "item-uuid", includeThumbnails: true}	{success: true, data: {media: [{id: "media1", type: "screenshot", url: "https://...", thumbnail: "https://...thumb", thumbnailSize: {width: 200, height: 150}}, ...], totalCount: 5}}	メディアファイルのサムネイルが生成されている	正常系	未実装
+高解像度メディア取得	{itemId: "item-uuid", resolution: "high"}	{success: true, data: {media: [{id: "media1", type: "screenshot", url: "https://...hd", resolution: "1920x1080", fileSize: 2048576}, ...], totalCount: 5}}	高解像度のメディアファイルが存在する	正常系	未実装
+ページネーション付き取得	{itemId: "item-uuid", pagination: {page: 1, limit: 3}}	{success: true, data: {media: [...first 3 items...], totalCount: 8, page: 1, limit: 3, hasMore: true}}	多数のメディアファイルが存在する	正常系	未実装
+並び順指定取得	{itemId: "item-uuid", sortBy: "order", order: "asc"}	{success: true, data: {media: [...sorted by order...], totalCount: 5, sortBy: "order", order: "asc"}}	メディアファイルに順序が設定されている	正常系	未実装
+作成日順取得	{itemId: "item-uuid", sortBy: "createdAt", order: "desc"}	{success: true, data: {media: [...sorted by creation date...], totalCount: 5, sortBy: "createdAt", order: "desc"}}	メディアファイルに作成日が記録されている	正常系	未実装
+ファイルサイズ情報付き取得	{itemId: "item-uuid", includeFileInfo: true}	{success: true, data: {media: [{id: "media1", type: "screenshot", url: "https://...", fileSize: 1024768, format: "PNG", dimensions: {width: 1920, height: 1080}}, ...], totalCount: 5}}	メディアファイルの詳細情報が存在する	正常系	未実装
+圧縮版メディア取得	{itemId: "item-uuid", compressed: true}	{success: true, data: {media: [{id: "media1", type: "screenshot", url: "https://...compressed", originalUrl: "https://...original", compressionRatio: 0.3}, ...], totalCount: 5}}	圧縮版のメディアファイルが存在する	正常系	未実装
+アクセス制御付き取得	{itemId: "item-uuid", userId: "user-uuid"}	{success: true, data: {media: [...accessible media...], totalCount: 3, restricted: 2}}	一部のメディアファイルにアクセス制限がある	正常系	未実装
+メタデータ付き取得	{itemId: "item-uuid", includeMetadata: true}	{success: true, data: {media: [{id: "media1", type: "screenshot", url: "https://...", metadata: {camera: "Screenshot Tool", timestamp: "2025-09-20T10:00:00Z", tags: ["ui", "component"]}}, ...], totalCount: 5}}	メディアファイルにメタデータが存在する	正常系	未実装
+メディアファイルが存在しない	{itemId: "item-without-media"}	{success: true, data: {media: [], totalCount: 0}}	アイテムにメディアファイルが関連付けられていない	正常系	未実装
+存在しないアイテム	{itemId: "non-existent-uuid"}	{success: false, error: "Item not found"}	指定されたアイテムIDが存在しない	異常系	未実装
+無効なアイテムID	{itemId: "invalid-uuid"}	{success: false, error: "Invalid item ID"}	無効なアイテムIDを指定	異常系	未実装
+無効なメディアタイプ	{itemId: "item-uuid", mediaType: "invalid-type"}	{success: false, error: "Invalid media type"}	存在しないメディアタイプを指定	異常系	未実装
+無効な解像度指定	{itemId: "item-uuid", resolution: "invalid"}	{success: false, error: "Invalid resolution option"}	無効な解像度オプションを指定	異常系	未実装
+アクセス権限なし	{itemId: "private-item-uuid", userId: "unauthorized-user"}	{success: false, error: "Access denied"}	アクセス権限のないアイテムのメディアを要求	異常系	未実装
+メディアファイル破損	{itemId: "corrupted-media-item"}	{success: false, error: "Media files corrupted or unavailable"}	メディアファイルが破損しているアイテム	異常系	未実装

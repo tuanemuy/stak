@@ -4,7 +4,8 @@
 
 - `docs/requirements.tsv` に要件を定義した
 - `docs/frontend.md` にフロントエンドの実装例を記載した
-- `docs/pages.md` にページ構成を記載した
+- `docs/pages.tsv` にページ一覧を記載した
+- `docs/page_details.md` に各ページの詳細を記載した
 
 ## タスク
 

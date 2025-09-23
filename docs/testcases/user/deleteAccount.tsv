@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なアカウント削除	userId: "valid-user-id", confirmationInfo: { password: "currentPassword123", confirm: true }	削除成功、データアーカイブ	有効なユーザーIDと正しいパスワード	正常系	未実装
+間違ったパスワードでのアカウント削除	userId: "valid-user-id", confirmationInfo: { password: "wrongPassword", confirm: true }	エラー（パスワード不正）	有効なユーザーIDが存在する	異常系	未実装
+確認なしでのアカウント削除	userId: "valid-user-id", confirmationInfo: { password: "currentPassword123", confirm: false }	エラー（確認必須）	有効なユーザーIDが存在する	異常系	未実装
+存在しないユーザーIDでのアカウント削除	userId: "nonexistent-user-id", confirmationInfo: { password: "anyPassword", confirm: true }	エラー（ユーザー未発見）	該当ユーザーが存在しない	異常系	未実装
+空のユーザーIDでのアカウント削除	userId: "", confirmationInfo: { password: "currentPassword123", confirm: true }	バリデーションエラー	なし	異常系	未実装
+既に削除済みのアカウント削除	userId: "already-deleted-user-id", confirmationInfo: { password: "currentPassword123", confirm: true }	エラー（アカウント既に削除済み）	既に削除済みのユーザーIDが存在する	異常系	未実装
+管理者アカウントの削除	userId: "admin-user-id", confirmationInfo: { password: "adminPassword123", confirm: true }	削除成功または特別な削除処理	管理者ユーザーが存在する	境界値	未実装
+アクティブプロジェクトがあるアカウントの削除	userId: "active-projects-user-id", confirmationInfo: { password: "currentPassword123", confirm: true }	削除成功、プロジェクトの適切な処理	アクティブプロジェクトがあるユーザーが存在する	正常系	未実装
+空のパスワードでのアカウント削除	userId: "valid-user-id", confirmationInfo: { password: "", confirm: true }	バリデーションエラー	なし	異常系	未実装
+2FA有効アカウントの削除	userId: "2fa-user-id", confirmationInfo: { password: "currentPassword123", authCode: "123456", confirm: true }	削除成功、2FA設定も削除	2FAが有効なユーザーが存在する	正常系	未実装

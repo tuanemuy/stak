@@ -1,0 +1,16 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+プロジェクト名でのキーワード検索	query: "website", userId: "user123"	該当するプロジェクトリスト	"website"を含むプロジェクトが存在する	正常系	未実装
+部分一致での検索	query: "web", userId: "user123"	"web"を含むプロジェクトリスト	"web"を含むプロジェクトが存在する	正常系	未実装
+大文字小文字を無視した検索	query: "WEB", userId: "user123"	"web"を含むプロジェクトリスト（大文字小文字無視）	"web"を含むプロジェクトが存在する	正常系	未実装
+該当するプロジェクトがない場合	query: "nonexistent", userId: "user123"	空のプロジェクトリスト	該当するプロジェクトが存在しない	正常系	未実装
+プロジェクト説明文での検索	query: "portfolio", userId: "user123"	説明文に"portfolio"を含むプロジェクトリスト	説明文に"portfolio"を含むプロジェクトが存在する	正常系	未実装
+複数キーワードでの検索	query: "website portfolio", userId: "user123"	両方のキーワードを含むプロジェクトリスト	複数キーワードに該当するプロジェクトが存在する	正常系	未実装
+空文字での検索	query: "", userId: "user123"	バリデーションエラーまたは全プロジェクト	-	境界値	未実装
+1文字での検索	query: "a", userId: "user123"	"a"を含むプロジェクトリスト	"a"を含むプロジェクトが存在する	境界値	未実装
+非常に長い検索語	query: "very_long_search_query...", userId: "user123"	バリデーションエラーまたは検索結果	-	境界値	未実装
+特殊文字を含む検索	query: "test@#$%", userId: "user123"	特殊文字を含むプロジェクトリストまたはエラー	-	境界値	未実装
+存在しないユーザーIDを指定	query: "website", userId: "nonexistent"	ユーザー不存在エラーまたは空のリスト	指定したユーザーが存在しない	異常系	未実装
+SQLインジェクション攻撃	query: "'; DROP TABLE projects; --", userId: "user123"	安全な検索結果（攻撃が無効化される）	-	異常系	未実装
+未ログイン状態でのアクセス	query: "website", userId: "user123"	認証エラー（401）	ユーザーが未ログイン	異常系	未実装
+他のユーザーのプロジェクト検索を試行	query: "website", userId: "otherUser"	認可エラー（403）またはアクセス制限	ログインユーザーとは異なるユーザーIDを指定	異常系	未実装
+大量データからの検索	query: "common", userId: "userWithManyProjects"	検索結果（レスポンス時間が許容範囲内）	ユーザーが大量のプロジェクトを持っている	正常系	未実装

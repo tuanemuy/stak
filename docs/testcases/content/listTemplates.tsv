@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なテンプレート一覧の取得	{userId: "user-uuid"}	{success: true, data: {templates: [{id: "temp1", name: "Blog Template", category: "Blog"}, ...], count: 20}}	ユーザーがアクセス可能なテンプレートが存在する	正常系	未実装
+存在しないユーザーIDでの取得	{userId: "non-existent-uuid"}	{success: false, error: "User not found"}	指定されたユーザーIDが存在しない	異常系	未実装
+テンプレートが存在しない場合	{userId: "user-without-templates"}	{success: true, data: {templates: [], count: 0}}	アクセス可能なテンプレートが存在しない	正常系	未実装
+ページネーション付き取得	{userId: "user-uuid", pagination: {page: 2, limit: 10}}	{success: true, data: {templates: [...], count: 50, currentPage: 2, totalPages: 5}}	2ページ目のテンプレートを取得	正常系	未実装
+ソート順指定での取得	{userId: "user-uuid", sortBy: "popularity", sortOrder: "desc"}	{success: true, data: {templates: [...sorted by popularity...], count: 20}}	人気度の降順でソート	正常系	未実装
+公開ステータスでのフィルタリング	{userId: "user-uuid", filter: {isPublic: true}}	{success: true, data: {templates: [...public templates...], count: 15}}	公開テンプレートのみを取得	正常系	未実装
+作成者でのフィルタリング	{userId: "user-uuid", filter: {createdBy: "specific-user-uuid"}}	{success: true, data: {templates: [...user templates...], count: 5}}	特定ユーザーが作成したテンプレートのみ	正常系	未実装
+価格帯でのフィルタリング	{userId: "user-uuid", filter: {priceRange: {min: 0, max: 50}}}	{success: true, data: {templates: [...filtered by price...], count: 12}}	指定価格帯のテンプレートのみ	正常系	未実装
+お気に入りテンプレートのみ取得	{userId: "user-uuid", filter: {favoritesOnly: true}}	{success: true, data: {templates: [...favorite templates...], count: 8}}	ユーザーがお気に入り登録したテンプレート	正常系	未実装
+複数条件での複合フィルタリング	{userId: "user-uuid", filter: {category: "E-commerce", priceRange: {min: 0, max: 100}}, sortBy: "rating"}	{success: true, data: {templates: [...filtered and sorted...], count: 7}}	カテゴリ、価格、評価での複合フィルタ	正常系	未実装

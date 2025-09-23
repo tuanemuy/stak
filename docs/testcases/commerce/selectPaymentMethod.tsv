@@ -1,0 +1,14 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なクレジットカード選択	userId: "user_001", paymentMethodId: "pm_card_001"	{"success": true, "selectedPaymentMethod": {"id": "pm_card_001", "type": "card", "brand": "visa", "last4": "4242"}, "processingFee": 89}	登録済みカードがあるユーザーが存在する	正常系	未実装
+正常なPayPal選択	userId: "user_002", paymentMethodId: "pm_paypal_001"	{"success": true, "selectedPaymentMethod": {"id": "pm_paypal_001", "type": "paypal", "email": "user@example.com"}, "processingFee": 120}	登録済みPayPalがあるユーザーが存在する	正常系	未実装
+デフォルト支払い方法の自動選択	userId: "user_003"	{"success": true, "selectedPaymentMethod": {"id": "pm_default", "type": "card", "brand": "mastercard", "last4": "5555", "isDefault": true}, "autoSelected": true}	デフォルト支払い方法があるユーザーが存在する	正常系	未実装
+新しいカード追加と選択	userId: "user_004", newCard: {"token": "stripe_token_123", "brand": "amex", "last4": "0005"}	{"success": true, "selectedPaymentMethod": {"id": "pm_new_001", "type": "card", "brand": "amex", "last4": "0005"}, "newMethodAdded": true}	有効なカードトークンが提供される	正常系	未実装
+Apple Pay選択	userId: "user_005", paymentMethodId: "apple_pay"	{"success": true, "selectedPaymentMethod": {"id": "apple_pay", "type": "apple_pay"}, "requiresDeviceVerification": true}	Apple Pay対応デバイスのユーザーが存在する	正常系	未実装
+Google Pay選択	userId: "user_006", paymentMethodId: "google_pay"	{"success": true, "selectedPaymentMethod": {"id": "google_pay", "type": "google_pay"}, "requiresDeviceVerification": true}	Google Pay対応デバイスのユーザーが存在する	正常系	未実装
+存在しない支払い方法選択	userId: "user_007", paymentMethodId: "pm_nonexistent"	エラーメッセージ: "指定された支払い方法が見つかりません"	該当支払い方法が存在しない	異常系	未実装
+他のユーザーの支払い方法選択	userId: "user_008", paymentMethodId: "pm_other_user"	エラーメッセージ: "指定された支払い方法にアクセスする権限がありません"	他のユーザーの支払い方法IDが指定される	異常系	未実装
+無効な支払い方法選択	userId: "user_009", paymentMethodId: "pm_expired"	エラーメッセージ: "選択された支払い方法は無効です（期限切れ）"	期限切れの支払い方法が選択される	異常系	未実装
+支払い方法未登録ユーザーでの選択	userId: "user_010", paymentMethodId: "pm_001"	エラーメッセージ: "支払い方法が登録されていません"	支払い方法が未登録のユーザー	異常系	未実装
+存在しないユーザーIDでの選択	userId: "user_nonexistent", paymentMethodId: "pm_001"	エラーメッセージ: "ユーザーが見つかりません"	該当ユーザーが存在しない	異常系	未実装
+無効なカードトークンでの新規追加	userId: "user_011", newCard: {"token": "invalid_token", "brand": "visa", "last4": "4242"}	エラーメッセージ: "無効なカード情報です"	無効なカードトークンが提供される	異常系	未実装
+空のパラメータでの選択	userId: "", paymentMethodId: ""	バリデーションエラー: "ユーザーIDと支払い方法IDが必要です"	必須パラメータが不足	異常系	未実装

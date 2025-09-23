@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+アラートルール作成	アラート設定: {name: "高CPU使用率", condition: "cpu > 80", action: "email"}	ルール作成成功	管理者権限を持つ	正常系	未実装
+アラート通知先設定	アラート設定: {recipients: ["admin@example.com"], channels: ["email", "slack"]}	通知先設定成功	管理者権限を持つ	正常系	未実装
+アラート閾値変更	アラート設定: {alertId: "alert123", threshold: 90}	閾値更新成功	管理者権限を持つ	正常系	未実装
+アラート一時停止	アラート設定: {alertId: "alert123", enabled: false}	アラート無効化成功	管理者権限を持つ	正常系	未実装
+アラート履歴確認	アラート設定: {action: "history", period: "last7days"}	アラート発生履歴	管理者権限を持つ	正常系	未実装
+権限不足での管理	アラート設定: {name: "新規アラート"}	権限エラーメッセージ	一般ユーザー権限のみ	異常系	未実装
+無効な条件式	アラート設定: {name: "無効", condition: "invalid syntax"}	バリデーションエラー	管理者権限を持つ	異常系	未実装
+存在しないアラートの更新	アラート設定: {alertId: "nonexistent", enabled: false}	アラート不存在エラー	管理者権限を持つ	異常系	未実装
+アラート嵐の制御	アラート設定: {suppressDuplicates: true, cooldown: 300}	重複アラート抑制	管理者権限、大量アラート発生	境界値	未実装
+アラートテスト送信	アラート設定: {alertId: "alert123", action: "test"}	テスト通知送信成功	管理者権限を持つ	境界値	未実装

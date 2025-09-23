@@ -1,0 +1,13 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な領収書ダウンロード	orderId: "order_001", userId: "user123"	{"success": true, "downloadUrl": "https://example.com/receipt/order_001.pdf", "fileName": "receipt_order_001.pdf", "expiresAt": "2024-01-01T10:00:00Z"}	完了済みの注文と有効な領収書が存在する	正常系	未実装
+領収書の再ダウンロード	orderId: "order_002", userId: "user456"	{"success": true, "downloadUrl": "https://example.com/receipt/order_002.pdf", "fileName": "receipt_order_002.pdf", "previousDownloads": 3}	既にダウンロード履歴がある領収書が存在する	正常系	未実装
+法人顧客の領収書ダウンロード	orderId: "order_business", userId: "business_user"	{"success": true, "downloadUrl": "https://example.com/receipt/order_business.pdf", "fileName": "receipt_order_business.pdf", "businessReceipt": true}	法人顧客の完了済み注文が存在する	正常系	未実装
+税金詳細付き領収書ダウンロード	orderId: "order_003", userId: "user789"	{"success": true, "downloadUrl": "https://example.com/receipt/order_003.pdf", "fileName": "receipt_order_003.pdf", "includeTaxDetails": true}	税金計算が含まれる注文が存在する	正常系	未実装
+他のユーザーの領収書ダウンロード試行	orderId: "order_001", userId: "other_user"	エラーメッセージ: "この注文の領収書にアクセスする権限がありません"	他のユーザーの注文IDが指定される	異常系	未実装
+存在しない注文IDでのダウンロード	orderId: "order_nonexistent", userId: "user123"	エラーメッセージ: "指定された注文が見つかりません"	該当注文が存在しない	異常系	未実装
+未完了注文の領収書ダウンロード	orderId: "order_pending", userId: "user123"	エラーメッセージ: "未完了の注文の領収書はダウンロードできません"	決済処理中の注文が存在する	異常系	未実装
+キャンセル済み注文の領収書ダウンロード	orderId: "order_cancelled", userId: "user123"	エラーメッセージ: "キャンセル済みの注文の領収書はダウンロードできません"	キャンセル済みの注文が存在する	異常系	未実装
+存在しないユーザーIDでのダウンロード	orderId: "order_001", userId: "nonexistent_user"	エラーメッセージ: "ユーザーが見つかりません"	該当ユーザーが存在しない	異常系	未実装
+BANされたユーザーでのダウンロード	orderId: "order_001", userId: "banned_user"	エラーメッセージ: "アカウントが停止されているため領収書をダウンロードできません"	BANされたユーザーが存在する	異常系	未実装
+領収書ファイルが見つからない場合	orderId: "order_missing_receipt", userId: "user123"	{"success": false, "error": "receipt_not_found", "message": "領収書ファイルが見つかりません", "canRegenerate": true}	注文は存在するが領収書ファイルが削除されている	異常系	未実装
+無効なパラメータでのダウンロード	orderId: "", userId: ""	バリデーションエラー: "注文IDとユーザーIDが必要です"	必須パラメータが不足	異常系	未実装

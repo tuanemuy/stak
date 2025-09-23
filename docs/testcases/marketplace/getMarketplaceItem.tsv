@@ -1,0 +1,20 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なアイテム詳細取得	{itemId: "item-uuid"}	{success: true, data: {item: {id: "item-uuid", title: "Button Component", description: "Modern button component", price: 29.99, rating: 4.5, downloads: 1250, seller: {...}, tags: [...], images: [...], createdAt: "2025-09-15T10:00:00Z"}}}	公開されたアイテムが存在する	正常系	未実装
+詳細情報付きアイテム取得	{itemId: "item-uuid", includeDetails: true}	{success: true, data: {item: {...basic info..., details: {features: [...], compatibility: [...], documentation: "...", changelog: [...], license: "MIT", version: "1.2.0"}}}}	アイテムの詳細情報が存在する	正常系	未実装
+販売者情報付き取得	{itemId: "item-uuid", includeSeller: true}	{success: true, data: {item: {...basic info..., seller: {id: "seller-uuid", name: "ComponentCorp", verified: true, totalItems: 15, averageRating: 4.7, joinedAt: "2024-01-15T00:00:00Z"}}}}	販売者の詳細情報が存在する	正常系	未実装
+統計情報付き取得	{itemId: "item-uuid", includeStats: true}	{success: true, data: {item: {...basic info..., stats: {totalDownloads: 1250, weeklyDownloads: 85, monthlyDownloads: 340, totalReviews: 28, averageRating: 4.5, lastDownloadAt: "2025-09-22T14:30:00Z"}}}}	アイテムの統計情報が存在する	正常系	未実装
+バージョン履歴付き取得	{itemId: "item-uuid", includeVersions: true}	{success: true, data: {item: {...basic info..., versions: [{version: "1.2.0", releasedAt: "2025-09-20T10:00:00Z", changes: [...]}, {version: "1.1.0", releasedAt: "2025-08-15T10:00:00Z", changes: [...]}]}}}	アイテムのバージョン履歴が存在する	正常系	未実装
+レビュー概要付き取得	{itemId: "item-uuid", includeReviewSummary: true}	{success: true, data: {item: {...basic info..., reviewSummary: {totalReviews: 28, averageRating: 4.5, ratingDistribution: {5: 15, 4: 8, 3: 3, 2: 1, 1: 1}, recentReviews: [...]}}}}	アイテムのレビューが存在する	正常系	未実装
+関連アイテム付き取得	{itemId: "item-uuid", includeRelated: true, relatedLimit: 5}	{success: true, data: {item: {...basic info..., relatedItems: [{id: "related1", title: "Similar Component", price: 25.99, rating: 4.3}, ...]}}}	関連アイテムが存在する	正常系	未実装
+ユーザー固有情報付き取得	{itemId: "item-uuid", userId: "user-uuid"}	{success: true, data: {item: {...basic info..., userInfo: {purchased: true, purchaseDate: "2025-09-10T12:00:00Z", reviewed: false, inWishlist: true, downloadCount: 3}}}}	ユーザーがアイテムに対してアクションを実行している	正常系	未実装
+プレビューモード取得	{itemId: "item-uuid", previewMode: true}	{success: true, data: {item: {...limited info..., preview: true, fullAccessRequired: true}}}	プレビューモードでの制限された情報取得	正常系	未実装
+特定バージョン取得	{itemId: "item-uuid", version: "1.1.0"}	{success: true, data: {item: {...version 1.1.0 info..., currentVersion: false, version: "1.1.0"}}}	指定されたバージョンのアイテム情報が存在する	正常系	未実装
+キャッシュされた情報取得	{itemId: "item-uuid", useCache: true}	{success: true, data: {item: {...}, fromCache: true, cacheAge: "2h15m", lastUpdated: "2025-09-23T13:15:00Z"}}	アイテム情報のキャッシュが存在する	正常系	未実装
+多言語情報取得	{itemId: "item-uuid", locale: "ja-JP"}	{success: true, data: {item: {id: "item-uuid", title: "ボタンコンポーネント", description: "モダンなボタンコンポーネント", ...}, locale: "ja-JP"}}	多言語対応のアイテム情報が存在する	正常系	未実装
+存在しないアイテム	{itemId: "non-existent-uuid"}	{success: false, error: "Item not found"}	指定されたアイテムIDが存在しない	異常系	未実装
+無効なアイテムID	{itemId: "invalid-uuid"}	{success: false, error: "Invalid item ID"}	無効なアイテムIDを指定	異常系	未実装
+削除されたアイテム	{itemId: "deleted-item-uuid"}	{success: false, error: "Item has been deleted"}	削除済みのアイテムIDを指定	異常系	未実装
+非公開アイテム	{itemId: "private-item-uuid", userId: "unauthorized-user"}	{success: false, error: "Item is not publicly accessible"}	非公開のアイテムIDを指定	異常系	未実装
+無効なバージョン指定	{itemId: "item-uuid", version: "invalid-version"}	{success: false, error: "Invalid version specified"}	存在しないバージョンを指定	異常系	未実装
+無効なロケール	{itemId: "item-uuid", locale: "invalid-locale"}	{success: false, error: "Invalid locale format"}	無効なロケール形式を指定	異常系	未実装
+アクセス権限なし	{itemId: "premium-item-uuid", userId: "free-user"}	{success: false, error: "Insufficient access rights"}	アクセス権限のないプレミアムアイテムを指定	異常系	未実装

@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なテンプレート詳細の取得	{templateId: "temp-uuid", userId: "user-uuid"}	{success: true, data: {id: "temp-uuid", name: "Blog Template", description: "...", pages: [...], assets: [...], createdAt: Date}}	テンプレートが存在し、ユーザーがアクセス権限を持つ	正常系	未実装
+存在しないテンプレートの詳細取得	{templateId: "non-existent-uuid", userId: "user-uuid"}	{success: false, error: "Template not found"}	指定されたテンプレートIDが存在しない	異常系	未実装
+権限のないテンプレートの詳細取得	{templateId: "private-temp-uuid", userId: "unauthorized-user"}	{success: false, error: "Access denied"}	プライベートテンプレートに権限なしでアクセス	異常系	未実装
+削除されたテンプレートの詳細取得	{templateId: "deleted-temp-uuid", userId: "user-uuid"}	{success: false, error: "Template not found"}	論理削除されたテンプレートにアクセス	異常系	未実装
+統計情報を含む詳細取得	{templateId: "temp-uuid", userId: "user-uuid", includeStats: true}	{success: true, data: {id: "temp-uuid", ..., stats: {usageCount: 150, rating: 4.5, favoritesCount: 45}}}	使用統計や評価情報も含めて取得	正常系	未実装
+レビュー情報を含む詳細取得	{templateId: "temp-uuid", userId: "user-uuid", includeReviews: true}	{success: true, data: {id: "temp-uuid", ..., reviews: {rating: 4.5, count: 25, recent: [...]}}}	ユーザーレビューや評価情報を含む	正常系	未実装
+作成者情報を含む詳細取得	{templateId: "temp-uuid", userId: "user-uuid", includeAuthor: true}	{success: true, data: {id: "temp-uuid", ..., author: {id: "author-uuid", name: "Creator Name", verified: true}}}	テンプレート作成者の情報を含む	正常系	未実装
+バージョン履歴を含む詳細取得	{templateId: "temp-uuid", userId: "user-uuid", includeVersions: true}	{success: true, data: {id: "temp-uuid", ..., versions: [{version: "1.0.0", releasedAt: Date}, ...]}}	テンプレートのバージョン履歴を含む	正常系	未実装
+ライセンス情報を含む詳細取得	{templateId: "temp-uuid", userId: "user-uuid", includeLicense: true}	{success: true, data: {id: "temp-uuid", ..., license: {type: "MIT", terms: "...", commercialUse: true}}}	ライセンス条件や利用規約を含む	正常系	未実装
+有料テンプレートの詳細取得	{templateId: "premium-temp-uuid", userId: "user-uuid"}	{success: true, data: {id: "temp-uuid", ..., pricing: {price: 50, currency: "USD"}, isPurchased: false}}	有料テンプレートの価格や購入状況を含む	正常系	未実装

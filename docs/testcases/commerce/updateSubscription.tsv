@@ -1,0 +1,10 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なプラン変更（無料→プレミアム）	userId: "user123", newPlanId: "premium"	{"success": true, "newPlan": "premium", "effectiveDate": "2024-01-01", "prorationAmount": 2980}	無料プランのユーザーが存在し、有効な支払い方法が登録されている	正常系	未実装
+正常なプラン変更（プレミアム→ベーシック）	userId: "user456", newPlanId: "basic"	{"success": true, "newPlan": "basic", "effectiveDate": "2024-01-01", "creditAmount": 1000}	プレミアムプランのユーザーが存在する	正常系	未実装
+同一プランへの変更	userId: "user789", newPlanId: "premium"	エラーメッセージ: "既に同じプランに加入しています"	プレミアムプランのユーザーが存在する	異常系	未実装
+存在しないプランIDでの変更	userId: "user123", newPlanId: "nonexistent"	エラーメッセージ: "指定されたプランが存在しません"	有効なユーザーが存在する	異常系	未実装
+存在しないユーザーIDでの変更	userId: "nonexistent", newPlanId: "premium"	エラーメッセージ: "ユーザーが見つかりません"	該当ユーザーが存在しない	異常系	未実装
+支払い方法未登録でのアップグレード	userId: "user999", newPlanId: "premium"	エラーメッセージ: "支払い方法が登録されていません"	無料プランのユーザーで支払い方法が未登録	異常系	未実装
+無効な支払い方法でのアップグレード	userId: "user888", newPlanId: "premium"	エラーメッセージ: "支払い方法が無効です"	無効な支払い方法が登録されているユーザー	異常系	未実装
+BANされたユーザーでの変更	userId: "banned001", newPlanId: "premium"	エラーメッセージ: "アカウントが停止されています"	BANされたユーザーが存在する	異常系	未実装
+無効なパラメータでの変更	userId: "", newPlanId: ""	バリデーションエラー: "必須パラメータが不足しています"	なし	異常系	未実装

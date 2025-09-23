@@ -5,7 +5,7 @@
 ```typescript
 // src/core/domain/post/types.ts
 
-import { z } from "zod/v4";
+import * as z from "zod";
 import { paginationSchema } from "@/lib/pagination";
 
 export const postSchema = z.object({
@@ -53,14 +53,14 @@ export interface StorageManager {
 ## Adapters example
 
 ```typescript
-// src/core/adapters/drizzleSqlite/postRepository.ts
+// src/core/adapters/drizzlePglite/postRepository.ts
 
 import type { Result } from "neverthrow";
 import type { PostRepository } from "@/domain/post/ports/postRepository";
 import { type CreatePostParams, type ListPostQuery, type Post, postSchema, } from "@/domain/post/types";
 import type { Database } from "./database";
 
-export class DrizzleSqlitePostRepository implements PostRepository {
+export class DrizzlePglitePostRepository implements PostRepository {
   constructor(private readonly db: Database) {}
 
   async create(params: CreatePostParams): Promise<Result<Post, RepositoryError>> {
@@ -142,7 +142,7 @@ export const posts = pgTable(
 ```typescript
 // src/core/application/post/createPost.ts
 
-import { z } from "zod/v4";
+import * as z from "zod";
 import { Result } from "neverthrow";
 import type { PostRepository } from "@/domain/post/ports/postRepository";
 import type { Context } from "../context";

@@ -1,0 +1,16 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なQ&A取得	{itemId: "item-uuid"}	{success: true, data: {qaThreads: [{id: "qa1", question: {id: "q1", userId: "user1", content: "How to install this component?", createdAt: "2025-09-20T10:00:00Z"}, answers: [{id: "a1", userId: "seller-uuid", content: "Please follow the README instructions", createdAt: "2025-09-20T12:00:00Z", isSeller: true}], status: "answered"}], totalCount: 15}}	アイテムにQ&Aが存在する	正常系	未実装
+Q&Aが存在しない場合	{itemId: "no-qa-item"}	{success: true, data: {qaThreads: [], totalCount: 0}}	アイテムにQ&Aが存在しない	正常系	未実装
+未回答のみ取得	{itemId: "item-uuid", status: "unanswered"}	{success: true, data: {qaThreads: [...unanswered questions...], totalCount: 5, filteredStatus: "unanswered"}}	未回答の質問が存在する	正常系	未実装
+回答済みのみ取得	{itemId: "item-uuid", status: "answered"}	{success: true, data: {qaThreads: [...answered questions...], totalCount: 10, filteredStatus: "answered"}}	回答済みの質問が存在する	正常系	未実装
+日付順ソート取得	{itemId: "item-uuid", sortBy: "createdAt", order: "desc"}	{success: true, data: {qaThreads: [...newest first...], totalCount: 15, sortBy: "createdAt", order: "desc"}}	異なる投稿日のQ&Aが存在する	正常系	未実装
+人気順ソート取得	{itemId: "item-uuid", sortBy: "helpful", order: "desc"}	{success: true, data: {qaThreads: [...most helpful first...], totalCount: 15, sortBy: "helpful", order: "desc"}}	役立ち度の投票が記録されたQ&Aが存在する	正常系	未実装
+ページネーション付き取得	{itemId: "item-uuid", pagination: {page: 1, limit: 5}}	{success: true, data: {qaThreads: [...first 5 items...], totalCount: 15, page: 1, limit: 5, hasMore: true}}	多数のQ&Aが存在する	正常系	未実装
+キーワード検索	{itemId: "item-uuid", search: "installation"}	{success: true, data: {qaThreads: [...matching installation...], totalCount: 3, searchQuery: "installation"}}	検索キーワードに一致するQ&Aが存在する	正常系	未実装
+販売者回答付き取得	{itemId: "item-uuid", includeSellerInfo: true}	{success: true, data: {qaThreads: [{...question..., answers: [{...answer..., seller: {name: "ComponentCorp", verified: true}}]}, ...], totalCount: 15}}	販売者による回答が存在する	正常系	未実装
+詳細情報付き取得	{itemId: "item-uuid", includeDetails: true}	{success: true, data: {qaThreads: [{...question..., metadata: {views: 45, helpful: 5, unhelpful: 1}, tags: ["installation", "setup"]}, ...], totalCount: 15}}	Q&Aの詳細統計が記録されている	正常系	未実装
+存在しないアイテム	{itemId: "non-existent-uuid"}	{success: false, error: "Item not found"}	指定されたアイテムIDが存在しない	異常系	未実装
+無効なアイテムID	{itemId: "invalid-uuid"}	{success: false, error: "Invalid item ID"}	無効なアイテムIDを指定	異常系	未実装
+無効なステータス指定	{itemId: "item-uuid", status: "invalid"}	{success: false, error: "Invalid status filter"}	存在しないステータスを指定	異常系	未実装
+無効なソート条件	{itemId: "item-uuid", sortBy: "invalid"}	{success: false, error: "Invalid sort field"}	存在しないソートフィールドを指定	異常系	未実装
+負のページ番号	{itemId: "item-uuid", pagination: {page: -1, limit: 5}}	{success: false, error: "Invalid page number"}	負のページ番号を指定	異常系	未実装

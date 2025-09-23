@@ -1,0 +1,16 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なアカウント停止通知の送信	userId: "valid-user-id", suspensionReason: "Terms of Service violation"	送信成功レスポンス	有効なユーザーIDと停止理由	正常系	未実装
+存在しないユーザーIDでのアカウント停止通知送信	userId: "nonexistent-user-id", suspensionReason: "Violation"	エラー（ユーザー未発見）	該当ユーザーが存在しない	異常系	未実装
+空のユーザーIDでのアカウント停止通知送信	userId: "", suspensionReason: "Violation"	バリデーションエラー	なし	異常系	未実装
+無効なユーザーIDフォーマットでのアカウント停止通知送信	userId: "invalid-uuid-format", suspensionReason: "Violation"	バリデーションエラー	なし	異常系	未実装
+既に削除されたユーザーへのアカウント停止通知送信	userId: "deleted-user-id", suspensionReason: "Violation"	エラー（ユーザー削除済み）	削除されたユーザーIDが存在する	異常系	未実装
+既にBANされたユーザーへのアカウント停止通知送信	userId: "banned-user-id", suspensionReason: "Additional violation"	エラー（既にBAN済み）	既にBANされたユーザーIDが存在する	異常系	未実装
+空の停止理由でのアカウント停止通知送信	userId: "valid-user-id", suspensionReason: ""	バリデーションエラー	なし	異常系	未実装
+過度に長い停止理由でのアカウント停止通知送信	userId: "valid-user-id", suspensionReason: "very long reason..."	バリデーションエラー	最大長を超える停止理由	境界値	未実装
+利用規約違反によるアカウント停止通知の送信	userId: "valid-user-id", suspensionReason: "Terms of Service violation", violationType: "terms"	利用規約違反停止通知送信成功レスポンス	利用規約違反が発生した	正常系	未実装
+スパム行為によるアカウント停止通知の送信	userId: "valid-user-id", suspensionReason: "Spam activities detected", violationType: "spam"	スパム停止通知送信成功レスポンス	スパム行為が検知された	正常系	未実装
+不正利用によるアカウント停止通知の送信	userId: "valid-user-id", suspensionReason: "Fraudulent activities", violationType: "fraud"	不正利用停止通知送信成功レスポンス	不正利用が検知された	正常系	未実装
+一時停止通知の送信	userId: "valid-user-id", suspensionReason: "Policy violation", suspensionType: "temporary", duration: "7 days"	一時停止通知送信成功レスポンス	一時的なアカウント停止	正常系	未実装
+永久停止通知の送信	userId: "valid-user-id", suspensionReason: "Serious violation", suspensionType: "permanent"	永久停止通知送信成功レスポンス	永久的なアカウント停止	正常系	未実装
+異議申し立て情報付きアカウント停止通知の送信	userId: "valid-user-id", suspensionReason: "Policy violation", appealInfo: {url: "/appeal", deadline: "2024-01-07"}	異議申し立て付き停止通知送信成功レスポンス	異議申し立てが可能な停止	正常系	未実装
+通知サービス障害時のアカウント停止通知送信	userId: "valid-user-id", suspensionReason: "Violation"	エラー（送信サービス障害）	通知サービスが利用不可	異常系	未実装

@@ -1,0 +1,16 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な通知のスケジューリング	notificationData: {userId: "user1", content: "Reminder", scheduledTime: "2024-01-01T12:00:00Z"}	スケジュール成功レスポンス	有効な通知データとスケジュール時刻	正常系	未実装
+過去の時刻での通知スケジューリング	notificationData: {userId: "user1", content: "Reminder", scheduledTime: "2023-01-01T12:00:00Z"}	エラー（過去の時刻）	過去のスケジュール時刻	異常系	未実装
+無効なスケジュール時刻での通知スケジューリング	notificationData: {userId: "user1", content: "Reminder", scheduledTime: "invalid-time"}	バリデーションエラー	無効な日時フォーマット	異常系	未実装
+存在しないユーザーIDでの通知スケジューリング	notificationData: {userId: "nonexistent-user", content: "Reminder", scheduledTime: "2024-01-01T12:00:00Z"}	エラー（ユーザー未発見）	該当ユーザーが存在しない	異常系	未実装
+空の通知内容での通知スケジューリング	notificationData: {userId: "user1", content: "", scheduledTime: "2024-01-01T12:00:00Z"}	バリデーションエラー	なし	異常系	未実装
+削除されたユーザーへの通知スケジューリング	notificationData: {userId: "deleted-user", content: "Reminder", scheduledTime: "2024-01-01T12:00:00Z"}	エラー（ユーザー削除済み）	削除されたユーザーIDが存在する	異常系	未実装
+BANされたユーザーへの通知スケジューリング	notificationData: {userId: "banned-user", content: "Reminder", scheduledTime: "2024-01-01T12:00:00Z"}	エラー（アカウント停止）	BANされたユーザーIDが存在する	異常系	未実装
+繰り返し通知のスケジューリング	notificationData: {userId: "user1", content: "Daily reminder", scheduledTime: "2024-01-01T12:00:00Z", recurring: "daily"}	繰り返しスケジュール成功レスポンス	繰り返し設定を含む通知	正常系	未実装
+遠い未来の通知スケジューリング	notificationData: {userId: "user1", content: "Future reminder", scheduledTime: "2030-01-01T12:00:00Z"}	未来スケジュール成功レスポンス	遠い未来のスケジュール時刻	境界値	未実装
+複数ユーザーへの通知スケジューリング	notificationData: {userIds: ["user1", "user2"], content: "Group reminder", scheduledTime: "2024-01-01T12:00:00Z"}	複数ユーザースケジュール成功レスポンス	複数のユーザーIDを含む通知	正常系	未実装
+優先度付き通知のスケジューリング	notificationData: {userId: "user1", content: "Urgent reminder", scheduledTime: "2024-01-01T12:00:00Z", priority: "high"}	優先度付きスケジュール成功レスポンス	高優先度の通知	正常系	未実装
+テンプレート使用の通知スケジューリング	notificationData: {userId: "user1", templateId: "reminder-template", variables: {name: "John"}, scheduledTime: "2024-01-01T12:00:00Z"}	テンプレートスケジュール成功レスポンス	テンプレートを使用した通知	正常系	未実装
+条件付き通知のスケジューリング	notificationData: {userId: "user1", content: "Conditional reminder", scheduledTime: "2024-01-01T12:00:00Z", condition: "if_active"}	条件付きスケジュール成功レスポンス	条件を含む通知	正常系	未実装
+既存スケジュールとの重複通知スケジューリング	notificationData: {userId: "user1", content: "Duplicate reminder", scheduledTime: "2024-01-01T12:00:00Z"}	重複スケジュール成功レスポンス	同時刻の既存スケジュールが存在する	正常系	未実装
+スケジューリングサービス障害時の通知スケジューリング	notificationData: {userId: "user1", content: "Reminder", scheduledTime: "2024-01-01T12:00:00Z"}	エラー（スケジューリングサービス障害）	スケジューリングサービスが利用不可	異常系	未実装

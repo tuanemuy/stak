@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なコンポーネントファイルのインポート	{componentFile: "button.json", userId: "user-uuid", projectId: "project-uuid"}	{success: true, data: {componentId: "imported-comp-uuid", importedAt: Date}}	有効なコンポーネントファイルとプロジェクトへのアクセス権限	正常系	未実装
+無効なファイル形式のインポート	{componentFile: "component.txt", userId: "user-uuid", projectId: "project-uuid"}	{success: false, error: "Invalid file format"}	サポートされていないファイル形式	異常系	未実装
+破損したコンポーネントファイル	{componentFile: "corrupted.json", userId: "user-uuid", projectId: "project-uuid"}	{success: false, error: "Corrupted component file"}	JSONとしてパースできないファイル	異常系	未実装
+存在しないプロジェクトへのインポート	{componentFile: "button.json", userId: "user-uuid", projectId: "non-existent-uuid"}	{success: false, error: "Project not found"}	指定されたプロジェクトIDが存在しない	異常系	未実装
+権限のないプロジェクトへのインポート	{componentFile: "button.json", userId: "unauthorized-user", projectId: "project-uuid"}	{success: false, error: "Access denied"}	他ユーザーのプロジェクトにインポート	異常系	未実装
+重複するコンポーネント名でのインポート	{componentFile: "existing-button.json", userId: "user-uuid", projectId: "project-uuid"}	{success: false, error: "Component name already exists"}	同じ名前のコンポーネントが既に存在	異常系	未実装
+名前の自動変更でのインポート	{componentFile: "button.json", userId: "user-uuid", projectId: "project-uuid", autoRename: true}	{success: true, data: {componentId: "...", originalName: "Button", finalName: "Button (1)"}}	重複時に自動で名前を変更	正常系	未実装
+大きなコンポーネントファイルのインポート	{componentFile: "large-component.json", userId: "user-uuid", projectId: "project-uuid"}	{success: false, error: "Component file too large"}	ファイルサイズ制限を超過	境界値	未実装
+依存関係を持つコンポーネントのインポート	{componentFile: "complex-component.json", userId: "user-uuid", projectId: "project-uuid"}	{success: true, data: {componentId: "...", missingDependencies: ["dep1", "dep2"]}}	他のコンポーネントに依存するコンポーネント	正常系	未実装
+一括インポート	{componentFiles: ["button.json", "input.json"], userId: "user-uuid", projectId: "project-uuid"}	{success: true, data: {importedComponents: [...], failedImports: []}}	複数のコンポーネントファイルを同時にインポート	正常系	未実装

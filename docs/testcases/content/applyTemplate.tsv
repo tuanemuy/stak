@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なテンプレートの適用	{pageId: "page-uuid", templateId: "template-uuid", userId: "user-uuid"}	{success: true, data: {appliedAt: Date, versionId: "new-version-uuid"}}	テンプレートが存在し、ユーザーが編集権限を持つ	正常系	未実装
+存在しないページへのテンプレート適用	{pageId: "non-existent-uuid", templateId: "template-uuid", userId: "user-uuid"}	{success: false, error: "Page not found"}	指定されたページIDが存在しない	異常系	未実装
+存在しないテンプレートの適用	{pageId: "page-uuid", templateId: "non-existent-template", userId: "user-uuid"}	{success: false, error: "Template not found"}	指定されたテンプレートIDが存在しない	異常系	未実装
+権限のないページへのテンプレート適用	{pageId: "page-uuid", templateId: "template-uuid", userId: "unauthorized-user"}	{success: false, error: "Access denied"}	他ユーザーのページにテンプレートを適用	異常系	未実装
+プライベートテンプレートの適用	{pageId: "page-uuid", templateId: "private-template-uuid", userId: "unauthorized-user"}	{success: false, error: "Template access denied"}	他ユーザーのプライベートテンプレートを適用	異常系	未実装
+互換性のないテンプレートの適用	{pageId: "page-uuid", templateId: "incompatible-template", userId: "user-uuid"}	{success: false, error: "Template not compatible with page type"}	ページタイプとテンプレートが非互換	異常系	未実装
+部分的テンプレート適用	{pageId: "page-uuid", templateId: "template-uuid", userId: "user-uuid", sections: ["header", "footer"]}	{success: true, data: {appliedSections: ["header", "footer"], appliedAt: Date}}	テンプレートの一部のセクションのみを適用	正常系	未実装
+既存コンテンツの保持設定	{pageId: "page-uuid", templateId: "template-uuid", userId: "user-uuid", preserveContent: true}	{success: true, data: {appliedAt: Date, preservedElements: [...]}}	既存のコンテンツを保持してテンプレートを適用	正常系	未実装
+テンプレート適用前のバックアップ作成	{pageId: "page-uuid", templateId: "template-uuid", userId: "user-uuid", createBackup: true}	{success: true, data: {appliedAt: Date, backupVersionId: "backup-version"}}	適用前に現在の状態をバックアップ	正常系	未実装
+大きなテンプレートの適用	{pageId: "page-uuid", templateId: "large-template-uuid", userId: "user-uuid"}	{success: false, error: "Template size exceeds limit"}	サイズ制限を超える大きなテンプレート	境界値	未実装

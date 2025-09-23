@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な非デフォルト支払い方法削除	userId: "user123", paymentMethodId: "pm_2"	{"success": true, "removedPaymentMethodId": "pm_2"}	複数の支払い方法があり、対象がデフォルトでないユーザーが存在する	正常系	未実装
+デフォルト支払い方法削除（他にある場合）	userId: "user456", paymentMethodId: "pm_1"	{"success": true, "removedPaymentMethodId": "pm_1", "newDefault": "pm_3"}	複数の支払い方法があり、対象がデフォルトのユーザーが存在する	正常系	未実装
+最後の支払い方法削除	userId: "user789", paymentMethodId: "pm_5"	{"success": true, "removedPaymentMethodId": "pm_5", "defaultRemoved": true}	1つの支払い方法のみがあるユーザーが存在する	正常系	未実装
+存在しない支払い方法削除	userId: "user123", paymentMethodId: "pm_nonexistent"	エラーメッセージ: "指定された支払い方法が見つかりません"	有効なユーザーが存在するが、指定された支払い方法が存在しない	異常系	未実装
+他のユーザーの支払い方法削除	userId: "user123", paymentMethodId: "pm_other_user"	エラーメッセージ: "指定された支払い方法にアクセスする権限がありません"	他のユーザーに属する支払い方法IDが指定される	異常系	未実装
+存在しないユーザーIDでの削除	userId: "nonexistent", paymentMethodId: "pm_1"	エラーメッセージ: "ユーザーが見つかりません"	該当ユーザーが存在しない	異常系	未実装
+BANされたユーザーでの削除	userId: "banned001", paymentMethodId: "pm_1"	エラーメッセージ: "アカウントが停止されているため支払い方法を削除できません"	BANされたユーザーが存在する	異常系	未実装
+有効なサブスクリプションがあるデフォルト支払い方法削除	userId: "user999", paymentMethodId: "pm_default"	エラーメッセージ: "アクティブなサブスクリプションがあるため、デフォルト支払い方法を削除できません"	有効なサブスクリプションがあり、デフォルト支払い方法を削除しようとする	異常系	未実装
+既に削除済みの支払い方法削除	userId: "user888", paymentMethodId: "pm_deleted"	エラーメッセージ: "指定された支払い方法は既に削除されています"	削除済みの支払い方法IDが指定される	異常系	未実装
+無効なパラメータでの削除	userId: "", paymentMethodId: ""	バリデーションエラー: "必須パラメータが不足しています"	なし	異常系	未実装

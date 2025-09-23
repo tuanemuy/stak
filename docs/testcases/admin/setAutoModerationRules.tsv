@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+キーワードベースルール設定	ルール設定: {type: "keyword", keywords: ["spam", "違法"], action: "block"}	ルール作成成功	管理者権限を持つ	正常系	未実装
+画像スキャンルール設定	ルール設定: {type: "image", scanType: "inappropriate", action: "flag"}	画像スキャンルール有効化	管理者権限を持つ	正常系	未実装
+スパムスコアルール設定	ルール設定: {type: "spam", threshold: 0.8, action: "quarantine"}	スパム検出ルール設定	管理者権限を持つ	正常系	未実装
+ユーザー信頼度ルール	ルール設定: {type: "trust", minLevel: 3, autoApprove: true}	信頼度ベース自動承認	管理者権限を持つ	正常系	未実装
+複合条件ルール	ルール設定: {conditions: [{type: "keyword"}, {type: "spam"}], action: "review"}	複合ルール作成成功	管理者権限を持つ	正常系	未実装
+権限不足での設定	ルール設定: {type: "keyword", action: "block"}	権限エラーメッセージ	一般ユーザー権限のみ	異常系	未実装
+矛盾するルール設定	ルール設定: {type: "trust", minLevel: -1}	バリデーションエラー	管理者権限を持つ	異常系	未実装
+無効なアクション指定	ルール設定: {type: "keyword", action: "invalid"}	バリデーションエラー	管理者権限を持つ	異常系	未実装
+ルールの優先順位設定	ルール設定: [{priority: 1}, {priority: 2}]	優先順位付きルール適用	管理者権限を持つ	境界値	未実装
+ルールの一時無効化	ルール設定: {ruleId: "rule123", enabled: false}	ルール一時停止成功	管理者権限、ルール存在	境界値	未実装

@@ -1,0 +1,21 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+新規プロジェクトを正常に作成する	name: "My Website", description: "Portfolio site", userId: "user123"	プロジェクトID、プロジェクト情報（作成日時等）	ユーザーが存在し、制限内	正常系	未実装
+必須項目のみでプロジェクト作成	name: "Test Project", userId: "user123"	プロジェクトID、プロジェクト情報	ユーザーが存在し、制限内	正常系	未実装
+説明なしでプロジェクト作成	name: "No Description Project", description: "", userId: "user123"	プロジェクトID、プロジェクト情報	ユーザーが存在し、制限内	正常系	未実装
+長い説明文でプロジェクト作成	name: "Long Desc Project", description: "Very long description...", userId: "user123"	プロジェクトID、プロジェクト情報	ユーザーが存在し、制限内	正常系	未実装
+特殊文字を含む名前	name: "Project-2024_v1.0", description: "Test", userId: "user123"	プロジェクトID、プロジェクト情報	ユーザーが存在し、制限内	正常系	未実装
+日本語名でプロジェクト作成	name: "私のウェブサイト", description: "ポートフォリオ", userId: "user123"	プロジェクトID、プロジェクト情報	ユーザーが存在し、制限内	正常系	未実装
+最小文字数の名前	name: "A", description: "Test", userId: "user123"	プロジェクトID、プロジェクト情報	ユーザーが存在し、制限内	境界値	未実装
+最大文字数の名前	name: "A" * 100, description: "Test", userId: "user123"	プロジェクトID、プロジェクト情報	ユーザーが存在し、制限内	境界値	未実装
+最大文字数の説明	name: "Test", description: "A" * 1000, userId: "user123"	プロジェクトID、プロジェクト情報	ユーザーが存在し、制限内	境界値	未実装
+名前に空文字を指定	name: "", description: "Test", userId: "user123"	バリデーションエラー	ユーザーが存在する	異常系	未実装
+名前項目を省略	description: "Test", userId: "user123"	バリデーションエラー	ユーザーが存在する	異常系	未実装
+名前が最大長を超過	name: "A" * 200, description: "Test", userId: "user123"	バリデーションエラー	ユーザーが存在する	異常系	未実装
+説明が最大長を超過	name: "Test", description: "A" * 2000, userId: "user123"	バリデーションエラー	ユーザーが存在する	異常系	未実装
+存在しないユーザーIDを指定	name: "Test", description: "Test", userId: "nonexistent"	ユーザー不存在エラー	指定したユーザーが存在しない	異常系	未実装
+ユーザーIDに空文字を指定	name: "Test", description: "Test", userId: ""	バリデーションエラー	-	異常系	未実装
+同名のプロジェクト作成を試行	name: "Existing Project", description: "Test", userId: "user123"	名前重複エラーまたは作成成功（仕様による）	同名のプロジェクトが既に存在する	異常系	未実装
+プロジェクト数制限を超過	name: "Over Limit", description: "Test", userId: "userAtLimit"	制限超過エラー	ユーザーがプロジェクト数制限に達している	異常系	未実装
+未ログイン状態でのアクセス	name: "Test", description: "Test", userId: "user123"	認証エラー（401）	ユーザーが未ログイン	異常系	未実装
+他のユーザーでのプロジェクト作成を試行	name: "Test", description: "Test", userId: "otherUser"	認可エラー（403）またはアクセス制限	ログインユーザーとは異なるユーザーIDを指定	異常系	未実装
+作成時のデフォルト値確認	name: "Test", description: "Test", userId: "user123"	適切なデフォルト値が設定されたプロジェクト情報	ユーザーが存在し、制限内	正常系	未実装

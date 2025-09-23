@@ -1,0 +1,16 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なサブスクリプション更新リマインダーの送信	userId: "valid-user-id", subscriptionInfo: {plan: "premium", expiryDate: "2024-01-01"}	送信成功レスポンス	有効なユーザーIDとサブスクリプション情報	正常系	未実装
+存在しないユーザーIDでのサブスクリプションリマインダー送信	userId: "nonexistent-user-id", subscriptionInfo: {plan: "premium", expiryDate: "2024-01-01"}	エラー（ユーザー未発見）	該当ユーザーが存在しない	異常系	未実装
+空のユーザーIDでのサブスクリプションリマインダー送信	userId: "", subscriptionInfo: {plan: "premium", expiryDate: "2024-01-01"}	バリデーションエラー	なし	異常系	未実装
+無効なユーザーIDフォーマットでのサブスクリプションリマインダー送信	userId: "invalid-uuid-format", subscriptionInfo: {plan: "premium", expiryDate: "2024-01-01"}	バリデーションエラー	なし	異常系	未実装
+削除されたユーザーへのサブスクリプションリマインダー送信	userId: "deleted-user-id", subscriptionInfo: {plan: "premium", expiryDate: "2024-01-01"}	エラー（ユーザー削除済み）	削除されたユーザーIDが存在する	異常系	未実装
+BANされたユーザーへのサブスクリプションリマインダー送信	userId: "banned-user-id", subscriptionInfo: {plan: "premium", expiryDate: "2024-01-01"}	エラー（アカウント停止）	BANされたユーザーIDが存在する	異常系	未実装
+空のサブスクリプション情報でのリマインダー送信	userId: "valid-user-id", subscriptionInfo: {}	バリデーションエラー	なし	異常系	未実装
+無効なプラン名でのサブスクリプションリマインダー送信	userId: "valid-user-id", subscriptionInfo: {plan: "invalid-plan", expiryDate: "2024-01-01"}	バリデーションエラー	無効なプラン名	異常系	未実装
+無効な有効期限でのサブスクリプションリマインダー送信	userId: "valid-user-id", subscriptionInfo: {plan: "premium", expiryDate: "invalid-date"}	バリデーションエラー	無効な日付フォーマット	異常系	未実装
+既に期限切れのサブスクリプションでのリマインダー送信	userId: "valid-user-id", subscriptionInfo: {plan: "premium", expiryDate: "2023-01-01"}	エラー（既に期限切れ）	過去の有効期限	異常系	未実装
+7日前のサブスクリプション期限切れリマインダー送信	userId: "valid-user-id", subscriptionInfo: {plan: "premium", expiryDate: "2024-01-08"}, reminderType: "7_days"	7日前リマインダー送信成功レスポンス	有効期限7日前のサブスクリプション	正常系	未実装
+1日前のサブスクリプション期限切れリマインダー送信	userId: "valid-user-id", subscriptionInfo: {plan: "premium", expiryDate: "2024-01-02"}, reminderType: "1_day"	1日前リマインダー送信成功レスポンス	有効期限1日前のサブスクリプション	正常系	未実装
+プレミアムプランのサブスクリプションリマインダー送信	userId: "valid-user-id", subscriptionInfo: {plan: "premium", expiryDate: "2024-01-01", features: ["advanced"]}	プレミアムリマインダー送信成功レスポンス	プレミアムプランのサブスクリプション	正常系	未実装
+自動更新有効サブスクリプションのリマインダー送信	userId: "valid-user-id", subscriptionInfo: {plan: "premium", expiryDate: "2024-01-01", autoRenewal: true}	自動更新リマインダー送信成功レスポンス	自動更新が有効なサブスクリプション	正常系	未実装
+メール送信サービス障害時のサブスクリプションリマインダー送信	userId: "valid-user-id", subscriptionInfo: {plan: "premium", expiryDate: "2024-01-01"}	エラー（送信サービス障害）	メール送信サービスが利用不可	異常系	未実装

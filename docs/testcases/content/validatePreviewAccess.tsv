@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な共有トークンでのアクセス検証	{previewUrl: "https://share.example.com/valid-token", userAgent: "Mozilla/5.0..."}	{success: true, data: {isValid: true, pageId: "page-uuid", accessGranted: true}}	有効な共有トークンとURLでアクセス	正常系	未実装
+無効な共有トークンでのアクセス	{previewUrl: "https://share.example.com/invalid-token", userAgent: "Mozilla/5.0..."}	{success: true, data: {isValid: false, error: "Invalid access token"}}	無効または存在しないトークンでアクセス	異常系	未実装
+有効期限切れトークンでのアクセス	{previewUrl: "https://share.example.com/expired-token", userAgent: "Mozilla/5.0..."}	{success: true, data: {isValid: false, error: "Access token expired"}}	有効期限が切れたトークンでアクセス	異常系	未実装
+パスワード保護されたリンクの検証	{previewUrl: "https://share.example.com/protected-token", password: "secret123"}	{success: true, data: {isValid: true, pageId: "page-uuid", accessGranted: true}}	正しいパスワードでパスワード保護リンクにアクセス	正常系	未実装
+間違ったパスワードでのアクセス	{previewUrl: "https://share.example.com/protected-token", password: "wrongpass"}	{success: true, data: {isValid: false, error: "Incorrect password"}}	間違ったパスワードでアクセス試行	異常系	未実装
+アクセス回数制限の超過	{previewUrl: "https://share.example.com/limited-token", userAgent: "Mozilla/5.0..."}	{success: true, data: {isValid: false, error: "Access limit exceeded"}}	アクセス回数制限に達したトークン	異常系	未実装
+制限されたドメインからのアクセス	{previewUrl: "https://share.example.com/domain-restricted-token", referer: "https://restricted.com"}	{success: true, data: {isValid: false, error: "Domain not allowed"}}	許可されていないドメインからのアクセス	異常系	未実装
+無効なURL形式でのアクセス	{previewUrl: "invalid-url-format", userAgent: "Mozilla/5.0..."}	{success: false, error: "Invalid URL format"}	正しくないURL形式での検証試行	異常系	未実装
+削除されたページの共有リンク	{previewUrl: "https://share.example.com/deleted-page-token", userAgent: "Mozilla/5.0..."}	{success: true, data: {isValid: false, error: "Page no longer available"}}	削除されたページの共有トークンでアクセス	異常系	未実装
+許可されたドメインからのアクセス	{previewUrl: "https://share.example.com/domain-restricted-token", referer: "https://allowed.com"}	{success: true, data: {isValid: true, pageId: "page-uuid", accessGranted: true}}	許可されたドメインからのアクセス	正常系	未実装

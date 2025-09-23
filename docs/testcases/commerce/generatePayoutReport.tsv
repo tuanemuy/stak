@@ -1,0 +1,13 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な月次支払いレポート生成	sellerId: "seller_001", period: "2024-01"	{"success": true, "reportId": "rpt_123", "pdfUrl": "https://example.com/report/rpt_123.pdf", "period": "2024-01", "totalEarnings": 50000, "totalPayouts": 30000}	2024年1月の売上・支払いデータがある販売者が存在する	正常系	未実装
+正常な年次支払いレポート生成	sellerId: "seller_002", period: "2023", reportType: "annual"	{"success": true, "reportId": "rpt_456", "pdfUrl": "https://example.com/report/rpt_456.pdf", "period": "2023", "totalEarnings": 240000, "totalPayouts": 180000, "summary": {...}}	2023年の年間データがある販売者が存在する	正常系	未実装
+期間指定の支払いレポート生成	sellerId: "seller_003", startDate: "2024-01-01", endDate: "2024-01-31"	{"success": true, "reportId": "rpt_789", "pdfUrl": "https://example.com/report/rpt_789.pdf", "customPeriod": {"start": "2024-01-01", "end": "2024-01-31"}, "breakdown": [...]}	指定期間内に売上・支払いデータがある販売者が存在する	正常系	未実装
+詳細レポート生成	sellerId: "seller_004", period: "2024-01", includeDetails: true	{"success": true, "reportId": "rpt_101", "pdfUrl": "https://example.com/report/rpt_101.pdf", "detailedBreakdown": true, "transactionCount": 45, "averageAmount": 2200}	詳細データがある販売者が存在する	正常系	未実装
+売上がない期間のレポート生成	sellerId: "seller_005", period: "2024-02"	{"success": true, "reportId": "rpt_202", "pdfUrl": "https://example.com/report/rpt_202.pdf", "period": "2024-02", "totalEarnings": 0, "message": "この期間に売上はありませんでした"}	2024年2月の売上がない販売者が存在する	正常系	未実装
+既に生成済みレポートの再生成	sellerId: "seller_006", period: "2024-01"	{"success": true, "reportId": "rpt_existing", "pdfUrl": "https://example.com/report/rpt_existing.pdf", "alreadyGenerated": true, "generatedAt": "2024-02-01T10:00:00Z"}	既にレポートが生成済みの期間とユーザー	正常系	未実装
+存在しない販売者IDでの生成	sellerId: "seller_nonexistent", period: "2024-01"	エラーメッセージ: "販売者が見つかりません"	該当販売者が存在しない	異常系	未実装
+無効な期間指定での生成	sellerId: "seller_007", period: "invalid_period"	エラーメッセージ: "無効な期間形式です。YYYY-MM または YYYY の形式で指定してください"	無効な期間フォーマットが指定される	異常系	未実装
+未来の期間での生成	sellerId: "seller_008", period: "2025-12"	エラーメッセージ: "未来の期間のレポートは生成できません"	未来の期間が指定される	異常系	未実装
+BANされた販売者でのレポート生成	sellerId: "seller_banned", period: "2024-01"	エラーメッセージ: "アカウントが停止されているためレポートを生成できません"	BANされた販売者が存在する	異常系	未実装
+無効な日付範囲での生成	sellerId: "seller_009", startDate: "2024-01-31", endDate: "2024-01-01"	エラーメッセージ: "開始日は終了日より前である必要があります"	開始日が終了日より後に設定される	異常系	未実装
+PDF生成エラーでの処理	sellerId: "seller_010", period: "2024-01"	{"success": false, "error": "pdf_generation_failed", "message": "レポートPDFの生成に失敗しました", "retryable": true}	PDF生成システムでエラーが発生	異常系	未実装

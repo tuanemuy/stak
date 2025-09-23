@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なページコンテンツの取得	{pageId: "valid-uuid-v7", userId: "user-uuid"}	{success: true, data: {id: "page-uuid", content: {...}, createdAt: Date, updatedAt: Date}}	ページが存在し、ユーザーがアクセス権限を持つ	正常系	未実装
+存在しないページIDでの取得試行	{pageId: "non-existent-uuid", userId: "user-uuid"}	{success: false, error: "Page not found"}	指定されたページIDが存在しない	異常系	未実装
+無効なUUID形式でのページID指定	{pageId: "invalid-uuid", userId: "user-uuid"}	{success: false, error: "Invalid page ID format"}	pageIdが正しいUUID形式でない	異常系	未実装
+権限のないページへのアクセス	{pageId: "private-page-uuid", userId: "unauthorized-user-uuid"}	{success: false, error: "Access denied"}	他ユーザーのプライベートページにアクセス	異常系	未実装
+削除されたページへのアクセス	{pageId: "deleted-page-uuid", userId: "user-uuid"}	{success: false, error: "Page not found"}	論理削除されたページにアクセス	異常系	未実装
+空のページコンテンツの取得	{pageId: "empty-page-uuid", userId: "user-uuid"}	{success: true, data: {id: "page-uuid", content: {}, createdAt: Date, updatedAt: Date}}	コンテンツが空のページが存在する	正常系	未実装
+大きなページコンテンツの取得	{pageId: "large-page-uuid", userId: "user-uuid"}	{success: true, data: {id: "page-uuid", content: {...}, createdAt: Date, updatedAt: Date}}	サイズの大きなコンテンツを持つページが存在する	境界値	未実装
+userIdが未指定の場合	{pageId: "page-uuid"}	{success: false, error: "User ID is required"}	userIdパラメータが欠如している	異常系	未実装
+pageIdが未指定の場合	{userId: "user-uuid"}	{success: false, error: "Page ID is required"}	pageIdパラメータが欠如している	異常系	未実装
+データベース接続エラー時の処理	{pageId: "page-uuid", userId: "user-uuid"}	{success: false, error: "Database connection failed"}	データベースが利用不可能	異常系	未実装

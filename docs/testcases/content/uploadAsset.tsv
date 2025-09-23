@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な画像ファイルのアップロード	{file: "image.jpg", projectId: "project-uuid", userId: "user-uuid"}	{success: true, data: {assetUrl: "https://cdn.example.com/assets/uuid.jpg", assetId: "asset-uuid"}}	有効な画像ファイルで、ユーザーがプロジェクトの編集権限を持つ	正常系	未実装
+サポートされていないファイル形式	{file: "document.exe", projectId: "project-uuid", userId: "user-uuid"}	{success: false, error: "Unsupported file format"}	サポートされていない拡張子のファイル	異常系	未実装
+ファイルサイズ制限の超過	{file: "large-image.jpg (10MB)", projectId: "project-uuid", userId: "user-uuid"}	{success: false, error: "File size exceeds limit"}	制限サイズ（5MB）を超える画像ファイル	境界値	未実装
+存在しないプロジェクトへのアップロード	{file: "image.jpg", projectId: "non-existent-uuid", userId: "user-uuid"}	{success: false, error: "Project not found"}	指定されたプロジェクトIDが存在しない	異常系	未実装
+権限のないプロジェクトへのアップロード	{file: "image.jpg", projectId: "project-uuid", userId: "unauthorized-user"}	{success: false, error: "Access denied"}	他ユーザーのプロジェクトにアップロード	異常系	未実装
+空のファイルのアップロード	{file: "empty.jpg (0KB)", projectId: "project-uuid", userId: "user-uuid"}	{success: false, error: "Empty file not allowed"}	サイズが0バイトのファイル	異常系	未実装
+無効な画像ファイル	{file: "corrupted.jpg", projectId: "project-uuid", userId: "user-uuid"}	{success: false, error: "Invalid image file"}	破損した画像ファイル	異常系	未実装
+同名ファイルの重複アップロード	{file: "duplicate.jpg", projectId: "project-uuid", userId: "user-uuid"}	{success: true, data: {assetUrl: "https://cdn.example.com/assets/uuid-2.jpg", assetId: "asset-uuid-2"}}	同じ名前のファイルが既に存在する場合	正常系	未実装
+ストレージ容量不足	{file: "image.jpg", projectId: "project-uuid", userId: "user-uuid"}	{success: false, error: "Storage quota exceeded"}	プロジェクトのストレージ容量が不足	異常系	未実装
+複数ファイルの一括アップロード	{files: ["image1.jpg", "image2.png"], projectId: "project-uuid", userId: "user-uuid"}	{success: true, data: {assets: [{assetUrl: "...", assetId: "..."}, ...], uploadedCount: 2}}	複数の画像ファイルを同時にアップロード	正常系	未実装

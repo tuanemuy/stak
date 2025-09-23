@@ -1,0 +1,11 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な認証処理	email: "test@example.com", password: "validPassword123"	認証成功、ユーザー情報、セッショントークン	有効なユーザーアカウントが存在する	正常系	未実装
+存在しないメールアドレスでの認証	email: "nonexistent@example.com", password: "anyPassword"	認証失敗、エラーメッセージ	該当メールアドレスのアカウントが存在しない	異常系	未実装
+間違ったパスワードでの認証	email: "test@example.com", password: "wrongPassword"	認証失敗、エラーメッセージ	有効なユーザーアカウントが存在する	異常系	未実装
+空のメールアドレスでの認証	email: "", password: "validPassword123"	バリデーションエラー	なし	異常系	未実装
+空のパスワードでの認証	email: "test@example.com", password: ""	バリデーションエラー	なし	異常系	未実装
+無効なメールフォーマットでの認証	email: "invalid-email-format", password: "validPassword123"	バリデーションエラー	なし	異常系	未実装
+BANされたアカウントでの認証	email: "banned@example.com", password: "validPassword123"	認証失敗、アカウント停止エラー	BANされたユーザーアカウントが存在する	異常系	未実装
+停止されたアカウントでの認証	email: "suspended@example.com", password: "validPassword123"	認証失敗、アカウント停止エラー	停止されたユーザーアカウントが存在する	異常系	未実装
+未認証メールアドレスでの認証	email: "unverified@example.com", password: "validPassword123"	認証失敗、メール認証が必要なエラー	未認証のユーザーアカウントが存在する	異常系	未実装
+パスワード長すぎる場合の認証	email: "test@example.com", password: "very_long_password_over_limit_characters_..."	バリデーションエラー	なし	異常系	未実装

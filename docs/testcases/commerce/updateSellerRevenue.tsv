@@ -1,0 +1,15 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な販売者収益更新	sellerId: "seller_001", orderId: "order_001", revenueAmount: 2086	{"success": true, "sellerId": "seller_001", "orderId": "order_001", "revenueAdded": 2086, "totalRevenue": 25086, "availableForWithdrawal": 20086}	有効な販売者と注文が存在する	正常系	未実装
+複数アイテム販売の収益更新	sellerId: "seller_002", orderId: "order_002", revenueAmount: 5250	{"success": true, "sellerId": "seller_002", "orderId": "order_002", "revenueAdded": 5250, "itemCount": 3, "averageRevenuePerItem": 1750}	複数アイテムの注文が存在する	正常系	未実装
+初回販売の収益更新	sellerId: "new_seller_001", orderId: "order_003", revenueAmount: 1750	{"success": true, "sellerId": "new_seller_001", "orderId": "order_003", "revenueAdded": 1750, "totalRevenue": 1750, "firstSale": true, "newSellerBonusApplied": 50}	新規販売者が存在する	正常系	未実装
+定期購入商品の収益更新	sellerId: "seller_003", orderId: "sub_order_001", revenueAmount: 2086, recurring: true	{"success": true, "sellerId": "seller_003", "orderId": "sub_order_001", "revenueAdded": 2086, "isRecurring": true, "nextExpectedRevenue": "2024-02-01"}	サブスクリプション商品の注文が存在する	正常系	未実装
+コミッション調整後の収益更新	sellerId: "vip_seller_001", orderId: "order_004", revenueAmount: 2380, adjustedCommission: true	{"success": true, "sellerId": "vip_seller_001", "orderId": "order_004", "revenueAdded": 2380, "standardRevenue": 2086, "bonusAmount": 294, "vipTierApplied": true}	VIP販売者の注文が存在する	正常系	未実装
+返金による収益調整	sellerId: "seller_004", orderId: "order_005", revenueAmount: -1043, refund: true	{"success": true, "sellerId": "seller_004", "orderId": "order_005", "revenueDeducted": 1043, "totalRevenue": 15043, "refundProcessed": true, "availableForWithdrawal": 10043}	返金対象の注文が存在する	正常系	未実装
+販売者収益の上限チェック	sellerId: "seller_005", orderId: "order_006", revenueAmount: 2086	{"success": true, "sellerId": "seller_005", "orderId": "order_006", "revenueAdded": 2086, "totalRevenue": 502086, "withdrawalThresholdReached": true}	収益額が高い販売者が存在する	正常系	未実装
+既に収益更新済みの注文	sellerId: "seller_006", orderId: "order_processed", revenueAmount: 2086	{"success": true, "sellerId": "seller_006", "orderId": "order_processed", "alreadyProcessed": true, "originalProcessedAt": "2024-01-01T09:00:00Z"}	既に収益更新済みの注文が存在する	正常系	未実装
+存在しない販売者IDでの更新	sellerId: "seller_nonexistent", orderId: "order_007", revenueAmount: 2086	エラーメッセージ: "販売者が見つかりません"	該当販売者が存在しない	異常系	未実装
+存在しない注文IDでの更新	sellerId: "seller_007", orderId: "order_nonexistent", revenueAmount: 2086	エラーメッセージ: "指定された注文が見つかりません"	該当注文が存在しない	異常系	未実装
+BANされた販売者の収益更新	sellerId: "seller_banned", orderId: "order_008", revenueAmount: 2086	エラーメッセージ: "停止中のアカウントには収益を更新できません"	BANされた販売者が存在する	異常系	未実装
+無効な収益金額での更新	sellerId: "seller_008", orderId: "order_009", revenueAmount: null	バリデーションエラー: "有効な収益金額が必要です"	無効な収益金額が指定される	異常系	未実装
+データベースエラーでの更新	sellerId: "seller_009", orderId: "order_010", revenueAmount: 2086	{"success": false, "error": "database_error", "message": "収益の更新に失敗しました", "retryable": true}	データベース接続エラーが発生	異常系	未実装
+空のパラメータでの更新	sellerId: "", orderId: "", revenueAmount: 0	バリデーションエラー: "販売者ID、注文ID、収益金額が必要です"	必須パラメータが不足	異常系	未実装

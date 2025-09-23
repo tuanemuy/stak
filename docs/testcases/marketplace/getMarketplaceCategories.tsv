@@ -1,0 +1,12 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常なカテゴリ一覧取得	{}	{success: true, data: {categories: [{id: "cat1", name: "UI Components", itemCount: 245}, {id: "cat2", name: "Templates", itemCount: 189}, ...], totalCategories: 8}}	カテゴリとアイテムが存在する	正常系	未実装
+アイテム数付きカテゴリ一覧取得	{includeItemCount: true}	{success: true, data: {categories: [{id: "cat1", name: "UI Components", itemCount: 245}, ...], totalCategories: 8}}	各カテゴリにアイテムが存在する	正常系	未実装
+アイテム数なしカテゴリ一覧取得	{includeItemCount: false}	{success: true, data: {categories: [{id: "cat1", name: "UI Components"}, ...], totalCategories: 8}}	アイテム数を除外した一覧を取得	正常系	未実装
+空のカテゴリを含む一覧取得	{includeEmpty: true}	{success: true, data: {categories: [{id: "cat1", name: "UI Components", itemCount: 245}, {id: "cat3", name: "Empty Category", itemCount: 0}, ...], totalCategories: 10}}	アイテム数0のカテゴリが存在する	正常系	未実装
+空のカテゴリを除外した一覧取得	{includeEmpty: false}	{success: true, data: {categories: [{id: "cat1", name: "UI Components", itemCount: 245}, ...], totalCategories: 8}}	アイテム数0のカテゴリを除外	正常系	未実装
+カテゴリが存在しない場合	{}	{success: true, data: {categories: [], totalCategories: 0}}	システムにカテゴリが存在しない	正常系	未実装
+階層構造のカテゴリ取得	{includeSubcategories: true}	{success: true, data: {categories: [{id: "cat1", name: "UI Components", itemCount: 245, subcategories: [{id: "sub1", name: "Buttons", itemCount: 45}]}, ...], totalCategories: 8}}	階層構造のカテゴリが存在する	正常系	未実装
+ユーザー権限によるフィルタリング	{userId: "user-uuid"}	{success: true, data: {categories: [...accessible categories...], totalCategories: 6}}	一部のカテゴリにアクセス制限がある	正常系	未実装
+言語別カテゴリ名取得	{locale: "ja-JP"}	{success: true, data: {categories: [{id: "cat1", name: "UIコンポーネント", itemCount: 245}, ...], totalCategories: 8}}	多言語対応のカテゴリ名が存在する	正常系	未実装
+無効なロケール指定	{locale: "invalid-locale"}	{success: false, error: "Invalid locale format"}	無効なロケール形式を指定	異常系	未実装
+ソート順指定でのカテゴリ取得	{sortBy: "itemCount_desc"}	{success: true, data: {categories: [...sorted by item count...], totalCategories: 8}}	アイテム数の降順でソートされたカテゴリが返される	正常系	未実装

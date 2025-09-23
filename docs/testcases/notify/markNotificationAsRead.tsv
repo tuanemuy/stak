@@ -1,0 +1,16 @@
+テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
+正常な通知の既読マーク	notificationId: "valid-notification-id", userId: "valid-user-id"	既読マーク成功レスポンス	有効な通知IDとユーザーID	正常系	未実装
+存在しない通知IDでの既読マーク	notificationId: "nonexistent-notification-id", userId: "valid-user-id"	エラー（通知未発見）	該当通知が存在しない	異常系	未実装
+空の通知IDでの既読マーク	notificationId: "", userId: "valid-user-id"	バリデーションエラー	なし	異常系	未実装
+無効な通知IDフォーマットでの既読マーク	notificationId: "invalid-notification-format", userId: "valid-user-id"	バリデーションエラー	なし	異常系	未実装
+存在しないユーザーIDでの既読マーク	notificationId: "valid-notification-id", userId: "nonexistent-user-id"	エラー（ユーザー未発見）	該当ユーザーが存在しない	異常系	未実装
+削除されたユーザーでの既読マーク	notificationId: "valid-notification-id", userId: "deleted-user-id"	エラー（ユーザー削除済み）	削除されたユーザーIDが存在する	異常系	未実装
+BANされたユーザーでの既読マーク	notificationId: "valid-notification-id", userId: "banned-user-id"	エラー（アカウント停止）	BANされたユーザーIDが存在する	異常系	未実装
+他のユーザーの通知での既読マーク	notificationId: "other-user-notification-id", userId: "valid-user-id"	エラー（権限なし）	他のユーザーの通知に対する操作	異常系	未実装
+既に既読の通知での既読マーク	notificationId: "read-notification-id", userId: "valid-user-id"	既読済み成功レスポンス	既に既読の通知	正常系	未実装
+削除された通知での既読マーク	notificationId: "deleted-notification-id", userId: "valid-user-id"	エラー（通知削除済み）	削除された通知IDが存在する	異常系	未実装
+期限切れ通知での既読マーク	notificationId: "expired-notification-id", userId: "valid-user-id"	期限切れ既読マーク成功レスポンス	期限切れの通知	正常系	未実装
+システム通知での既読マーク	notificationId: "system-notification-id", userId: "valid-user-id"	システム通知既読マーク成功レスポンス	システム通知	正常系	未実装
+緊急通知での既読マーク	notificationId: "urgent-notification-id", userId: "valid-user-id"	緊急通知既読マーク成功レスポンス	緊急通知	正常系	未実装
+プッシュ通知での既読マーク	notificationId: "push-notification-id", userId: "valid-user-id"	プッシュ通知既読マーク成功レスポンス	プッシュ通知	正常系	未実装
+アプリ内通知での既読マーク	notificationId: "in-app-notification-id", userId: "valid-user-id"	アプリ内通知既読マーク成功レスポンス	アプリ内通知	正常系	未実装
