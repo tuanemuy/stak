@@ -5,8 +5,9 @@
 ```typescript
 // src/actions/post.ts
 import { revalidatePath } from "next/navigation";
-import { updatePost, updatePostInputSchema } from "@/core/application/post/updatePost";
 import { validate } from "@/lib/validation";
+import { updatePostFormSchema } from "@/core/domain/post/schema";
+import { updatePost } from "@/core/application/post/updatePost";
 import type { FormState } from "@/lib/formState";
 import { context } from "./context";
 
@@ -19,16 +20,15 @@ export async function updatePostAction(
     content: formData.get("content"),
   };
 
-  const validation = validate(updatePostInputSchema, input);
-  if (validation.isErr()) {
+  const validated = validate(updatePostFormSchema, input);
+  if (validated.isErr()) {
     return {
       input,
-      error: validation.error,
+      error: validated.error,
     };
   }
 
-  const result = updateUserProfile(context, validation.value);
-
+  const result = await updatePost(context, validated.value);
   if (result.isErr()) {
     return {
       input,
@@ -55,30 +55,28 @@ export async function updatePostAction(
 import { useActionState, startTransition } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { updatePostFormSchema } from "@/core/domain/post/schema";
 import { updatePostAction } from "@/actions/post";
 // ...
 
-const inputSchema = z.object({
-  id: z.string().uuid(),
-  content: z.string().min(1)
-});
+type UpdatePostForm = z.infer<typeof updatePostFormSchema>;
 
 interface Props {
   post: Post;
 }
 
-export function ProfileUpdateForm({ post }: Props) {
-  const form = useForm<UpdateUserProfileInput>({
-    resolver: zodResolver(inputSchema),
+export function PostUpdateForm({ post }: Props) {
+  const form = useForm<UpdatePostForm>({
+    resolver: zodResolver(updatePostFormSchema),
     defaultValues: post,
   });
 
   const [formState, formAction, isPending] = useActionState(
-    updateUserProfileAction,
+    updatePostAction,
     { input: post, error: null }
   );
 
-  const onSubmit = (data: UpdateUserProfileInput) => {
+  const onSubmit = (data: UpdatePostForm) => {
     startTransition(() => {
       formAction(data);
     });

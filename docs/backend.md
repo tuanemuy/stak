@@ -1,32 +1,99 @@
 # Backend Implementation
 
-## Types example
+## Schemas example
 
 ```typescript
-// src/core/domain/post/types.ts
+// src/core/domain/post/schema.ts
 
 import * as z from "zod";
-import { paginationSchema } from "@/lib/pagination";
+import { v7 as uuidv7 } from "uuid";
 
+export const postIdSchema = z.string().uuid().brand<"PostId">();
+export const postContentSchema = z.string().min(1).max(500);
 export const postSchema = z.object({
-  id: z.uuid(),
-  content: z.string(),
+  id: postIdSchema,
+  content: postContentSchema,
   createdAt: z.date(),
   updatedAt: z.date(),
 });
+
+export const createPostParamsSchema = z.object({
+  content: postContentSchema,
+});
+
+export const updatePostFormSchema = z.object({
+  id: postIdSchema,
+  content: postContentSchema,
+});
+```
+
+## Entities example
+
+```typescript
+// src/core/domain/post/entity.ts
+
+import * as z from "zod";
+import { type ValidationError, validate } from "@/lib/validation";
+import { postIdSchema, postContentSchema, postSchema, createPostParamsSchema } from "./schema";
+import { type PostId, generatePostId } from "./valueObject";
+
 export type Post = z.infer<typeof postSchema>;
 
-// ...
+export function reconstructPost(data: {
+  id: string;
+  content: string;
+  createdAt: Date;
+  updatedAt: Date;
+}): Result<Post, ValidationError> {
+  return validate(postSchema, data);
+}
 
-export const listPostQuerySchema = z.object({
-  pagination: paginationSchema,
-  filter: z
-    .object({
-      keyword: z.string().optional(),
-    })
-    .optional(),
-});
-export type ListPostQuery = z.infer<typeof listPostQuerySchema>;
+export type CreatePostParams = z.infer<typeof createPostParamsSchema>;
+
+export function createPost(params: CreatePostParams): Result<Post, ValidationError> {
+  return validate(createPostParamsSchema, params)
+    .map((validated) => {
+      const now = new Date(); 
+      return {
+        id: generatePostId(),
+        content: validated.content,
+        createdAt: now,
+        updatedAt: now,
+      };
+    });
+}
+
+export function updatePostContent(post: Post, newContent: string): Result<Post, ValidationError> {
+  return validate(postContentSchema, newContent)
+    .map((validated) => {
+      return {
+        ...post,
+        content: validated,
+        updatedAt: new Date(),
+      };
+    });
+}
+
+// Other behaviors or entities...
+```
+
+## Value Objects example
+
+```typescript
+// src/core/domain/post/valueObject.ts
+
+import * as z from "zod";
+import { v7 as uuidv7 } from "uuid";
+import { postIdSchema } from "./schema";
+
+export type PostId = z.infer<typeof postIdSchema>;
+
+export function generatePostId(): PostId {
+  return uuidv7() as PostId;
+}
+
+// Other methods or value objects...
+
 ```
 
 ## Ports example
@@ -34,9 +101,14 @@ export type ListPostQuery = z.infer<typeof listPostQuerySchema>;
 ```typescript
 // src/core/domain/post/ports/postRepository.ts
 
+import type { Result } from "neverthrow";
+import type { Pagination } from "@/lib/pagination";
+import type { Post } from "@/domain/post/entity";
+import type { UserId } from "@/domain/user/valueObject";
+
 export interface PostRepository {
-  create(post: CreatePostParams): Promise<Result<Post, RepositoryError>>;
-  list(query: ListPostQuery): Promise<Result<Post, RepositoryError>>;
+  save(post: Post): Promise<Result<Post, RepositoryError>>;
+  findByUserId(userId: UserId, pagination: Pagination): Promise<Result<{ items: Post[], count: number }, RepositoryError>>;
   // Other repository methods...
 }
 ```
@@ -45,8 +117,8 @@ export interface PostRepository {
 // src/core/domain/file/ports/storageManager.ts
 
 export interface StorageManager {
-  uploadFile(file: UploadFileParams): Promise<Result<File, StorageError>>;
-  // Other session management methods...
+  uploadFile(/* Arguments */): Promise<Result<File, StorageError>>;
+  // Other storage management methods...
 }
 ```
 
@@ -55,60 +127,57 @@ export interface StorageManager {
 ```typescript
 // src/core/adapters/drizzlePglite/postRepository.ts
 
-import type { Result } from "neverthrow";
+import { type Result, ok, err } from "neverthrow";
+import type { Pagination } from "@/lib/pagination";
+import { type Post, reconstructPost } from "@/domain/post/entity";
+import type { UserId } from "@/domain/user/valueObject";
 import type { PostRepository } from "@/domain/post/ports/postRepository";
-import { type CreatePostParams, type ListPostQuery, type Post, postSchema, } from "@/domain/post/types";
 import type { Database } from "./database";
 
 export class DrizzlePglitePostRepository implements PostRepository {
   constructor(private readonly db: Database) {}
 
-  async create(params: CreatePostParams): Promise<Result<Post, RepositoryError>> {
+  async save(post: Post): Promise<Result<Post, RepositoryError>> {
     try {
       const result = await this.db
         .insert(posts)
-        .values(params)
+        .values(post)
         .returning();
 
       const post = result[0];
       if (!post) {
-        return err(new RepositoryError("Failed to create task"));
+        return err(new RepositoryError("Failed to create post"));
       }
 
-      return validate(postSchema, post).mapErr((error) => {
+      return reconstructPost(post).mapErr((error) => {
         return new RepositoryError("Invalid post data", error);
       });
     } catch (error) {
-      return err(new RepositoryError("Failed to create task", error));
+      return err(new RepositoryError("Failed to create post", error));
     }
   }
 
-  async list(query: ListPostQuery): Promise<Result<{ items: Post[], count: number }, RepositoryError>> {
-    const { pagination, filter } = query;
+  async listByUserId(userId: UserId, pagination: Pagination): Promise<Result<{ items: Post[], count: number }, RepositoryError>> {
     const limit = pagination.limit;
     const offset = (pagination.page - 1) * pagination.limit;
-
-    const filters = [
-      filter?.keyword ? like(posts.content, `%${filter.keyword}%`) : undefined,
-    ].filter((filter) => filter !== undefined);
 
     try {
       const [items, countResult] = await Promise.all([
         this.db
           .select()
           .from(posts)
-          .where(and(...filters))
+          .where(eq(posts.userId, userId))
           .limit(limit)
           .offset(offset),
         this.db
           .select({ count: sql`count(*)` })
           .from(posts)
-          .where(and(...filters)),
+          .where(eq(posts.userId, userId)),
       ]);
 
       return ok({
         items: items
-          .map((item) => validate(postSchema, item).unwrapOr(null))
+          .map((item) => reconstructPost(item).unwrapOr(null))
           .filter((item) => item !== null),
         count: Number(countResult[0].count),
       });
@@ -129,7 +198,7 @@ import { v7 as uuidv7 } from "uuid";
 export const posts = pgTable(
   "posts",
   {
-    id: text("id").primaryKey().$defaultFn(() => uuidv7()),
+    id: text("id").primaryKey(),
     // Other fields...
     createdAt: timestamp("created_at").notNull().defaultNow(),
     updatedAt: timestamp("updated_at").notNull().defaultNow().$onUpdate(() => new Date()),
@@ -142,25 +211,26 @@ export const posts = pgTable(
 ```typescript
 // src/core/application/post/createPost.ts
 
-import * as z from "zod";
 import { Result } from "neverthrow";
+import { createPost } from "@/domain/post/entity";
 import type { PostRepository } from "@/domain/post/ports/postRepository";
 import type { Context } from "../context";
 
-export const createPostInputSchema = z.object({
-  content: z.string().min(1).max(500),
-});
-export type CreatePostInput = z.infer<typeof createPostInputSchema>;
+export type CreatePostInput = {
+  content: string;
+};
 
 export async function createPost(
   context: Context,
   input: CreatePostInput
 ): Promise<Result<Post, RepositoryError>> {
-  return context.postRepository.create({
-    content: input.content
-  }).mapErr((error) => {
-    return new ApplicationError("Failed to create post", error);
-  });
+  return createPost(input)
+    .andThen((post) => {
+      return context.postRepository.save(post);
+    })
+    .mapErr((error) => {
+      return new ApplicationError("Invalid input", error);
+    });
 }
 ```
 
@@ -185,8 +255,8 @@ if (!env.success) {
 const db = getDatabase(env.data.DATABASE_URL);
 
 export const context = {
-  userRepository: new DrizzlePgliteUserRepository(db),
-  passwordHasher: new BcryptPasswordHasher(),
+  postRepository: new DrizzlePglitePostRepository(db),
+  storageManager: new S3StorageManager(/* S3 client */),
   // Ohter adapters...
 };
 ```

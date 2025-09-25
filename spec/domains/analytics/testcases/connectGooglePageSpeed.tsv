@@ -1,0 +1,14 @@
+テスト内容	テストタイプ	実装ステータス
+有効なprojectIdでPageSpeed Insightsと連携できる	正常系	未実装
+APIキーありでPageSpeed Insightsと連携できる	正常系	未実装
+APIキーなしでPageSpeed Insightsと連携できる	正常系	未実装
+接続ステータスが正常に返される	正常系	未実装
+公開済みプロジェクトでPageSpeed Insightsが有効になる	正常系	未実装
+存在しないprojectIdでエラーを返す	異常系	未実装
+非公開プロジェクトでエラーを返す	異常系	未実装
+不正なAPIキーでエラーを返す	異常系	未実装
+nullまたはundefinedのprojectIdでエラーを返す	異常系	未実装
+PageSpeed Insights APIへの接続が失敗した場合にエラーを返す	異常系	未実装
+APIレート制限に引っかかった場合にエラーを返す	異常系	未実装
+既存の設定を上書きできる	境界値	未実装
+APIキー設定の変更ができる	境界値	未実装

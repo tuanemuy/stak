@@ -1,0 +1,15 @@
+テスト内容	テストタイプ	実装ステータス
+有効なprojectIdでmeta認証方式でSearch Consoleを設定できる	正常系	未実装
+有効なprojectIdでfile認証方式でSearch Consoleを設定できる	正常系	未実装
+有効なprojectIdでdns認証方式でSearch Consoleを設定できる	正常系	未実装
+認証コードが生成される	正常系	未実装
+認証が成功した場合にisVerifiedがtrueを返す	正常系	未実装
+公開済みプロジェクトで正常に設定される	正常系	未実装
+存在しないprojectIdでエラーを返す	異常系	未実装
+非公開プロジェクトでエラーを返す	異常系	未実装
+サポートされていないverificationMethodでエラーを返す	異常系	未実装
+nullまたはundefinedのパラメータでエラーを返す	異常系	未実装
+Google Search Console APIへの接続が失敗した場合にエラーを返す	異常系	未実装
+認証に失敗した場合にisVerifiedがfalseを返す	異常系	未実装
+既存の設定を上書きできる	境界値	未実装
+複数の認証方式を切り替えできる	境界値	未実装

@@ -1,0 +1,16 @@
+テスト内容	テストタイプ	実装ステータス
+有効なprojectIdでupdateアクションでSEO設定を更新できる	正常系	未実装
+有効なprojectIdでauditアクションでSEO監査ができる	正常系	未実装
+有効なprojectIdでoptimizeアクションでSEO最適化ができる	正常系	未実装
+SEO設定が更新される	正常系	未実装
+管理結果が正常に返される	正常系	未実装
+SEOConfigありでupdateアクションができる	正常系	未実装
+SEOConfigなしでaudit、optimizeアクションができる	正常系	未実装
+存在しないprojectIdでエラーを返す	異常系	未実装
+サポートされていないactionでエラーを返す	異常系	未実装
+updateアクションでSEOConfigがない場合にエラーを返す	異常系	未実装
+不正な形式のseoConfigでエラーを返す	異常系	未実装
+nullまたはundefinedのパラメータでエラーを返す	異常系	未実装
+最小限のSEOConfigで更新できる	境界値	未実装
+完全なSEOConfigで更新できる	境界値	未実装
+複数の設定を連続して実行できる	境界値	未実装
