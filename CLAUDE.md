@@ -28,7 +28,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Hexagonal architecture with domain-driven design principles:
 
 - **Domain Layer** (`src/core/domain/`): Contains business logic, types, and port interfaces
-    - `src/core/domain/${domain}/types.ts`: Domain entities, value objects, and DTOs
+    - `src/core/domain/${domain}/schema.ts`: Zod schemas for data validation
+    - `src/core/domain/${domain}/entity.ts`: Domain entities
+    - `src/core/domain/${domain}/valueObject.ts`: Value objects
+    - `src/core/domain/${domain}/error.ts`: Domain-specific error types
     - `src/core/domain/${domain}/ports/**.ts`: Port interfaces for external services (repositories, exteranl APIs, etc.)
 - **Adapter Layer** (`src/core/adapters/`): Contains concrete implementations for external services
     - `src/core/adapters/${externalService}/**.ts`: Adapters for external services like databases, APIs, etc.
