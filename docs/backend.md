@@ -8,7 +8,7 @@
 import * as z from "zod";
 import { v7 as uuidv7 } from "uuid";
 
-export const postIdSchema = z.string().uuid().brand<"PostId">();
+export const postIdSchema = z.uuid().brand<"PostId">();
 export const postContentSchema = z.string().min(1).max(500);
 export const postSchema = z.object({
   id: postIdSchema,
@@ -33,7 +33,8 @@ export const updatePostFormSchema = z.object({
 // src/core/domain/post/entity.ts
 
 import * as z from "zod";
-import { type ValidationError, validate } from "@/lib/validation";
+import { validate } from "@/lib/validation";
+import type { ValidationError } from "@/core/error/domain";
 import { postIdSchema, postContentSchema, postSchema, createPostParamsSchema } from "./schema";
 import { type PostId, generatePostId } from "./valueObject";
 
@@ -103,6 +104,7 @@ export function generatePostId(): PostId {
 
 import type { Result } from "neverthrow";
 import type { Pagination } from "@/lib/pagination";
+import type { RepositoryError } from "@/core/error/adapter";
 import type { Post } from "@/domain/post/entity";
 import type { UserId } from "@/domain/user/valueObject";
 
@@ -116,8 +118,10 @@ export interface PostRepository {
 ```typescript
 // src/core/domain/file/ports/storageManager.ts
 
+import type { ExternalServiceError } from "@/core/error/adapter";
+
 export interface StorageManager {
-  uploadFile(/* Arguments */): Promise<Result<File, StorageError>>;
+  uploadFile(/* Arguments */): Promise<Result<File, ExternalServiceError>>;
   // Other storage management methods...
 }
 ```
@@ -129,6 +133,7 @@ export interface StorageManager {
 
 import { type Result, ok, err } from "neverthrow";
 import type { Pagination } from "@/lib/pagination";
+import type { RepositoryError } from "@/core/error/adapter";
 import { type Post, reconstructPost } from "@/domain/post/entity";
 import type { UserId } from "@/domain/user/valueObject";
 import type { PostRepository } from "@/domain/post/ports/postRepository";

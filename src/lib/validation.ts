@@ -1,8 +1,8 @@
 import { err, ok, type Result } from "neverthrow";
-import type { z } from "zod/v4";
+import type * as z from "zod";
 import { AnyError } from "./error";
 
-export class ValidationError<T> extends AnyError {
+export class ValidationError<T = unknown> extends AnyError {
   override readonly name = "ValidationError";
 
   constructor(

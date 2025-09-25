@@ -1,9 +1,11 @@
 import type { Result } from "neverthrow";
 import { err, ok } from "neverthrow";
 import type * as z from "zod";
-import { type ValidationError, validate } from "@/lib/validation";
-import type { ProjectAccessError, ProjectOperationError } from "./error";
-import { ProjectAccessErrors, ProjectOperationErrors } from "./error";
+import {
+  BusinessRuleViolationError,
+  type ValidationError,
+} from "@/core/error/domain";
+import { validate } from "@/lib/validation";
 import {
   createProjectParamsSchema,
   deployProjectParamsSchema,
@@ -164,9 +166,14 @@ export function archiveProject(
 
 export function restoreProject(
   project: Project,
-): Result<Project, ValidationError<unknown> | ProjectOperationError> {
+): Result<Project, ValidationError<unknown> | BusinessRuleViolationError> {
   if (!project.isArchived) {
-    return err(ProjectOperationErrors.projectNotArchived(project.id));
+    return err(
+      new BusinessRuleViolationError(
+        `Project ${project.id} is not archived`,
+        "PROJECT_NOT_ARCHIVED",
+      ),
+    );
   }
 
   const updatedProject: Project = {
@@ -332,27 +339,32 @@ export function revokeApiKey(
 
 export function canPublishProject(
   project: Project,
-): Result<true, ProjectOperationError> {
+): Result<true, BusinessRuleViolationError> {
   if (project.deletedAt) {
     return err(
-      ProjectOperationErrors.operationNotAllowed(
-        "publish",
-        "project is deleted",
+      new BusinessRuleViolationError(
+        "Operation publish is not allowed: project is deleted",
+        "OPERATION_NOT_ALLOWED",
       ),
     );
   }
 
   if (project.status === "suspended") {
     return err(
-      ProjectOperationErrors.operationNotAllowed(
-        "publish",
-        "project is suspended",
+      new BusinessRuleViolationError(
+        "Operation publish is not allowed: project is suspended",
+        "OPERATION_NOT_ALLOWED",
       ),
     );
   }
 
   if (project.config?.maintenanceMode) {
-    return err(ProjectOperationErrors.maintenanceModeActive(project.id));
+    return err(
+      new BusinessRuleViolationError(
+        `Project ${project.id} is in maintenance mode`,
+        "MAINTENANCE_MODE_ACTIVE",
+      ),
+    );
   }
 
   return ok(true);
@@ -360,18 +372,21 @@ export function canPublishProject(
 
 export function canEditProject(
   project: Project,
-): Result<true, ProjectOperationError> {
+): Result<true, BusinessRuleViolationError> {
   if (project.deletedAt) {
     return err(
-      ProjectOperationErrors.operationNotAllowed("edit", "project is deleted"),
+      new BusinessRuleViolationError(
+        "Operation edit is not allowed: project is deleted",
+        "OPERATION_NOT_ALLOWED",
+      ),
     );
   }
 
   if (project.status === "suspended") {
     return err(
-      ProjectOperationErrors.operationNotAllowed(
-        "edit",
-        "project is suspended",
+      new BusinessRuleViolationError(
+        "Operation edit is not allowed: project is suspended",
+        "OPERATION_NOT_ALLOWED",
       ),
     );
   }
@@ -381,12 +396,12 @@ export function canEditProject(
 
 export function canDeleteProject(
   project: Project,
-): Result<true, ProjectOperationError> {
+): Result<true, BusinessRuleViolationError> {
   if (project.deletedAt) {
     return err(
-      ProjectOperationErrors.operationNotAllowed(
-        "delete",
-        "project is already deleted",
+      new BusinessRuleViolationError(
+        "Operation delete is not allowed: project is already deleted",
+        "OPERATION_NOT_ALLOWED",
       ),
     );
   }
@@ -397,14 +412,24 @@ export function canDeleteProject(
 export function canAccessProject(
   project: Project,
   userId: UserId,
-): Result<true, ProjectAccessError> {
+): Result<true, BusinessRuleViolationError> {
   if (project.deletedAt) {
-    return err(ProjectAccessErrors.projectDeleted(project.id));
+    return err(
+      new BusinessRuleViolationError(
+        `Project ${project.id} has been deleted`,
+        "PROJECT_DELETED",
+      ),
+    );
   }
 
   if (project.userId !== userId) {
     // In a real implementation, check for shared access or organization membership
-    return err(ProjectAccessErrors.accessDenied(project.id, userId));
+    return err(
+      new BusinessRuleViolationError(
+        `User ${userId} does not have access to project ${project.id}`,
+        "ACCESS_DENIED",
+      ),
+    );
   }
 
   return ok(true);

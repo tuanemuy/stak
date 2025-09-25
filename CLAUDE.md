@@ -38,6 +38,9 @@ Hexagonal architecture with domain-driven design principles:
 - **Application Layer** (`src/core/application/`): Contains use cases and application services
     - `src/core/application/context.ts`: Context type for dependency injection
     - `src/core/application/${domain}/${usecase}.ts`: Application services that orchestrate domain logic. Each service is a function that takes a context object.
+    - `src/core/error/domain.ts`: Error types for domain layer
+    - `src/core/error/adapter.ts`: Error types for adapter layer
+    - `src/core/error/application.ts`: Error types for application layer
 
 ### Example Implementation
 
@@ -71,4 +74,8 @@ See `docs/frontend.md` for detailed examples of server actions and client compon
 ## Error Handling
 
 - All backend functions return `Result<T, E>` or `Promise<Result<T, E>>` types using `neverthrow`
-- Each modules has its own error types, e.g. `RepositoryError`, `ApplicationError`. Error types should extend a base `AnyError` class (`src/lib/error.ts`)
+- Each modules has its own error types. Error types should extend a base `AnyError` class (`src/lib/error.ts`)
+- Error types are defined in:
+    - `src/core/error/domain.ts`: Domain layer errors
+    - `src/core/error/adapter.ts`: Adapter layer errors
+    - `src/core/error/application.ts`: Application layer errors

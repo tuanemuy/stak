@@ -1,7 +1,8 @@
 import type { Result } from "neverthrow";
 import { v7 as uuidv7 } from "uuid";
 import type * as z from "zod";
-import { type ValidationError, validate } from "@/lib/validation";
+import type { ValidationError } from "@/core/error/domain";
+import { validate } from "@/lib/validation";
 import {
   type authenticateUserParamsSchema,
   type changePasswordParamsSchema,

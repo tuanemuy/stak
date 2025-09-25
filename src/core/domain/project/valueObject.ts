@@ -1,7 +1,6 @@
 import { v7 as uuidv7 } from "uuid";
 import type * as z from "zod";
-import type { UserId } from "@/core/domain/user/valueObject";
-import { generateUserId } from "@/core/domain/user/valueObject";
+import { generateUserId, type UserId } from "@/core/domain/user/valueObject";
 import type {
   apiKeyIdSchema,
   deploymentIdSchema,

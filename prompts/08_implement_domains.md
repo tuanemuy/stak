@@ -9,8 +9,8 @@
 
 ## タスク
 
-- `src/core/domain/${domain}/` 以下にドメインモデルを設計する
+- `src/core/domain/${domain}/` 以下にEntityとValue Objectを実装する
 
 ## 条件
 
-- 作業対象のドメインを決めた上で作業を進める
+- Portは実装しない
