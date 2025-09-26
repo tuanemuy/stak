@@ -1,559 +1,880 @@
-# ページ構成仕様書
+# ページ構成
 
-## 共通レイアウト
+## 共通レイアウト構成
 
-### PublicLayout
+### 1. パブリックレイアウト（認証不要）
 
-未認証ユーザー向けの共通レイアウト
+#### 対象ページ
 
-- ヘッダー: ロゴ、ナビゲーション、ログイン/登録ボタン
-- フッター: 会社情報、リンク、SNS
-- 特徴: マーケティング向けデザイン、CTAボタンの配置
+- ランディングページ
+- 認証ページ
+- マーケットプレイス（公開部分）
 
-### AuthLayout
+#### コンポーネント
 
-認証画面専用のミニマルなレイアウト
+- ヘッダー
+    - ロゴ
+    - ナビゲーションメニュー（マーケットプレイス、価格、ログイン）
+- フッター
+    - 利用規約
+    - プライバシーポリシー
+    - 運営会社情報
+    - SNSリンク
 
-- 中央配置のフォーム
-- ロゴ
-- 背景デザイン
-- 特徴: 集中しやすいシンプルなデザイン
+### 2. ダッシュボードレイアウト（認証必須）
 
-### AppLayout
+#### 対象ページ
 
-認証済みユーザー向けのアプリケーションレイアウト
+- プロジェクト管理
+- ライブラリ
+- マーケットプレイス（認証部分）
+- アカウント設定
 
-- サイドバー: ナビゲーション、プロジェクトリスト
-- ヘッダー: 検索、通知、ユーザーメニュー
-- メインエリア: コンテンツ表示
-- 特徴: 効率的な作業を支援する機能的デザイン
+#### コンポーネント
 
-### EditorLayout
+- サイドバー
+    - ナビゲーションメニュー（プロジェクト、ライブラリ、マーケットプレイス、設定）
+    - ユーザープロフィール
+- トップバー
+    - 検索バー
+    - 通知アイコン
+    - ヘルプ
+    - ユーザーメニュー
+- メインコンテンツエリア
 
-エディタ専用のフルスクリーンレイアウト
+### 3. エディタレイアウト（認証必須）
 
-- トップバー: ツール、プレビュー、保存、公開ボタン
-- 左サイドバー: コンポーネントライブラリ
-- 右サイドバー: プロパティエディタ
-- 中央: キャンバス
-- 特徴: 最大限の作業領域、ツールへの素早いアクセス
+#### 対象ページ
 
-### AdminLayout
+- ページエディタ
 
-管理者向けのレイアウト
+#### コンポーネント
 
-- サイドバー: 管理メニュー
-- ヘッダー: システム情報、管理者メニュー
-- メインエリア: 管理コンテンツ
-- 特徴: データ密度の高い表示、管理機能への素早いアクセス
+- トップツールバー
+    - プロジェクト名
+    - 保存状態
+    - プレビューボタン
+    - 公開ボタン
+    - デバイス切り替え
+- 左サイドパネル
+    - コンポーネントライブラリ
+    - ページツリー
+- 右サイドパネル
+    - プロパティエディタ
+    - スタイル設定
+- キャンバスエリア
+    - ページプレビュー
+
+### 4. 管理者レイアウト（管理者権限必須）
+
+#### 対象ページ
+
+- 管理者ダッシュボード
+- 各種管理画面
+
+#### コンポーネント
+
+- 管理者サイドバー
+    - 管理メニュー（ユーザー、コンテンツ、マーケットプレイス、システム）
+- トップバー
+    - 検索
+    - タスク通知
+    - 管理者メニュー
+- メインコンテンツエリア
 
 ## ページ一覧
 
-### 1. 公開エリア（未認証）
+### 公開ページ（認証不要）
 
-#### 1.1 ランディングページ
+#### 1. ランディングページ
 
-- **パス**: `/`
-- **概要**: サービスの紹介、主要機能の説明、価格プラン
-- **ユースケース**（バックエンドアプリケーションサービス）:
-    - なし（静的コンテンツのため）
-- **コンポーネント**:
-    - ヒーローセクション
-    - 特徴紹介カード
-    - 価格表
-    - お客様の声
-    - FAQ
+##### パス
+
+`/`
+
+##### 概要
+
+サービスの紹介とユーザー登録への誘導
+
+##### ユースケース
+
+- なし（静的コンテンツ）
+
+##### コンポーネント
+
+- HeroSection
+    - メインビジュアル
+    - キャッチコピー
     - CTAボタン
-- **レイアウト**: PublicLayout
+- FeaturesSection
+    - 主要機能の説明
+- TemplateShowcase
+    - 人気テンプレートの紹介
+- PricingSection
+    - 料金プランの比較表
+- TestimonialSection
+    - ユーザーレビュー
+- CTASection
+    - アカウント作成への誘導
 
-#### 1.2 ログインページ
+#### 2. ユーザー登録
 
-- **パス**: `/auth/login`
-- **概要**: ユーザーログイン
-- **ユースケース**（バックエンドアプリケーションサービス）:
-    - authenticateUser: ユーザー認証
-    - createSession: セッション作成
-    - validateCredentials: 認証情報検証
-    - recordLoginAttempt: ログイン試行の記録
-- **コンポーネント**:
-    - ログインフォーム
-    - パスワードリセットリンク
-    - 新規登録リンク
-    - エラーメッセージ表示
-- **レイアウト**: AuthLayout
+##### パス
 
-#### 1.3 新規登録ページ
+`/signup`
 
-- **パス**: `/auth/register`
-- **概要**: 新規アカウント作成
-- **ユースケース**（バックエンドアプリケーションサービス）:
-    - registerUser: ユーザー登録
-    - validateRegistrationData: 登録データ検証
-    - sendVerificationEmail: 認証メール送信
-    - hashPassword: パスワードのハッシュ化
-    - recordUserCreation: ユーザー作成記録
-- **コンポーネント**:
-    - 登録フォーム
-    - 利用規約チェックボックス
-    - プライバシーポリシーリンク
-    - バリデーションメッセージ
-- **レイアウト**: AuthLayout
+##### 概要
 
-#### 1.4 パスワードリセットページ
+新規アカウント作成
 
-- **パス**: `/auth/reset-password`
-- **概要**: パスワードの再設定
-- **ユースケース**（バックエンドアプリケーションサービス）:
-    - requestPasswordReset: パスワードリセット要求
-    - sendPasswordResetEmail: リセットメール送信
-    - validateResetToken: リセットトークン検証
-    - updatePassword: パスワード更新
-    - invalidateResetToken: リセットトークン無効化
-- **コンポーネント**:
+##### ユースケース
+
+- registerUser - ユーザー登録処理
+- authenticateWithOAuth - SNS認証
+
+##### コンポーネント
+
+- SignupForm
     - メールアドレス入力フォーム
-    - パスワード再設定フォーム
-    - 成功/エラーメッセージ
-- **レイアウト**: AuthLayout
+    - パスワード入力フォーム
+- OAuthButtons
+    - Google認証ボタン
+    - GitHub認証ボタン
+- TermsCheckbox
+    - 利用規約同意チェックボックス
 
-#### 1.5 マーケットプレイス（公開）
+#### 3. ログイン
 
-- **パス**: `/marketplace`
-- **概要**: テンプレートとコンポーネントの探索
-- **ユースケース**（バックエンドアプリケーションサービス）:
-    - searchMarketplaceItems: マーケットプレイス検索
-    - getMarketplaceCategories: カテゴリ取得
-    - getFeaturedItems: おすすめアイテム取得
-    - getPopularItems: 人気アイテム取得
-    - getNewItems: 新着アイテム取得
-    - applySearchFilters: 検索フィルター適用
-- **コンポーネント**:
+##### パス
+
+`/login`
+
+##### 概要
+
+アカウント認証
+
+##### ユースケース
+
+- authenticateUser - ユーザー認証
+- authenticateWithOAuth - SNS認証
+- requestPasswordReset - パスワードリセット
+
+##### コンポーネント
+
+- LoginForm
+    - メールアドレス入力フォーム
+    - パスワード入力フォーム
+- OAuthButtons
+    - Google認証ボタン
+    - GitHub認証ボタン
+- PasswordResetLink
+    - パスワード忘れリンク
+
+#### 4. パスワードリセット
+
+##### パス
+
+`/reset-password`
+
+##### 概要
+
+パスワード再設定
+
+##### ユースケース
+
+- requestPasswordReset - リセットメール送信
+- resetPassword - パスワード更新
+
+##### コンポーネント
+
+- EmailForm
+    - メールアドレス入力フォーム
+- NewPasswordForm
+    - 新パスワード設定フォーム
+
+#### 5. マーケットプレイストップ
+
+##### パス
+
+`/marketplace`
+
+##### 概要
+
+コンポーネント・テンプレートの探索
+
+##### ユースケース
+
+- searchAssets - アセット検索
+- getAssetCategories - カテゴリ一覧取得
+- getFeaturedAssets - 注目アセット取得
+- getPopularAssets - 人気アセット取得
+
+##### コンポーネント
+
+- SearchBar
     - 検索バー
+- CategoryFilter
     - カテゴリフィルター
-    - アイテムグリッド/リスト
-    - ソート機能
-    - ページネーション
-- **レイアウト**: PublicLayout
+- AssetTypeToggle
+    - コンポーネント/テンプレート切り替え
+- AssetGrid
+    - アセット一覧グリッド
+- AssetCard
+    - サムネイル
+    - タイトル
+    - 価格
+    - 評価
 
-#### 1.6 マーケットプレイス詳細
+#### 6. アセット詳細
 
-- **パス**: `/marketplace/[type]/[id]`
-- **概要**: テンプレート/コンポーネントの詳細表示
-- **ユースケース**（バックエンドアプリケーションサービス）:
-    - getMarketplaceItem: アイテム詳細取得
-    - getItemReviews: レビュー取得
-    - getItemQA: Q&A取得
-    - processPayment: 決済処理
-    - createOrder: 注文作成
-    - submitQuestion: 質問投稿
-    - submitItemReview: レビュー投稿
-- **コンポーネント**:
-    - プレビューエリア
-    - 情報タブ（概要、機能、更新履歴）
-    - レビューセクション
-    - Q&Aセクション
-    - 購入ボタン
-    - 関連アイテム
-- **レイアウト**: PublicLayout
+##### パス
 
-### 2. メンバーエリア（認証済み）
+`/marketplace/assets/:id`
 
-#### 2.1 ダッシュボード
+##### 概要
 
-- **パス**: `/dashboard`
-- **概要**: ユーザーの活動概要とクイックアクセス
-- **ユースケース**（バックエンドアプリケーションサービス）:
-    - getRecentProjects: 最近のプロジェクト取得
-    - getActivityFeed: アクティビティフィード取得
-    - getUserStatistics: ユーザー統計取得
-    - getSystemNotifications: システム通知取得
-- **コンポーネント**:
-    - プロジェクトカード（最近/お気に入り）
-    - 統計ウィジェット
-    - アクティビティフィード
-    - お知らせバナー
-    - クイックアクションボタン
-- **レイアウト**: AppLayout
+コンポーネント・テンプレートの詳細情報
 
-#### 2.2 プロジェクト一覧
+##### ユースケース
 
-- **パス**: `/projects`
-- **概要**: すべてのプロジェクトの管理
-- **ユースケース**（バックエンドアプリケーションサービス）:
-    - listProjects: プロジェクト一覧取得
-    - createProject: プロジェクト作成
-    - deleteProject: プロジェクト削除
-    - duplicateProject: プロジェクト複製
-    - createProjectFromTemplate: テンプレートからプロジェクト作成
-    - searchProjects: プロジェクト検索
-    - filterProjects: プロジェクトフィルタリング
-- **コンポーネント**:
-    - プロジェクトグリッド/リスト
-    - 新規作成ボタン/ダイアログ
-    - 検索/フィルター
-    - ソート機能
-    - 一括操作ツール
-    - 空状態の表示
-- **レイアウト**: AppLayout
+- getAssetDetail - アセット詳細取得
+- getAssetReviews - レビュー取得
+- getRelatedAssets - 関連アセット取得
+- previewAsset - プレビュー表示
 
-#### 2.3 プロジェクト詳細
+##### コンポーネント
 
-- **パス**: `/projects/[id]`
-- **概要**: プロジェクトの詳細管理
-- **ユースケース**（バックエンドアプリケーションサービス）:
-    - getProject: プロジェクト詳細取得
-    - updateProject: プロジェクト更新
-    - listPages: ページ一覧取得
-    - publishProject: プロジェクト公開
-    - unpublishProject: プロジェクト非公開
-    - getProjectAnalytics: アナリティクス取得
-- **コンポーネント**:
-    - プロジェクト情報カード
-    - ページリスト
-    - アクションツールバー
-    - 統計ダッシュボード
-    - タブナビゲーション（ページ、設定、アナリティクス）
-- **レイアウト**: AppLayout
+- AssetHeader
+    - タイトル
+    - 作者
+    - 価格
+    - 評価
+- AssetGallery
+    - スクリーンショットギャラリー
+- AssetDescription
+    - 説明文
+    - 特徴リスト
+- PurchaseButton
+    - 購入/カートに追加ボタン
+- ReviewSection
+    - レビュー一覧
+    - 評価投稿フォーム
+- AuthorProfile
+    - 作者プロフィール
+- RelatedAssets
+    - 関連アセット
 
-#### 2.4 エディタ
+#### 7. 価格プラン
 
-- **パス**: `/projects/[id]/editor/[pageId]`
-- **概要**: ビジュアルページエディタ
-- **ユースケース**（バックエンドアプリケーションサービス）:
-    - getPageContent: ページコンテンツ取得
-    - savePageContent: ページコンテンツ保存
-    - createPageVersion: ページバージョン作成
-    - getPageVersions: ページバージョン履歴取得
-    - restorePageVersion: ページバージョン復元
-    - publishPage: ページ公開
-    - getAvailableComponents: 利用可能コンポーネント取得
-- **コンポーネント**:
-    - キャンバス
-    - コンポーネントライブラリパネル
-    - プロパティパネル
-    - レイヤーパネル
-    - ツールバー
-    - デバイスプレビュー切り替え
-    - 保存/公開ボタン
-    - バージョン履歴
-- **レイアウト**: EditorLayout
+##### パス
 
-#### 2.5 ページ管理
+`/pricing`
 
-- **パス**: `/projects/[id]/pages`
-- **概要**: プロジェクト内のページ管理
-- **ユースケース**（バックエンドアプリケーションサービス）:
-    - createPage: ページ作成
-    - deletePage: ページ削除
-    - duplicatePage: ページ複製
-    - updatePageHierarchy: ページ階層更新
-    - updatePageRoute: ルーティング更新
-    - updatePageSEO: SEO設定更新
-    - applyPageTemplate: テンプレート適用
-- **コンポーネント**:
-    - ページツリービュー
-    - ページカード/リスト
-    - 新規ページダイアログ
-    - ページ設定フォーム
-    - ドラッグ&ドロップ並び替え
-- **レイアウト**: AppLayout
+##### 概要
 
-#### 2.6 プロジェクト設定
+サービスプランの比較と選択
 
-- **パス**: `/projects/[id]/settings`
-- **概要**: プロジェクトの詳細設定
-- **ユースケース**（バックエンドアプリケーションサービス）:
-    - updateProjectSettings: プロジェクト設定更新
-    - configureCustomDomain: カスタムドメイン設定
-    - updateSEOSettings: SEO設定更新
-    - archiveProject: プロジェクトアーカイブ
-    - generateAPIKey: APIキー生成
-    - revokeAPIKey: APIキー無効化
-    - verifyDomainOwnership: ドメイン所有権確認
-- **コンポーネント**:
-    - 設定フォーム（セクション別）
-    - ドメイン設定パネル
-    - SEO設定フォーム
-    - 危険ゾーン（削除等）
-    - 保存ボタン
-- **レイアウト**: AppLayout
+##### ユースケース
 
-#### 2.7 コンポーネント管理
+- getPlans - プラン一覧取得
 
-- **パス**: `/components`
-- **概要**: カスタムコンポーネントの管理
-- **ユースケース**（バックエンドアプリケーションサービス）:
-    - listComponents: コンポーネント一覧取得
-    - createComponent: コンポーネント作成
-    - updateComponent: コンポーネント更新
-    - publishComponentToMarketplace: マーケットプレイス公開
-    - exportComponent: コンポーネントエクスポート
-    - importComponent: コンポーネントインポート
-    - validateComponentSchema: コンポーネントスキーマ検証
-- **コンポーネント**:
-    - コンポーネントギャラリー
+##### コンポーネント
+
+- PlanComparison
+    - プラン比較表
+- FeatureMatrix
+    - 機能比較マトリックス
+- FAQSection
+    - よくある質問
+
+### 認証必須ページ
+
+#### 8. ダッシュボード
+
+##### パス
+
+`/dashboard`
+
+##### 概要
+
+ユーザーのホーム画面
+
+##### ユースケース
+
+- getRecentProjects - 最近のプロジェクト取得
+- getUserStatistics - 利用統計取得
+- getNotifications - 通知取得
+
+##### コンポーネント
+
+- WelcomeHeader
+    - ユーザー名
+    - 現在のプラン表示
+- QuickActions
+    - 新規プロジェクト作成ボタン
+    - テンプレート選択ボタン
+- RecentProjects
+    - 最近のプロジェクト一覧
+- Statistics
+    - 訪問者数
+    - ページビュー統計
+- Notifications
+    - 重要な通知リスト
+
+#### 9. プロジェクト一覧
+
+##### パス
+
+`/projects`
+
+##### 概要
+
+全プロジェクトの管理
+
+##### ユースケース
+
+- listProjects - プロジェクト一覧取得
+- searchProjects - プロジェクト検索
+- createProject - プロジェクト作成（ダイアログ）
+- duplicateProject - プロジェクト複製
+- deleteProject - プロジェクト削除
+- archiveProject - プロジェクトアーカイブ
+
+##### コンポーネント
+
+- ProjectToolbar
     - 新規作成ボタン
-    - コンポーネントエディタ
-    - プレビューパネル
-    - 公開設定ダイアログ
-- **レイアウト**: AppLayout
+    - 検索バー
+    - 表示切り替え（グリッド/リスト）
+- ProjectGrid/List
+    - プロジェクト一覧
+- ProjectCard
+    - サムネイル
+    - 名前
+    - 更新日時
+    - 公開状態
+- CreateProjectDialog
+    - プロジェクト作成ダイアログ
+- EmptyState
+    - プロジェクトがない場合の表示
 
-#### 2.8 テンプレート管理
+##### UX判断
 
-- **パス**: `/templates`
-- **概要**: テンプレートの管理
-- **ユースケース**（バックエンドアプリケーションサービス）:
-    - listTemplates: テンプレート一覧取得
-    - createTemplateFromProject: プロジェクトからテンプレート作成
-    - updateTemplate: テンプレート更新
-    - publishTemplateToMarketplace: マーケットプレイス公開
-    - generateTemplatePreview: テンプレートプレビュー生成
-    - getTemplateDetails: テンプレート詳細取得
-- **コンポーネント**:
-    - テンプレートギャラリー
-    - 新規作成ダイアログ
-    - テンプレート設定フォーム
-    - プレビューモーダル
-    - 公開設定パネル
-- **レイアウト**: AppLayout
+新規作成はダイアログで実装（シンプルな入力のため）
 
-#### 2.9 アカウント設定
+#### 10. プロジェクト詳細
 
-- **パス**: `/account`
-- **概要**: ユーザーアカウントの設定
-- **ユースケース**（バックエンドアプリケーションサービス）:
-    - getUserProfile: プロフィール取得
-    - updateUserProfile: プロフィール更新
-    - changePassword: パスワード変更
-    - updateNotificationPreferences: 通知設定更新
-    - addPaymentMethod: 支払い方法追加
-    - removePaymentMethod: 支払い方法削除
-    - deleteAccount: アカウント削除
-    - uploadProfileImage: プロフィール画像アップロード
-- **コンポーネント**:
-    - プロフィールフォーム
-    - アバターアップローダー
-    - セキュリティ設定
-    - 通知設定トグル
-    - 支払い方法リスト
-    - 危険ゾーン
-- **レイアウト**: AppLayout
+##### パス
 
-#### 2.10 購入履歴
+`/projects/:id`
 
-- **パス**: `/purchases`
-- **概要**: マーケットプレイスでの購入履歴
-- **ユースケース**（バックエンドアプリケーションサービス）:
-    - getUserPurchaseHistory: 購入履歴取得
-    - generateInvoice: 請求書生成
-    - downloadPurchasedItem: 購入アイテムダウンロード
-    - submitPurchaseReview: レビュー投稿
-    - createSupportTicket: サポートチケット作成
-- **コンポーネント**:
-    - 購入履歴テーブル
-    - 領収書ダウンロードボタン
-    - フィルター（期間、タイプ）
-    - レビュー投稿ダイアログ
-- **レイアウト**: AppLayout
+##### 概要
 
-#### 2.11 収益管理（販売者向け）
+個別プロジェクトの設定と管理
 
-- **パス**: `/revenue`
-- **概要**: マーケットプレイス販売の収益管理
-- **ユースケース**（バックエンドアプリケーションサービス）:
-    - getRevenueReport: 収益レポート取得
-    - getSellerStatistics: 販売統計取得
-    - requestPayout: 振込申請
-    - getPayoutHistory: 振込履歴取得
-    - getSellerItems: 販売アイテム取得
-    - handleSellerSupport: 販売者サポート対応
-- **コンポーネント**:
-    - 収益ダッシュボード
+##### ユースケース
+
+- getProject - プロジェクト詳細取得
+- updateProject - プロジェクト設定更新
+- publishProject - プロジェクト公開
+- unpublishProject - 公開停止
+- configureCustomDomain - カスタムドメイン設定
+- getProjectAnalytics - アクセス解析取得
+
+##### コンポーネント
+
+- ProjectHeader
+    - プロジェクト名
+    - 公開状態
+    - エディタへのリンク
+- TabNavigation
+    - タブ切り替え（概要、ページ、設定、公開、分析）
+- OverviewTab
+    - ProjectInfo - 基本情報編集フォーム
+    - QuickStats - 簡易統計
+- PagesTab
+    - PageList - ページ一覧、追加、削除、並び替え
+    - PageSettings - ページごとのSEO設定
+- SettingsTab
+    - GeneralSettings - 基本設定
+    - SEOSettings - デフォルトSEO設定
+    - AdvancedSettings - 詳細設定
+- PublishTab
+    - PublishStatus - 公開状態
+    - DomainSettings - ドメイン設定
+    - DeployHistory - デプロイ履歴
+- AnalyticsTab
+    - TrafficChart - 訪問者グラフ
+    - PageViews - ページビュー統計
+    - TopPages - 人気ページ
+
+##### UX判断
+
+タブ構成で関連設定をまとめる（プロジェクトに関する全情報を一箇所で管理）
+
+#### 11. ページエディタ
+
+##### パス
+
+`/projects/:projectId/editor/:pageId`
+
+##### 概要
+
+ビジュアルページ編集
+
+##### ユースケース
+
+- getPageContent - ページコンテンツ取得
+- savePageContent - コンテンツ保存
+- addComponent - コンポーネント追加
+- updateComponent - コンポーネント更新
+- deleteComponent - コンポーネント削除
+- reorderComponents - コンポーネント並び替え
+- undoChange - 変更取り消し
+- redoChange - 変更やり直し
+- previewPage - プレビュー表示
+
+##### コンポーネント
+
+- EditorToolbar
+    - 保存ボタン
+    - プレビューボタン
+    - 公開ボタン
+    - デバイス切り替え
+- ComponentLibrary
+    - コンポーネントパレット
+- PageTreePanel
+    - ページ構造ツリー
+- Canvas
+    - ドラッグ&ドロップ対応のビジュアルエディタ
+- PropertyPanel
+    - 選択中コンポーネントのプロパティエディタ
+- StylePanel
+    - スタイル設定パネル
+- HistoryPanel
+    - 編集履歴
+
+#### 12. ライブラリ
+
+##### パス
+
+`/library`
+
+##### 概要
+
+保有アセットの管理
+
+##### ユースケース
+
+- getMyComponents - 自作コンポーネント取得
+- getPurchasedComponents - 購入済みコンポーネント取得
+- getMyTemplates - 自作テンプレート取得
+- getPurchasedTemplates - 購入済みテンプレート取得
+- createComponent - コンポーネント作成
+- importComponent - コンポーネントインポート
+- exportComponent - コンポーネントエクスポート
+- deleteComponent - コンポーネント削除
+
+##### コンポーネント
+
+- LibraryTabs
+    - タブ切り替え（コンポーネント、テンプレート）
+- AssetFilter
+    - フィルター（自作、購入済み、カテゴリ）
+- AssetGrid
+    - アセット一覧
+- AssetActions
+    - 作成ボタン
+    - インポートボタン
+    - エクスポートボタン
+- ComponentEditor
+    - コンポーネント編集ダイアログ
+
+#### 13. マーケットプレイス出品管理
+
+##### パス
+
+`/marketplace/seller`
+
+##### 概要
+
+出品者ダッシュボード
+
+##### ユースケース
+
+- getMyListings - 出品一覧取得
+- createListing - 新規出品
+- updateListing - 出品情報更新
+- deleteListing - 出品削除
+- getSalesReport - 売上レポート取得
+- getReviewsForSeller - レビュー取得
+- respondToReview - レビュー返信
+
+##### コンポーネント
+
+- SellerStats
+    - 売上統計
+    - 評価サマリー
+- ListingTabs
+    - タブ切り替え（出品中、下書き、レビュー待ち）
+- ListingTable
+    - 出品一覧テーブル
+- CreateListingButton
+    - 新規出品ボタン
+- SalesChart
     - 売上グラフ
-    - 取引履歴テーブル
-    - 振込申請フォーム
-    - アイテム別統計
-- **レイアウト**: AppLayout
+- ReviewManagement
+    - レビュー管理パネル
 
-### 3. 管理者エリア
+#### 14. 新規出品
 
-#### 3.1 管理者ダッシュボード
+##### パス
 
-- **パス**: `/admin`
-- **概要**: システム全体の監視と管理
-- **ユースケース**（バックエンドアプリケーションサービス）:
-    - getSystemMetrics: システムメトリクス取得
-    - getAdminNotifications: 管理者通知取得
-    - getPendingReviewItems: 承認待ちアイテム取得
-    - monitorSystemHealth: システムヘルスチェック
-    - getAuditLogs: 監査ログ取得
-- **コンポーネント**:
-    - KPIカード
-    - システムメトリクス
-    - アクティビティログ
-    - 承認待ちキュー
-    - アラート表示
-- **レイアウト**: AdminLayout
+`/marketplace/seller/new`
 
-#### 3.2 ユーザー管理
+##### 概要
 
-- **パス**: `/admin/users`
-- **概要**: ユーザーアカウントの管理
-- **ユースケース**（バックエンドアプリケーションサービス）:
-    - manageUsers: ユーザー管理
-    - searchUsers: ユーザー検索
-    - suspendUser: ユーザー停止
-    - reactivateUser: ユーザー再有効化
-    - updateUserRole: ロール更新
-    - getUserActivity: ユーザーアクティビティ取得
-    - banUser: ユーザーBAN
-- **コンポーネント**:
-    - ユーザーテーブル
-    - 詳細検索フィルター
+アセット出品フォーム
+
+##### ユースケース
+
+- createListing - 出品作成
+- uploadAssetFiles - ファイルアップロード
+- setPrice - 価格設定
+- submitForReview - 審査申請
+
+##### コンポーネント
+
+- StepWizard
+    - ステップ形式のフォーム
+- AssetTypeSelector
+    - アセットタイプ選択
+- AssetUploader
+    - ファイルアップロード
+- MetadataForm
+    - 基本情報入力
+- PricingForm
+    - 価格設定
+- MediaUploader
+    - スクリーンショットアップロード
+    - デモ動画アップロード
+- PreviewSection
+    - 出品プレビュー
+- SubmitButton
+    - 審査申請ボタン
+
+##### UX判断
+
+複雑な出品プロセスのため専用ページとステップウィザードを採用
+
+#### 15. 購入履歴
+
+##### パス
+
+`/purchases`
+
+##### 概要
+
+購入したアセットの管理
+
+##### ユースケース
+
+- getPurchaseHistory - 購入履歴取得
+- downloadAsset - アセットダウンロード
+- submitReview - レビュー投稿
+- requestRefund - 返金リクエスト
+
+##### コンポーネント
+
+- PurchaseList
+    - 購入履歴リスト
+- PurchaseItem
+    - アセット情報
+    - 購入日
+    - 価格
+- DownloadButton
+    - ダウンロードボタン
+- ReviewButton
+    - レビュー投稿ボタン
+- InvoiceButton
+    - 請求書ダウンロード
+
+#### 16. アカウント設定
+
+##### パス
+
+`/settings`
+
+##### 概要
+
+ユーザー設定の管理
+
+##### ユースケース
+
+- getUserProfile - プロフィール取得
+- updateProfile - プロフィール更新
+- changePassword - パスワード変更
+- updateEmailAddress - メールアドレス変更
+- enableTwoFactor - 二要素認証設定
+- updatePlan - プラン変更
+- deleteAccount - アカウント削除
+
+##### コンポーネント
+
+- SettingsSidebar
+    - 設定カテゴリメニュー
+- ProfileSection
+    - ProfileForm - プロフィール編集フォーム
+    - AvatarUploader - アバター画像アップロード
+- SecuritySection
+    - PasswordChangeForm - パスワード変更フォーム
+    - TwoFactorSetup - 二要素認証設定
+    - SessionList - アクティブセッション一覧
+- BillingSection
+    - CurrentPlan - 現在のプラン表示
+    - PlanUpgrade - プランアップグレード
+    - PaymentMethods - 支払い方法管理
+    - BillingHistory - 請求履歴
+- NotificationSection
+    - NotificationPreferences - 通知設定
+- DangerZone
+    - DeleteAccountButton - アカウント削除
+
+### 管理者ページ
+
+#### 17. 管理者ダッシュボード
+
+##### パス
+
+`/admin`
+
+##### 概要
+
+システム全体の概要
+
+##### ユースケース
+
+- getSystemMetrics - システム統計取得
+- getPendingTasks - 承認待ちタスク取得
+- getSystemAlerts - システムアラート取得
+
+##### コンポーネント
+
+- KPICards
+    - 主要指標カード
+    - ユーザー数
+    - プロジェクト数
+    - 売上など
+- TaskQueue
+    - 承認待ちタスクリスト
+- SystemHealth
+    - システム稼働状況
+- RecentActivity
+    - 最近のアクティビティ
+- AlertBanner
+    - 重要なシステムアラート
+
+#### 18. ユーザー管理
+
+##### パス
+
+`/admin/users`
+
+##### 概要
+
+全ユーザーの管理
+
+##### ユースケース
+
+- searchUsers - ユーザー検索
+- getUserDetails - ユーザー詳細取得
+- suspendUser - アカウント停止
+- deleteUser - アカウント削除
+- impersonateUser - 代理ログイン
+- sendNotificationToUser - 個別通知送信
+
+##### コンポーネント
+
+- UserSearchBar
+    - 詳細検索フォーム
+- UserTable
+    - ユーザー一覧テーブル
+- UserActions
+    - アクションボタン（詳細、停止、削除）
+- UserDetailModal
     - ユーザー詳細モーダル
-    - アクションボタン
-    - 一括操作ツール
-- **レイアウト**: AdminLayout
+- BulkActions
+    - 一括操作メニュー
 
-#### 3.3 コンテンツ管理
+#### 19. コンテンツ監視
 
-- **パス**: `/admin/content`
-- **概要**: 不適切なコンテンツの監視と管理
-- **ユースケース**（バックエンドアプリケーションサービス）:
-    - getContentModerationQueue: モデレーションキュー取得
-    - moderateContent: コンテンツモデレーション
-    - removeContent: コンテンツ削除
-    - restoreContent: コンテンツ復元
-    - handleViolationReports: 違反報告処理
-    - setAutoModerationRules: 自動モデレーション設定
-- **コンポーネント**:
-    - コンテンツレビューキュー
-    - プレビューパネル
+##### パス
+
+`/admin/content`
+
+##### 概要
+
+全コンテンツの監視
+
+##### ユースケース
+
+- searchProjects - プロジェクト検索
+- getProjectDetails - プロジェクト詳細取得
+- unpublishProject - 強制非公開
+- deleteProject - プロジェクト削除
+- getReportedContent - 通報コンテンツ取得
+
+##### コンポーネント
+
+- ContentSearchBar
+    - コンテンツ検索
+- ContentTable
+    - コンテンツ一覧
+- ContentPreview
+    - コンテンツプレビュー
+- ModerationActions
     - モデレーションアクション
-    - 報告詳細
-    - フィルター/ソート
-- **レイアウト**: AdminLayout
+- ReportedContentTab
+    - 通報されたコンテンツタブ
 
-#### 3.4 マーケットプレイス承認
+#### 20. マーケットプレイス管理
 
-- **パス**: `/admin/marketplace`
-- **概要**: マーケットプレイスアイテムの審査
-- **ユースケース**（バックエンドアプリケーションサービス）:
-    - reviewMarketplaceItem: マーケットプレイスアイテム審査
-    - approveItem: アイテム承認
-    - rejectItem: アイテム却下
-    - sendReviewFeedback: レビューフィードバック送信
-    - checkContentCompliance: コンテンツ準拠チェック
-    - validateItemSubmission: アイテム提出検証
-- **コンポーネント**:
-    - 審査キュー
-    - アイテムプレビュー
-    - チェックリスト
-    - 承認/却下フォーム
-    - コメント機能
-- **レイアウト**: AdminLayout
+##### パス
 
-#### 3.5 システム設定
+`/admin/marketplace`
 
-- **パス**: `/admin/settings`
-- **概要**: システム全体の設定管理
-- **ユースケース**（バックエンドアプリケーションサービス）:
-    - updateSystemConfiguration: システム設定更新
-    - toggleMaintenanceMode: メンテナンスモード切り替え
-    - createBackup: バックアップ作成
-    - restoreBackup: バックアップ復元
-    - getSystemLogs: システムログ取得
-    - manageEnvironmentVariables: 環境変数管理
-- **コンポーネント**:
-    - 設定カテゴリタブ
-    - 設定フォーム
-    - バックアップツール
-    - ログビューア
-    - システムステータス
-- **レイアウト**: AdminLayout
+##### 概要
 
-## UX設計の考慮点
+マーケットプレイスの管理
 
-### モーダル vs 別ページの判断基準
+##### ユースケース
 
-**モーダル/ダイアログを使用する場合:**
+- getPendingReviews - 審査待ちアセット取得
+- approveAsset - アセット承認
+- rejectAsset - アセット却下
+- removeAsset - アセット削除
+- getMarketplaceStats - マーケットプレイス統計取得
+- setFeaturedAssets - 注目アセット設定
 
-- 新規プロジェクト作成（コンテキストを失わない）
-- 新規ページ作成（プロジェクト内での操作）
-- 簡単な確認や設定変更
-- クイックプレビュー
+##### コンポーネント
 
-**別ページを使用する場合:**
+- ReviewQueue
+    - 審査待ちキュー
+- AssetReviewPanel
+    - アセット審査パネル
+- MarketplaceStats
+    - 売上統計
+- FeaturedManager
+    - 注目アセット管理
+- SellerManagement
+    - 出品者管理
 
-- 複雑な編集作業（エディタ）
-- 詳細な設定（プロジェクト設定、アカウント設定）
-- 大量のデータ表示（管理画面）
-- 複数ステップのワークフロー
+#### 21. システム設定
 
-### ナビゲーション設計
+##### パス
 
-**グローバルナビゲーション（AppLayout）:**
+`/admin/system`
 
-- ダッシュボード
-- プロジェクト
-- コンポーネント
-- テンプレート
-- マーケットプレイス
+##### 概要
 
-**コンテキストナビゲーション:**
+システム全体の設定
 
-- プロジェクト内: 概要、ページ、エディタ、設定、アナリティクス
-- アカウント内: プロフィール、セキュリティ、通知、支払い
+##### ユースケース
 
-### レスポンシブ対応
+- updateSystemConfig - システム設定更新
+- managePlans - 料金プラン管理
+- sendSystemNotification - 全体通知送信
+- updateStaticPages - 静的ページ更新
+- manageMaintenanceMode - メンテナンスモード管理
 
-**優先度の高いモバイル対応ページ:**
+##### コンポーネント
 
-- ログイン/登録
-- ダッシュボード
-- プロジェクト一覧
-- マーケットプレイス
+- ConfigTabs
+    - 設定タブ（一般、プラン、通知、ページ）
+- GeneralConfig
+    - 一般設定フォーム
+- PlanManager
+    - プラン編集テーブル
+- NotificationComposer
+    - 通知作成フォーム
+- StaticPageEditor
+    - 利用規約等の編集
+- MaintenanceToggle
+    - メンテナンスモード切り替え
 
-**デスクトップ専用:**
+#### 22. サポートチケット
 
-- エディタ（タブレット以上を推奨）
-- 管理画面（複雑な操作のため）
+##### パス
 
-### パフォーマンス最適化
+`/admin/support`
 
-**遅延読み込みを適用:**
+##### 概要
 
-- エディタのコンポーネントライブラリ
-- マーケットプレイスのアイテム
-- 統計グラフやチャート
+ユーザーサポート管理
 
-**キャッシュ戦略:**
+##### ユースケース
 
-- プロジェクトリスト
-- マーケットプレイスのカテゴリ
-- ユーザープロフィール
+- getTickets - チケット一覧取得
+- respondToTicket - チケット返信
+- closeTicket - チケットクローズ
+- manageFAQ - FAQ管理
 
-### アクセシビリティ
+##### コンポーネント
 
-**必須要件:**
+- TicketQueue
+    - チケット一覧
+- TicketDetail
+    - チケット詳細
+- ResponseForm
+    - 返信フォーム
+- FAQEditor
+    - FAQ編集パネル
+- TicketStats
+    - サポート統計
 
-- キーボードナビゲーション対応
-- スクリーンリーダー対応
-- 適切なコントラスト比
-- フォーカス状態の明確化
-- エラーメッセージの適切な表示
+## UX分析と改善点
 
-### セキュリティ考慮
+### 1. ナビゲーション構造の最適化
 
-**認証が必要なページ:**
+- 3階層以内: すべてのページが最大3クリックでアクセス可能
+- コンテキスト維持: エディタからプロジェクト設定へ簡単にアクセス可能
+- ブレッドクラム: 階層の深いページには必須
 
-- `/dashboard` 以下すべて
-- `/projects` 以下すべて
-- `/account` 以下すべて
-- `/admin` 以下すべて（追加でロール確認）
+### 2. モーダル vs 専用ページの判断基準
 
-**レート制限を適用:**
+#### モーダル/ダイアログ使用
 
-- 認証系エンドポイント
-- マーケットプレイス購入
-- コンテンツ作成/更新
+- プロジェクト作成（単純な入力）
+- コンポーネント編集（コンテキストを維持）
+- ユーザー詳細表示（一時的な参照）
+
+#### 専用ページ使用
+
+- マーケットプレイス出品（複雑なステップ）
+- ページエディタ（専用UIが必要）
+- プロジェクト詳細（多数の設定項目）
+
+### 3. タブ構成の活用
+
+- プロジェクト詳細: 関連設定をタブでグループ化
+- ライブラリ: コンポーネント/テンプレートをタブで切り替え
+- 管理者ページ: 機能別にタブで整理
+
+### 4. 効率的な操作フロー
+
+- クイックアクション: ダッシュボードから主要操作へ直接アクセス
+- 一括操作: 管理者ページでの効率的な管理
+- コンテキストメニュー: 右クリックやホバーアクションの活用
+
+### 5. プログレッシブディスクロージャー
+
+- 初心者向け: シンプルな選択肢を最初に表示
+- 上級者向け: 詳細設定は折りたたみやタブ内に配置
+- ウィザード形式: 複雑なプロセス（出品）はステップ分割
+
+### 6. 状態の可視化
+
+- 公開状態: プロジェクトカードに明確に表示
+- 審査状態: マーケットプレイス出品の状態を色分け
+- 保存状態: エディタでの自動保存インジケーター
 

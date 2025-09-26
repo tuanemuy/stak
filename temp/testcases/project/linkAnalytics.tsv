@@ -1,4 +1,0 @@
-テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
-Google Analytics等の連携設定を行う	projectId: "proj123", analyticsSettings: {provider: "google", trackingId: "GA-123456"}	連携結果（成功）	プロジェクトが存在し、アナリティクス設定権限がある	正常系	未実装
-不正なトラッキングIDを指定	projectId: "proj123", analyticsSettings: {provider: "google", trackingId: "invalid"}	トラッキングID形式エラー	トラッキングID形式が不正	異常系	未実装
-アナリティクス設定権限のないユーザーが設定を試行	projectId: "proj123", analyticsSettings: {provider: "google", trackingId: "GA-123456"}	認可エラー（403）	ユーザーにアナリティクス設定権限がない	異常系	未実装

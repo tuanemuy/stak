@@ -1,9 +1,0 @@
-テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
-正常な支払い方法管理画面表示	userId: "user123"	{"paymentMethods": [...], "canAdd": true, "canRemove": true, "maxPaymentMethods": 5, "defaultPaymentMethod": "pm_1"}	複数の支払い方法があるユーザーが存在する	正常系	未実装
-支払い方法未登録ユーザーの管理画面表示	userId: "user456"	{"paymentMethods": [], "canAdd": true, "canRemove": false, "maxPaymentMethods": 5, "suggestedActions": ["add_payment_method"]}	支払い方法が未登録のユーザーが存在する	正常系	未実装
-上限に達したユーザーの管理画面表示	userId: "user789"	{"paymentMethods": [...], "canAdd": false, "canRemove": true, "maxPaymentMethods": 5, "reachedLimit": true}	5件の支払い方法が登録されているユーザーが存在する	正常系	未実装
-有効なサブスクリプションがあるユーザーの管理画面	userId: "user999"	{"paymentMethods": [...], "canAdd": true, "canRemove": true, "hasActiveSubscription": true, "restrictions": ["cannot_remove_default"]}	有効なサブスクリプションがあるユーザーが存在する	正常系	未実装
-無効な支払い方法を含む管理画面表示	userId: "user888"	{"paymentMethods": [...], "canAdd": true, "canRemove": true, "invalidMethods": ["pm_expired"], "requiresAttention": true}	無効な支払い方法があるユーザーが存在する	正常系	未実装
-存在しないユーザーIDでの管理画面表示	userId: "nonexistent"	エラーメッセージ: "ユーザーが見つかりません"	該当ユーザーが存在しない	異常系	未実装
-BANされたユーザーでの管理画面表示	userId: "banned001"	エラーメッセージ: "アカウントが停止されているため支払い方法を管理できません"	BANされたユーザーが存在する	異常系	未実装
-空のユーザーIDでの管理画面表示	userId: ""	バリデーションエラー: "ユーザーIDが必要です"	なし	異常系	未実装

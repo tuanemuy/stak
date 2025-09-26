@@ -1,9 +1,0 @@
-テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
-正常なサブスクリプション状態取得	userId: "user123"	{"status": "active", "plan": "premium", "nextBillingDate": "2024-01-01", "amount": 2980}	有効なアクティブサブスクリプションが存在する	正常系	未実装
-キャンセル済みサブスクリプション状態取得	userId: "user456"	{"status": "cancelled", "plan": "premium", "cancellationDate": "2023-12-01", "endDate": "2024-01-01"}	キャンセル済みサブスクリプションが存在する	正常系	未実装
-無料プランのユーザーの状態取得	userId: "user789"	{"status": "free", "plan": "free", "limitations": ["max_projects": 3]}	無料プランのユーザーが存在する	正常系	未実装
-存在しないユーザーIDでの状態取得	userId: "nonexistent"	エラーメッセージ: "ユーザーが見つかりません"	該当ユーザーが存在しない	異常系	未実装
-無効なユーザーIDでの状態取得	userId: ""	バリデーションエラー: "ユーザーIDが必要です"	なし	異常系	未実装
-期限切れサブスクリプション状態取得	userId: "user999"	{"status": "expired", "plan": "premium", "expiredDate": "2023-11-30"}	期限切れサブスクリプションが存在する	正常系	未実装
-試用期間中のサブスクリプション状態取得	userId: "trial001"	{"status": "trial", "plan": "premium", "trialEndDate": "2024-01-15", "daysLeft": 10}	試用期間中のサブスクリプションが存在する	正常系	未実装
-支払い失敗状態のサブスクリプション取得	userId: "user888"	{"status": "payment_failed", "plan": "premium", "retryDate": "2024-01-03", "attempts": 2}	支払い失敗状態のサブスクリプションが存在する	正常系	未実装

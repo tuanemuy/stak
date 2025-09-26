@@ -5,6 +5,8 @@ import * as schema from "./schema";
 export type Database = ReturnType<typeof drizzle<typeof schema>> & {
   $client: PGlite;
 };
+export type Transaction = Database["transaction"];
+export type Executor = Database | Transaction;
 
 export async function getDatabase(directory: string) {
   const client = new PGlite(directory);

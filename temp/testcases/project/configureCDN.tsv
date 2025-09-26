@@ -1,4 +1,0 @@
-テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
-プロジェクトのCDN設定を更新する（CloudFlare API連携）	projectId: "proj123", cdnSettings: {provider: "cloudflare", zone: "example.com"}	設定結果（成功）	プロジェクトが存在し、CDN設定権限がある	正常系	未実装
-不正なCDN設定を指定	projectId: "proj123", cdnSettings: {provider: "invalid"}	CDN設定エラー	CDN設定が不正	異常系	未実装
-CDN設定権限のないユーザーが設定を試行	projectId: "proj123", cdnSettings: {provider: "cloudflare"}	認可エラー（403）	ユーザーにCDN設定権限がない	異常系	未実装

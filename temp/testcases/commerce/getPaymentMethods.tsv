@@ -1,9 +1,0 @@
-テスト内容	入力データ	期待する出力	前提条件	テストタイプ	実装ステータス
-正常な支払い方法一覧取得	userId: "user123"	{"paymentMethods": [{"id": "pm_1", "type": "card", "brand": "visa", "last4": "4242", "isDefault": true}, {"id": "pm_2", "type": "paypal", "email": "test@example.com", "isDefault": false}]}	複数の支払い方法が登録されているユーザーが存在する	正常系	未実装
-支払い方法が未登録のユーザー	userId: "user456"	{"paymentMethods": []}	支払い方法が未登録のユーザーが存在する	正常系	未実装
-単一の支払い方法のみ登録済みユーザー	userId: "user789"	{"paymentMethods": [{"id": "pm_3", "type": "card", "brand": "mastercard", "last4": "5555", "isDefault": true}]}	1つの支払い方法のみ登録されているユーザーが存在する	正常系	未実装
-無効な支払い方法を含むユーザー	userId: "user999"	{"paymentMethods": [{"id": "pm_4", "type": "card", "brand": "visa", "last4": "4242", "isDefault": true, "status": "valid"}, {"id": "pm_5", "type": "card", "brand": "amex", "last4": "0005", "isDefault": false, "status": "expired"}]}	有効と無効な支払い方法が混在しているユーザーが存在する	正常系	未実装
-存在しないユーザーIDでの取得	userId: "nonexistent"	エラーメッセージ: "ユーザーが見つかりません"	該当ユーザーが存在しない	異常系	未実装
-BANされたユーザーでの取得	userId: "banned001"	エラーメッセージ: "アカウントが停止されているため支払い方法を取得できません"	BANされたユーザーが存在する	異常系	未実装
-空のユーザーIDでの取得	userId: ""	バリデーションエラー: "ユーザーIDが必要です"	なし	異常系	未実装
-削除された支払い方法を除外した取得	userId: "user888"	{"paymentMethods": [{"id": "pm_6", "type": "card", "brand": "visa", "last4": "4242", "isDefault": true}]}	削除された支払い方法と有効な支払い方法が存在するユーザー	正常系	未実装

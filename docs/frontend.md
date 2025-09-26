@@ -4,23 +4,30 @@
 
 ```typescript
 // src/actions/post.ts
+
+import * as z from "zod";
 import { revalidatePath } from "next/navigation";
 import { validate } from "@/lib/validation";
-import { updatePostFormSchema } from "@/core/domain/post/schema";
-import { updatePost } from "@/core/application/post/updatePost";
+import { postIdSchema, postContentSchema, postStatusSchema } from "@/core/domain/post/valueObject";
+import { createPost } from "@/core/application/post/createPost";
 import type { FormState } from "@/lib/formState";
 import { context } from "./context";
 
-export async function updatePostAction(
+export const createPostFormSchema = z.object({
+  content: postContentSchema,
+  status: postStatusSchema,
+});
+
+export async function createPostAction(
   prevState: FormState,
   formData: FormData
 ): Promise<FormState> {
   const input = {
-    id: formData.get("id"),
     content: formData.get("content"),
+    status: formData.get("status"),
   };
 
-  const validated = validate(updatePostFormSchema, input);
+  const validated = validate(createPostFormSchema, input);
   if (validated.isErr()) {
     return {
       input,
@@ -28,7 +35,7 @@ export async function updatePostAction(
     };
   }
 
-  const result = await updatePost(context, validated.value);
+  const result = await createPost(context, validated.value);
   if (result.isErr()) {
     return {
       input,
@@ -49,34 +56,34 @@ export async function updatePostAction(
 ## Client Component
 
 ```typescript
-// src/components/post/PostUpdateForm.tsx
+// src/components/post/PostCreateForm.tsx
 "use client";
 
 import { useActionState, startTransition } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { updatePostFormSchema } from "@/core/domain/post/schema";
-import { updatePostAction } from "@/actions/post";
+import { createPostAction, createPostFormSchema } from "@/actions/post";
 // ...
 
-type UpdatePostForm = z.infer<typeof updatePostFormSchema>;
+type CreatePostForm = z.infer<typeof createPostFormSchema>;
 
-interface Props {
-  post: Post;
-}
+export function PostCreateForm() {
+  const defaultInput = {
+    content: "",
+    status: "draft" as const,
+  };
 
-export function PostUpdateForm({ post }: Props) {
-  const form = useForm<UpdatePostForm>({
-    resolver: zodResolver(updatePostFormSchema),
-    defaultValues: post,
+  const form = useForm<CreatePostForm>({
+    resolver: zodResolver(createPostFormSchema),
+    defaultValues: defaultInput,
   });
 
   const [formState, formAction, isPending] = useActionState(
-    updatePostAction,
-    { input: post, error: null }
+    createPostAction,
+    { input: defaultInput, error: null }
   );
 
-  const onSubmit = (data: UpdatePostForm) => {
+  const onSubmit = (data: CreatePostForm) => {
     startTransition(() => {
       formAction(data);
     });
