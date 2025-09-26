@@ -1,9 +1,9 @@
-import { type Result, ok, err } from "neverthrow";
-import type { DomainEvent } from "./";
+import { err, ok, type Result } from "neverthrow";
 import {
   ApplicationError,
   ApplicationErrorCode,
 } from "@/core/error/application";
+import type { DomainEvent } from "./";
 
 export type EventHandler<T extends DomainEvent = DomainEvent> = (
   event: T,

@@ -4,8 +4,7 @@
 
 - `spec/requirements.md` に要件を定義した
 - `spec/domains/index.md` にドメインを定義した
-- `spec/domains/${domain}/usecases.md` にユースケースを定義した
-- `spec/domains/${domain}/usecases.list.tsv` に実装すべきユースケースをリスト化した
+- `spec/domains/${domain}.md` にユースケースを定義した
 - `docs/backend.md` にバックエンドの実装例を記載した
 
 ## タスク
