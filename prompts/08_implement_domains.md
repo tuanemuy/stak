@@ -4,7 +4,7 @@
 
 - `spec/requirements.md` に要件を定義した
 - `spec/domains/index.md` にドメインを定義した
-- `spec/domains/${domain}.md` にユースケースを定義した
+- `spec/domains/${domain}.md` にドメインモデルの詳細を記載した
 - `docs/backend.md` にバックエンドの実装例を記載した
 
 ## タスク

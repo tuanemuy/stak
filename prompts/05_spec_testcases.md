@@ -4,7 +4,8 @@
 
 - `spec/requirements.md` に要件を定義した
 - `spec/domains/index.md` にドメインを定義した
-- `spec/domains/${domain}/usecases.md` にユースケースを定義した
+- `spec/domains/${domain}.md` にドメインモデルの詳細を記載した
+- `docs/backend.md` にバックエンドの実装例を記載した
 
 ## タスク
 
@@ -13,7 +14,7 @@
 ## 条件
 
 - 作業対象のドメインを決めた上で作業を進める
-- 対象ファイルは `spec/domains/${domain}/testcases/${usecase}.tsv`
+- 対象ファイルは `spec/testcases/${domain}/${usecase}.tsv`
 - カラム構成は以下の通り
     - テスト内容
         - 条件と結果を簡潔に記載する

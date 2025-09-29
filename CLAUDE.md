@@ -33,7 +33,7 @@ Hexagonal architecture with domain-driven design principles:
     - `src/core/domain/${domain}/valueObject.ts`: Value objects
     - `src/core/domain/${domain}/ports/**.ts`: Port interfaces for external services (repositories, exteranl APIs, etc.)
 - **Adapter Layer** (`src/core/adapters/`): Contains concrete implementations for external services
-    - `src/core/adapters/${externalService}/**.ts`: Adapters for external services like databases, APIs, etc.
+    - `src/core/adapters/${externalServiceProvider}/**.ts`: Adapters for external services like databases, APIs, etc.
 - **Application Layer** (`src/core/application/`): Contains use cases and application services
     - `src/core/application/context.ts`: Context type for dependency injection
     - `src/core/application/${domain}/${usecase}.ts`: Application services that orchestrate domain logic. Each service is a function that takes a context object.
