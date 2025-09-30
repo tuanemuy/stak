@@ -20,7 +20,7 @@ export interface PageVersionRepository {
   save(version: PageVersion): Promise<Result<PageVersion, RepositoryError>>;
   getLatestVersionNumber(
     pageId: PageId,
-  ): Promise<Result<VersionNumber, RepositoryError>>;
+  ): Promise<Result<VersionNumber | null, RepositoryError>>;
   countAutoSaveVersions(
     pageId: PageId,
   ): Promise<Result<number, RepositoryError>>;

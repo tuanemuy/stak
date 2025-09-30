@@ -7,6 +7,7 @@ export const RepositoryErrorCode = {
   TRANSACTION_FAILED: "TRANSACTION_FAILED",
   CONSTRAINT_VIOLATION: "CONSTRAINT_VIOLATION",
   OPERATION_FAILED: "OPERATION_FAILED",
+  VALIDATION_FAILED: "VALIDATION_FAILED",
 } as const;
 export type RepositoryErrorCode =
   (typeof RepositoryErrorCode)[keyof typeof RepositoryErrorCode];

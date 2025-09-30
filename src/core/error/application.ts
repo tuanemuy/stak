@@ -3,7 +3,11 @@ import { AnyError } from "@/lib/error";
 export const ApplicationErrorCode = {
   NOT_FOUND: "NOT_FOUND",
   PERMISSION_DENIED: "PERMISSION_DENIED",
+  CONFLICT: "CONFLICT",
+  INVALID_STATE: "INVALID_STATE",
+  INVALID_INPUT: "INVALID_INPUT",
   UNEXPECTED: "UNEXPECTED",
+  INTERNAL_ERROR: "INTERNAL_ERROR",
   // Add more as needed
 } as const;
 export type ApplicationErrorCode =

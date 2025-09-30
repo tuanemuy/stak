@@ -24,6 +24,10 @@ export const projectDescriptionSchema = z
   .brand<"ProjectDescription">();
 export type ProjectDescription = z.infer<typeof projectDescriptionSchema>;
 
+export function createProjectDescription(value: string): ProjectDescription {
+  return projectDescriptionSchema.parse(value);
+}
+
 // ProjectStatus
 export const projectStatusSchema = z.enum(["draft", "published", "archived"]);
 export type ProjectStatus = z.infer<typeof projectStatusSchema>;
@@ -37,6 +41,16 @@ export const thumbnailUrlSchema = z
   .string()
   .url()
   .startsWith("https://")
+  .refine(
+    (url) => {
+      const validExtensions = [".jpg", ".jpeg", ".png", ".webp"];
+      return validExtensions.some((ext) => url.toLowerCase().endsWith(ext));
+    },
+    {
+      message:
+        "Thumbnail URL must end with .jpg, .jpeg, .png, or .webp extension",
+    },
+  )
   .brand<"ThumbnailUrl">();
 export type ThumbnailUrl = z.infer<typeof thumbnailUrlSchema>;
 
@@ -45,6 +59,15 @@ export const faviconUrlSchema = z
   .string()
   .url()
   .startsWith("https://")
+  .refine(
+    (url) => {
+      const validExtensions = [".ico", ".png", ".svg"];
+      return validExtensions.some((ext) => url.toLowerCase().endsWith(ext));
+    },
+    {
+      message: "Favicon URL must end with .ico, .png, or .svg extension",
+    },
+  )
   .brand<"FaviconUrl">();
 export type FaviconUrl = z.infer<typeof faviconUrlSchema>;
 

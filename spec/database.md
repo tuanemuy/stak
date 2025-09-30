@@ -8,11 +8,12 @@
 
 1. [users](#users) - ユーザーアカウント
 2. [password_reset_tokens](#password_reset_tokens) - パスワードリセットトークン
-3. [components](#components) - 再利用可能なコンポーネント
-4. [component_versions](#component_versions) - コンポーネントバージョン履歴
-5. [projects](#projects) - Webサイトプロジェクト
-6. [pages](#pages) - プロジェクト内のページ
-7. [page_versions](#page_versions) - ページバージョン履歴
+3. [event_outbox](#event_outbox) - ドメインイベントの永続化（Outboxパターン）
+4. [components](#components) - 再利用可能なコンポーネント
+5. [component_versions](#component_versions) - コンポーネントバージョン履歴
+6. [projects](#projects) - Webサイトプロジェクト
+7. [pages](#pages) - プロジェクト内のページ
+8. [page_versions](#page_versions) - ページバージョン履歴
 
 ---
 
@@ -71,6 +72,44 @@
 - token: 32バイトhex形式、一意性
 - expires_at: 現在時刻 + 1時間
 - used: false (未使用) | true (使用済み)
+
+---
+
+### event_outbox
+
+ドメインイベントを永続化するテーブル（Outboxパターン）。
+
+| カラム名 | 型 | 制約 | 説明 |
+|---------|-----|------|------|
+| id | UUID | PRIMARY KEY | レコードID (UUID v7) |
+| event_name | VARCHAR(100) | NOT NULL | イベント名（例: 'UserRegistered', 'UserEmailUpdated'） |
+| aggregate_id | TEXT | NOT NULL | 集約ルートのID（イベントの発生源） |
+| payload | JSONB | NOT NULL | イベントペイロード（JSON形式） |
+| occurred_on | TIMESTAMP | NOT NULL | イベント発生日時 (UTC) |
+| processed_at | TIMESTAMP | NULL | 処理完了日時 (UTC、未処理の場合はnull) |
+| created_at | TIMESTAMP | NOT NULL | レコード作成日時 (UTC) |
+
+**インデックス**:
+- `idx_event_outbox_processed_at` (processed_at) - 未処理イベントの検索（WHERE processed_at IS NULL）
+- `idx_event_outbox_occurred_on` (occurred_on) - イベント発生順でのソート
+
+**バリデーション**:
+- event_name: 1-100文字、英字とアンダースコアのみ
+- aggregate_id: 空文字列不可
+- payload: 有効なJSON形式、最大1MB
+- occurred_on: 未来の日時不可
+- processed_at: occurred_on以降の日時
+
+**ビジネスルール**:
+- イベントは発生日時（occurred_on）の昇順で処理される
+- 処理済みイベント（processed_at IS NOT NULL）は、7日以上経過したものを定期的に削除
+- 未処理イベント（processed_at IS NULL）は、イベントプロセッサによって自動的に処理される
+- イベント処理は最低1回配信が保証される（At-least-once delivery）
+
+**実装パターン**: Outboxパターン
+- ビジネスデータの更新と同一トランザクション内でイベントを保存
+- 別プロセス（イベントプロセッサ）が定期的に未処理イベントを取得・処理
+- 処理完了後、processed_atフィールドを更新
 
 ---
 

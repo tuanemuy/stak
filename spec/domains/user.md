@@ -250,7 +250,7 @@ JWT形式のリフレッシュトークン。
 - name: UserName
 
 **出力**:
-- 成功時: User、SessionToken、RefreshToken
+- 成功時: UserId、SessionToken、RefreshToken
 - 失敗時: RegisterUserError
 
 **処理フロー**:
@@ -260,6 +260,8 @@ JWT形式のリフレッシュトークン。
 4. Userを永続化（UserRepository）
 5. セッショントークンとリフレッシュトークンを生成（TokenService）
 6. 結果を返す
+
+**注**: セキュリティ上の理由から、Userエンティティ全体ではなくUserIdのみを返します。これによりパスワードハッシュなどの機密情報の漏洩リスクを軽減します。
 
 **エラー**:
 - EmailAlreadyExistsError: メールアドレスが既に使用されている
@@ -278,7 +280,7 @@ JWT形式のリフレッシュトークン。
 - password: Password
 
 **出力**:
-- 成功時: User、SessionToken、RefreshToken
+- 成功時: UserId、SessionToken、RefreshToken
 - 失敗時: AuthenticationError
 
 **処理フロー**:
@@ -288,10 +290,13 @@ JWT形式のリフレッシュトークン。
 4. セッショントークンとリフレッシュトークンを生成（TokenService）
 5. 結果を返す
 
+**注**: セキュリティのベストプラクティスに従い、以下の点に注意しています:
+- Userエンティティ全体ではなくUserIdのみを返すことで、機密情報の漏洩リスクを軽減
+- 認証失敗時は、ユーザーの存在やステータスを推測されないよう、常に同じエラーメッセージ「Invalid email or password」を返す
+- これにより、メールアドレスの列挙攻撃やアカウント状態の推測を防ぐ
+
 **エラー**:
-- InvalidCredentialsError: メールアドレスまたはパスワードが不正
-- AccountSuspendedError: アカウントが停止中
-- AccountDeletedError: アカウントが削除済み
+- InvalidCredentialsError: メールアドレス・パスワードが不正、またはアカウントが利用不可（セキュリティのため統一されたエラーメッセージ）
 - RepositoryError: データベースエラー
 
 ---

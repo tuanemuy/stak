@@ -1,6 +1,9 @@
 import { err, ok, type Result } from "neverthrow";
 import * as z from "zod";
-import type { AggregateOperationResult } from "@/core/types";
+import type {
+  AggregateDeleteResult,
+  AggregateOperationResult,
+} from "@/core/types";
 import { ValidationError, validate } from "@/lib/validation";
 import { type UserId, userIdSchema } from "../user/valueObject";
 import {
@@ -262,7 +265,7 @@ export function updatePublishStatus(
 
 export function deleteProject(
   project: Project,
-): Result<AggregateOperationResult<never>, ValidationError> {
+): Result<AggregateDeleteResult, ValidationError> {
   return ok({
     events: [
       createProjectDeletedEvent(project.id, project.ownerId, new Date()),

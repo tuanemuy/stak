@@ -19,7 +19,7 @@ export const passwordSchema = z
   .min(8)
   .max(128)
   .regex(
-    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/,
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?])/,
     "Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character",
   )
   .brand<"Password">();

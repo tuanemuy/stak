@@ -1,6 +1,9 @@
 import { ok, type Result } from "neverthrow";
 import * as z from "zod";
-import type { AggregateOperationResult } from "@/core/types";
+import type {
+  AggregateDeleteResult,
+  AggregateOperationResult,
+} from "@/core/types";
 import type { ValidationError } from "@/lib/validation";
 import { validate } from "@/lib/validation";
 import { type ProjectId, projectIdSchema } from "../project/valueObject";
@@ -230,7 +233,7 @@ export function updatePageThumbnail(
 
 export function deletePage(
   page: Page,
-): Result<AggregateOperationResult<never>, ValidationError> {
+): Result<AggregateDeleteResult, ValidationError> {
   return ok({
     events: [createPageDeletedEvent(page.id, page.projectId, new Date())],
   });

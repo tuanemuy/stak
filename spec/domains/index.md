@@ -18,7 +18,26 @@
 
 ---
 
-### 2. ImageUpload（画像アップロード）
+### 2. Event（イベント管理）
+
+**責務**: ドメインイベントの永続化と非同期処理
+
+- ドメインイベントの永続化（Outboxパターン）
+- イベントの非同期処理とディスパッチ
+- イベント処理の信頼性と一貫性の保証
+- 処理済みイベントのクリーンアップ
+
+**他ドメインとの関係**:
+- すべてのドメイン: ドメインイベントの永続化と処理を提供
+- 各ドメインから独立した共通インフラストラクチャ
+
+**実装パターン**:
+- Outboxパターン: トランザクション内でイベントを永続化し、別プロセスで非同期処理
+- 最低1回配信保証（At-least-once delivery）
+
+---
+
+### 3. ImageUpload（画像アップロード）
 
 **責務**: 画像リソースのアップロード・管理
 
@@ -35,7 +54,7 @@
 
 ---
 
-### 3. Component（コンポーネント）
+### 4. Component（コンポーネント）
 
 **責務**: 再利用可能なUIコンポーネントのライフサイクル管理
 
@@ -52,7 +71,7 @@
 
 ---
 
-### 4. Project（プロジェクト）
+### 5. Project（プロジェクト）
 
 **責務**: Webサイトプロジェクトのライフサイクルとメタデータ管理
 
@@ -69,7 +88,7 @@
 
 ---
 
-### 5. Page（ページ）
+### 6. Page（ページ）
 
 **責務**: プロジェクト内の個別ページ管理
 
@@ -93,6 +112,7 @@
 User ← Component
 User ← Project ← Page
 
+Event (共通インフラ) ← すべてのドメイン
 ImageUpload ← User
 ImageUpload ← Component
 ImageUpload ← Project
@@ -102,10 +122,11 @@ ImageUpload ← Page
 ### 依存の方向性
 
 - **User**: 他のドメインから参照されるが、他ドメインに依存しない
+- **Event**: 共通インフラストラクチャとして、すべてのドメインから利用される
 - **ImageUpload**: 共有サービスとして、User、Component、Project、Pageから利用される
-- **Component**: User、ImageUploadに依存
-- **Project**: User、ImageUploadに依存
-- **Page**: Project、User、ImageUploadに依存
+- **Component**: User、ImageUpload、Eventに依存
+- **Project**: User、ImageUpload、Eventに依存
+- **Page**: Project、User、ImageUpload、Eventに依存
 
 ---
 
@@ -148,6 +169,7 @@ ImageUpload ← Page
 各ドメインの詳細設計は以下のファイルに記載:
 
 - [User ドメイン](./user.md)
+- [Event ドメイン](./event.md)
 - [ImageUpload ドメイン](./imageUpload.md)
 - [Component ドメイン](./component.md)
 - [Project ドメイン](./project.md)

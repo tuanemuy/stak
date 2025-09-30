@@ -34,7 +34,7 @@ export type UploadOptions = {
 export const FILE_SIZE_LIMITS: Record<ImageType, number> = {
   avatar: 5_242_880, // 5MB
   favicon: 524_288, // 512KB
-  thumbnail: 5_242_880, // 5MB
+  thumbnail: 5_242_880, // 5MB (max for project/page OGP images; component thumbnails use 2MB explicitly)
 };
 
 // Allowed formats
@@ -42,9 +42,10 @@ export const ALLOWED_FORMATS: Record<ImageType, string[]> = {
   avatar: ["image/png", "image/jpeg", "image/webp"],
   favicon: [
     "image/png",
+    "image/jpeg",
+    "image/webp",
     "image/x-icon",
     "image/vnd.microsoft.icon",
-    "image/svg+xml",
   ],
   thumbnail: ["image/png", "image/jpeg", "image/webp"],
 };

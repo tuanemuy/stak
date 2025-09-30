@@ -1,12 +1,7 @@
 import type { Result } from "neverthrow";
 import type { RepositoryError } from "@/core/error/adapter";
 import type { ComponentVersion } from "../entity";
-import type {
-  ComponentId,
-  ComponentVersionId,
-  SaveType,
-  VersionNumber,
-} from "../valueObject";
+import type { ComponentId, ComponentVersionId, SaveType } from "../valueObject";
 import type { PaginatedResult, Pagination } from "./componentRepository";
 
 export interface ComponentVersionRepository {
@@ -22,7 +17,7 @@ export interface ComponentVersionRepository {
   ): Promise<Result<ComponentVersion, RepositoryError>>;
   getLatestVersionNumber(
     componentId: ComponentId,
-  ): Promise<Result<VersionNumber, RepositoryError>>;
+  ): Promise<Result<number, RepositoryError>>;
   countAutoSaveVersions(
     componentId: ComponentId,
   ): Promise<Result<number, RepositoryError>>;

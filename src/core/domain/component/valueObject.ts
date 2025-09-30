@@ -17,6 +17,10 @@ export const componentNameSchema = z
   .brand<"ComponentName">();
 export type ComponentName = z.infer<typeof componentNameSchema>;
 
+export function createComponentName(value: string): ComponentName {
+  return componentNameSchema.parse(value);
+}
+
 // ComponentDescription
 export const componentDescriptionSchema = z
   .string()
@@ -61,6 +65,10 @@ export const thumbnailUrlSchema = z
   .brand<"ThumbnailUrl">();
 export type ThumbnailUrl = z.infer<typeof thumbnailUrlSchema>;
 
+export function createThumbnailUrl(value: string): ThumbnailUrl {
+  return thumbnailUrlSchema.parse(value);
+}
+
 // ComponentVersionId
 export const componentVersionIdSchema = z
   .string()
@@ -79,6 +87,10 @@ export const versionNumberSchema = z
   .positive()
   .brand<"VersionNumber">();
 export type VersionNumber = z.infer<typeof versionNumberSchema>;
+
+export function createVersionNumber(value: number): VersionNumber {
+  return versionNumberSchema.parse(value);
+}
 
 // SaveType
 export const saveTypeSchema = z.enum(["auto", "manual"]);

@@ -1,11 +1,20 @@
 import { PGlite } from "@electric-sql/pglite";
-import { drizzle } from "drizzle-orm/pglite";
+import type { ExtractTablesWithRelations } from "drizzle-orm";
+import type { PgTransaction } from "drizzle-orm/pg-core";
+import type { PgliteQueryResultHKT } from "drizzle-orm/pglite";
+import { drizzle, type PgliteDatabase } from "drizzle-orm/pglite";
 import * as schema from "./schema";
 
-export type Database = ReturnType<typeof drizzle<typeof schema>> & {
+export type Database = PgliteDatabase<typeof schema> & {
   $client: PGlite;
 };
-export type Transaction = Database["transaction"];
+
+export type Transaction = PgTransaction<
+  PgliteQueryResultHKT,
+  typeof schema,
+  ExtractTablesWithRelations<typeof schema>
+>;
+
 export type Executor = Database | Transaction;
 
 export async function getDatabase(directory: string) {

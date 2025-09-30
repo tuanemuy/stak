@@ -43,6 +43,9 @@ export interface PageRepository {
   deleteByProjectId(
     projectId: ProjectId,
   ): Promise<Result<void, RepositoryError>>;
+  clearChildrenParentPageId(
+    parentPageId: PageId,
+  ): Promise<Result<void, RepositoryError>>;
   isPathUnique(
     projectId: ProjectId,
     path: PagePath,
@@ -52,4 +55,5 @@ export interface PageRepository {
     pageId: PageId,
     parentPageId: PageId,
   ): Promise<Result<boolean, RepositoryError>>;
+  getMaxOrder(projectId: ProjectId): Promise<Result<number, RepositoryError>>;
 }

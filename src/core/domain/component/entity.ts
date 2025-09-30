@@ -1,8 +1,10 @@
-import { ok, type Result } from "neverthrow";
+import { err, ok, type Result } from "neverthrow";
 import * as z from "zod";
-import type { AggregateOperationResult } from "@/core/types";
-import type { ValidationError } from "@/lib/validation";
-import { validate } from "@/lib/validation";
+import type {
+  AggregateDeleteResult,
+  AggregateOperationResult,
+} from "@/core/types";
+import { ValidationError, validate } from "@/lib/validation";
 import { type UserId, userIdSchema } from "../user/valueObject";
 import {
   createComponentCreatedEvent,
@@ -95,7 +97,29 @@ export function reconstructComponent(data: {
   createdAt: Date;
   updatedAt: Date;
 }): Result<Component, ValidationError> {
-  return validate(componentSchema, data);
+  const result = validate(componentSchema, data);
+
+  if (result.isErr()) {
+    return result;
+  }
+
+  const component = result.value;
+
+  // Business rule: public components must have a thumbnail
+  if (component.status === "public" && !component.thumbnailUrl) {
+    const zodError = new z.ZodError([
+      {
+        code: "custom",
+        path: ["thumbnailUrl"],
+        message: "Thumbnail is required for public components",
+      },
+    ]);
+    return err(
+      new ValidationError(zodError, "Public components must have a thumbnail"),
+    );
+  }
+
+  return ok(component);
 }
 
 export type CreateComponentParams = {
@@ -214,7 +238,15 @@ export function publishComponent(
   component: Component,
 ): Result<AggregateOperationResult<Component>, ValidationError> {
   if (component.thumbnailUrl === null) {
-    return validate(z.never(), null); // This will always fail
+    return validate(z.object({ thumbnailUrl: z.string().min(1) }), {
+      thumbnailUrl: null,
+    }).mapErr((error) => {
+      const newError = new ValidationError(
+        error.error,
+        "Public components must have a thumbnail",
+      );
+      return newError;
+    }) as Result<never, ValidationError>;
   }
 
   const updatedAt = new Date();
@@ -250,7 +282,7 @@ export function archiveComponent(
 
 export function deleteComponent(
   component: Component,
-): Result<AggregateOperationResult<never>, ValidationError> {
+): Result<AggregateDeleteResult, ValidationError> {
   return ok({
     events: [
       createComponentDeletedEvent(component.id, component.ownerId, new Date()),

@@ -13,6 +13,10 @@ export function generatePageId(): PageId {
 export const pageNameSchema = z.string().min(1).max(100).brand<"PageName">();
 export type PageName = z.infer<typeof pageNameSchema>;
 
+export function createPageName(value: string): PageName {
+  return pageNameSchema.parse(value);
+}
+
 // PagePath
 export const pagePathSchema = z
   .string()
@@ -25,9 +29,17 @@ export const pagePathSchema = z
   .brand<"PagePath">();
 export type PagePath = z.infer<typeof pagePathSchema>;
 
+export function createPagePath(value: string): PagePath {
+  return pagePathSchema.parse(value);
+}
+
 // PageOrder
 export const pageOrderSchema = z.number().int().min(0).brand<"PageOrder">();
 export type PageOrder = z.infer<typeof pageOrderSchema>;
+
+export function createPageOrder(value: number): PageOrder {
+  return pageOrderSchema.parse(value);
+}
 
 // PageTitle
 export const pageTitleSchema = z.string().max(100).brand<"PageTitle">();
@@ -45,6 +57,16 @@ export const pageThumbnailUrlSchema = z
   .string()
   .url()
   .startsWith("https://")
+  .refine(
+    (url) => {
+      const allowedExtensions = [".jpg", ".jpeg", ".png", ".webp"];
+      return allowedExtensions.some((ext) => url.toLowerCase().endsWith(ext));
+    },
+    {
+      message:
+        "Page thumbnail URL must end with .jpg, .jpeg, .png, or .webp extension",
+    },
+  )
   .brand<"PageThumbnailUrl">();
 export type PageThumbnailUrl = z.infer<typeof pageThumbnailUrlSchema>;
 
@@ -63,6 +85,10 @@ export const versionNumberSchema = z
   .positive()
   .brand<"VersionNumber">();
 export type VersionNumber = z.infer<typeof versionNumberSchema>;
+
+export function createVersionNumber(value: number): VersionNumber {
+  return versionNumberSchema.parse(value);
+}
 
 // SaveType
 export const saveTypeSchema = z.enum(["auto", "manual"]);
