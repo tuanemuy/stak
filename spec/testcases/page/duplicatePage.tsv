@@ -1,0 +1,16 @@
+テスト内容	テストタイプ	実装ステータス
+所有者がページを複製できる	正常系
+複製成功時に新しいIDが生成される	正常系
+複製成功時にcontentがコピーされる	正常系
+複製成功時にtitle、description、thumbnailがコピーされる	正常系
+複製成功時にparentPageIdがnullに設定される	正常系
+複製成功時にorderが最大値+1に設定される	正常系
+複製成功時に初期バージョンが保存される	正常系
+新しい名前を指定して複製できる	正常系
+新しい名前を指定しない場合、元の名前に「(Copy)」が追加される	正常系
+新しいパスを指定して複製できる	正常系
+新しいパスを指定しない場合、元のパスに「-copy」が追加される	正常系
+所有者以外が複製するとAccessDeniedErrorが返る	異常系
+存在しないPageIdで複製するとPageNotFoundErrorが返る	異常系
+存在しないProjectIdで複製するとProjectNotFoundErrorが返る	異常系
+既に使用されている新しいパスで複製するとPathAlreadyExistsErrorが返る	異常系

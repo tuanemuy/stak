@@ -1,0 +1,10 @@
+テスト内容	テストタイプ	実装ステータス
+所有者がページを特定のバージョンに復元できる	正常系
+復元成功時にコンテンツ構造が指定されたバージョンのものに置き換えられる	正常系
+復元成功時に更新日時が更新される	正常系
+復元成功時に復元を記録するバージョンが作成される（手動保存扱い）	正常系
+所有者以外が復元するとAccessDeniedErrorが返る	異常系
+存在しないPageIdで復元するとPageNotFoundErrorが返る	異常系
+存在しないProjectIdで復元するとProjectNotFoundErrorが返る	異常系
+存在しないVersionIdで復元するとVersionNotFoundErrorが返る	異常系
+archivedステータスのプロジェクトで復元するとProjectArchivedErrorが返る	異常系

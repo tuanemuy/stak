@@ -1,0 +1,8 @@
+テスト内容	テストタイプ	実装ステータス
+所有者がページの現在の状態をバージョンとして保存できる	正常系
+保存成功時にsaveTypeがmanualに設定される	正常系
+保存成功時にバージョン番号が自動インクリメントされる	正常系
+説明を指定してバージョンを保存できる	正常系
+所有者以外が保存するとAccessDeniedErrorが返る	異常系
+存在しないPageIdで保存するとPageNotFoundErrorが返る	異常系
+存在しないProjectIdで保存するとProjectNotFoundErrorが返る	異常系

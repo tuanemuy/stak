@@ -1,0 +1,10 @@
+テスト内容	テストタイプ	実装ステータス
+所有者がプロジェクトのメタデータを更新できる	正常系
+titleを更新できる	正常系
+descriptionを更新できる	正常系
+更新成功時に更新日時が更新される	正常系
+所有者以外が更新するとAccessDeniedErrorが返る	異常系
+存在しないProjectIdで更新するとProjectNotFoundErrorが返る	異常系
+archivedステータスのプロジェクトを更新するとProjectArchivedErrorが返る	異常系
+100文字を超えるtitleで更新するとInvalidMetadataErrorが返る	境界値
+500文字を超えるdescriptionで更新するとInvalidMetadataErrorが返る	境界値

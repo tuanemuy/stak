@@ -1,0 +1,9 @@
+テスト内容	テストタイプ	実装ステータス
+所有者がプロジェクトをdraftからpublishedに変更できる（title、descriptionが設定されている場合）	正常系
+所有者がプロジェクトをpublishedからarchivedに変更できる	正常系
+statusをpublishedに変更成功時に更新日時が更新される	正常系
+titleが未設定でpublishedに変更するとIncompleteMetadataErrorが返る	異常系
+descriptionが未設定でpublishedに変更するとIncompleteMetadataErrorが返る	異常系
+thumbnailが未設定でpublishedに変更すると警告が返される（処理は継続）	正常系
+所有者以外が変更するとAccessDeniedErrorが返る	異常系
+存在しないProjectIdで変更するとProjectNotFoundErrorが返る	異常系

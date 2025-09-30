@@ -1,0 +1,8 @@
+テスト内容	テストタイプ	実装ステータス
+有効なメールアドレスとパスワードで認証できる	正常系
+認証成功時にUserId、SessionToken、RefreshTokenが返却される	正常系
+存在しないメールアドレスで認証するとInvalidCredentialsErrorが返る	異常系
+誤ったパスワードで認証するとInvalidCredentialsErrorが返る	異常系
+suspendedステータスのユーザーが認証するとInvalidCredentialsErrorが返る	異常系
+deletedステータスのユーザーが認証するとInvalidCredentialsErrorが返る	異常系
+activeステータスのユーザーのみ認証できる	正常系

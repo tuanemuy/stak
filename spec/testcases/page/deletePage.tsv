@@ -1,0 +1,8 @@
+テスト内容	テストタイプ	実装ステータス
+所有者がページを削除できる	正常系
+削除成功時にバージョン履歴も削除される	正常系
+削除成功時に子ページのparentPageIdがnullに設定される（孤立化）	正常系
+所有者以外が削除するとAccessDeniedErrorが返る	異常系
+存在しないPageIdで削除するとPageNotFoundErrorが返る	異常系
+存在しないProjectIdで削除するとProjectNotFoundErrorが返る	異常系
+archivedステータスのプロジェクトで削除するとProjectArchivedErrorが返る	異常系

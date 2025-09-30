@@ -1,0 +1,5 @@
+テスト内容	テストタイプ	実装ステータス
+所有者がコンポーネントを削除できる	正常系
+削除成功時にバージョン履歴も削除される	正常系
+所有者以外が削除するとAccessDeniedErrorが返る	異常系
+存在しないComponentIdで削除するとComponentNotFoundErrorが返る	異常系

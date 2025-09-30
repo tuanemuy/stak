@@ -1,0 +1,8 @@
+テスト内容	テストタイプ	実装ステータス
+所有者がページの表示順序を変更できる	正常系
+変更成功時に更新日時が更新される	正常系
+変更成功時に他のページのorderが調整される	正常系
+所有者以外が変更するとAccessDeniedErrorが返る	異常系
+存在しないPageIdで変更するとPageNotFoundErrorが返る	異常系
+存在しないProjectIdで変更するとProjectNotFoundErrorが返る	異常系
+archivedステータスのプロジェクトで変更するとProjectArchivedErrorが返る	異常系

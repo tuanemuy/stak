@@ -1,0 +1,11 @@
+テスト内容	テストタイプ	実装ステータス
+所有者がプロジェクト情報を更新できる	正常系
+名前を更新できる	正常系
+説明を更新できる	正常系
+更新成功時に更新日時が更新される	正常系
+所有者以外が更新するとAccessDeniedErrorが返る	異常系
+存在しないProjectIdで更新するとProjectNotFoundErrorが返る	異常系
+archivedステータスのプロジェクトを更新するとProjectArchivedErrorが返る	異常系
+空の名前で更新するとInvalidNameErrorが返る	異常系
+100文字を超える名前で更新するとInvalidNameErrorが返る	境界値
+500文字を超える説明で更新するとバリデーションエラーが返る	境界値

@@ -1,0 +1,8 @@
+テスト内容	テストタイプ	実装ステータス
+所有者がサムネイルが設定されたコンポーネントを公開できる	正常系
+公開成功時にstatusがpublicに変更される	正常系
+公開成功時に更新日時が更新される	正常系
+所有者以外が公開するとAccessDeniedErrorが返る	異常系
+存在しないComponentIdで公開するとComponentNotFoundErrorが返る	異常系
+archivedステータスのコンポーネントを公開するとComponentArchivedErrorが返る	異常系
+サムネイルが未設定のコンポーネントを公開するとMissingThumbnailErrorが返る	異常系

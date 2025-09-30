@@ -1,0 +1,6 @@
+テスト内容	テストタイプ	実装ステータス
+所有者がコンポーネントをアーカイブできる	正常系
+アーカイブ成功時にstatusがarchivedに変更される	正常系
+アーカイブ成功時に更新日時が更新される	正常系
+所有者以外がアーカイブするとAccessDeniedErrorが返る	異常系
+存在しないComponentIdでアーカイブするとComponentNotFoundErrorが返る	異常系

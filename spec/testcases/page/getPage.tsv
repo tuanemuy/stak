@@ -1,0 +1,5 @@
+テスト内容	テストタイプ	実装ステータス
+所有者がページを取得できる	正常系
+所有者以外が取得するとAccessDeniedErrorが返る	異常系
+存在しないPageIdで取得するとPageNotFoundErrorが返る	異常系
+存在しないProjectIdで取得するとProjectNotFoundErrorが返る	異常系

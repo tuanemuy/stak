@@ -1,0 +1,10 @@
+テスト内容	テストタイプ	実装ステータス
+所有者がページのコンテンツ構造を更新できる	正常系
+更新成功時に更新日時が更新される	正常系
+更新成功時に自動保存バージョンが作成される	正常系
+自動保存バージョンが60件を超えると古いバージョンが削除され最新50件が保持される	正常系
+所有者以外が更新するとAccessDeniedErrorが返る	異常系
+存在しないPageIdで更新するとPageNotFoundErrorが返る	異常系
+存在しないProjectIdで更新するとProjectNotFoundErrorが返る	異常系
+archivedステータスのプロジェクトで更新するとProjectArchivedErrorが返る	異常系
+無効なJSON構造で更新するとInvalidContentErrorが返る	異常系
