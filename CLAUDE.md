@@ -10,6 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `pnpm format:check` - Check code formatting with Biome
 - `pnpm typecheck` - Type check code with tsc
 - `pnpm test` - Run tests with Vitest
+- `TEST_DOMAIN=${domain(lowercase)} pnpm test:domain` - Run tests with Vitest for a specific domain
 
 ## Code Quality
 
