@@ -253,6 +253,8 @@ export class DrizzlePgliteComponentVersionRepository
   ): Promise<Result<void, RepositoryError>> {
     try {
       // Get the version number threshold (versions older than this will be deleted)
+      // offset(keepCount - 1) gives us the keepCount-th version (1-indexed)
+      // Everything with versionNumber <= this threshold will be kept
       const thresholdResult = await this.executor
         .select({ versionNumber: componentVersions.versionNumber })
         .from(componentVersions)
@@ -264,7 +266,7 @@ export class DrizzlePgliteComponentVersionRepository
         )
         .orderBy(desc(componentVersions.versionNumber))
         .limit(1)
-        .offset(keepCount);
+        .offset(keepCount - 1);
 
       if (thresholdResult.length === 0) {
         // Not enough versions to delete

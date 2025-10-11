@@ -46,6 +46,7 @@ export const ALLOWED_FORMATS: Record<ImageType, string[]> = {
     "image/webp",
     "image/x-icon",
     "image/vnd.microsoft.icon",
+    "image/svg+xml",
   ],
   thumbnail: ["image/png", "image/jpeg", "image/webp"],
 };

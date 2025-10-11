@@ -7,6 +7,7 @@ import type {
   SessionToken,
   UserName,
 } from "@/core/domain/user/valueObject";
+import { passwordSchema } from "@/core/domain/user/valueObject";
 import type { RepositoryError } from "@/core/error/adapter";
 import {
   ApplicationError,
@@ -36,6 +37,17 @@ export async function registerUser(
     ApplicationError | RepositoryError | ValidationError
   >
 > {
+  // Validate password strength
+  const passwordValidation = passwordSchema.safeParse(input.password);
+  if (!passwordValidation.success) {
+    return err(
+      new ApplicationError(
+        ApplicationErrorCode.INVALID_INPUT,
+        "Password does not meet security requirements",
+      ),
+    );
+  }
+
   // Check if email is unique
   const emailUniqueResult = await context.userRepository.isEmailUnique(
     input.email,

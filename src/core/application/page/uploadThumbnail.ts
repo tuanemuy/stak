@@ -60,7 +60,13 @@ export async function uploadThumbnail(
   }
 
   const project = projectResult.value;
-  if (!project || project.ownerId !== input.userId) {
+  if (!project) {
+    return err(
+      new ApplicationError(ApplicationErrorCode.NOT_FOUND, "Project not found"),
+    );
+  }
+
+  if (project.ownerId !== input.userId) {
     return err(
       new ApplicationError(
         ApplicationErrorCode.PERMISSION_DENIED,

@@ -1,6 +1,7 @@
 import { err, ok, type Result } from "neverthrow";
 import { updateUserPassword } from "@/core/domain/user/entity";
 import type { Password, UserId } from "@/core/domain/user/valueObject";
+import { passwordSchema } from "@/core/domain/user/valueObject";
 import type { RepositoryError } from "@/core/error/adapter";
 import {
   ApplicationError,
@@ -28,6 +29,17 @@ export async function updatePassword(
     ApplicationError | RepositoryError | ValidationError
   >
 > {
+  // Validate new password strength
+  const passwordValidation = passwordSchema.safeParse(input.newPassword);
+  if (!passwordValidation.success) {
+    return err(
+      new ApplicationError(
+        ApplicationErrorCode.INVALID_INPUT,
+        "Password does not meet security requirements",
+      ),
+    );
+  }
+
   // Find user
   const userResult = await context.userRepository.findById(input.userId);
   if (userResult.isErr()) {

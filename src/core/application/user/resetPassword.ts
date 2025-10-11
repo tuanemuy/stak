@@ -4,6 +4,7 @@ import type {
   Password,
   PasswordResetToken,
 } from "@/core/domain/user/valueObject";
+import { passwordSchema } from "@/core/domain/user/valueObject";
 import type { RepositoryError } from "@/core/error/adapter";
 import {
   ApplicationError,
@@ -30,6 +31,17 @@ export async function resetPassword(
     ApplicationError | RepositoryError | ValidationError
   >
 > {
+  // Validate password strength
+  const passwordValidation = passwordSchema.safeParse(input.newPassword);
+  if (!passwordValidation.success) {
+    return err(
+      new ApplicationError(
+        ApplicationErrorCode.INVALID_INPUT,
+        "Password does not meet security requirements",
+      ),
+    );
+  }
+
   // Find token
   const tokenResult = await context.passwordResetTokenRepository.findByToken(
     input.token,
