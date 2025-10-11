@@ -2,7 +2,7 @@
 
 import { MoreHorizontal, Plus } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { Component } from "@/core/domain/component/entity";
+import { ComponentSearchBar } from "./ComponentSearchBar";
 import { CreateComponentDialog } from "./CreateComponentDialog";
 import { DeleteComponentDialog } from "./DeleteComponentDialog";
 
@@ -27,14 +28,77 @@ export function ComponentLibraryClient({
   const [selectedComponentId, setSelectedComponentId] = useState<string | null>(
     null,
   );
+  const [searchQuery, setSearchQuery] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [sortBy, setSortBy] = useState("updated-desc");
 
   const handleDeleteClick = (componentId: string) => {
     setSelectedComponentId(componentId);
     setDeleteDialogOpen(true);
   };
 
+  const filteredAndSortedComponents = useMemo(() => {
+    let filtered = components;
+
+    // Apply search filter
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase();
+      filtered = filtered.filter(
+        (component) =>
+          component.name.toLowerCase().includes(query) ||
+          component.description?.toLowerCase().includes(query) ||
+          component.tags?.some((tag) => tag.toLowerCase().includes(query)),
+      );
+    }
+
+    // Apply category filter
+    if (categoryFilter !== "all") {
+      filtered = filtered.filter(
+        (component) => component.category === categoryFilter,
+      );
+    }
+
+    // Apply status filter
+    if (statusFilter !== "all") {
+      filtered = filtered.filter(
+        (component) => component.status === statusFilter,
+      );
+    }
+
+    // Apply sorting
+    const sorted = [...filtered].sort((a, b) => {
+      switch (sortBy) {
+        case "updated-desc":
+          return (
+            new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+          );
+        case "updated-asc":
+          return (
+            new Date(a.updatedAt).getTime() - new Date(b.updatedAt).getTime()
+          );
+        case "created-desc":
+          return (
+            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+          );
+        case "created-asc":
+          return (
+            new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+          );
+        case "name-asc":
+          return a.name.localeCompare(b.name);
+        case "name-desc":
+          return b.name.localeCompare(a.name);
+        default:
+          return 0;
+      }
+    });
+
+    return sorted;
+  }, [components, searchQuery, categoryFilter, statusFilter, sortBy]);
+
   return (
-    <div className="container mx-auto py-8">
+    <>
       <div className="mb-6 flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold">Component Library</h1>
@@ -48,19 +112,36 @@ export function ComponentLibraryClient({
         </Button>
       </div>
 
-      {components.length === 0 ? (
+      <div className="mb-6">
+        <ComponentSearchBar
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          categoryFilter={categoryFilter}
+          onCategoryFilterChange={setCategoryFilter}
+          statusFilter={statusFilter}
+          onStatusFilterChange={setStatusFilter}
+          sortBy={sortBy}
+          onSortChange={setSortBy}
+        />
+      </div>
+
+      {filteredAndSortedComponents.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-12 text-center">
           <p className="mb-4 text-muted-foreground">
-            No components yet. Create your first component to get started.
+            {components.length === 0
+              ? "No components yet. Create your first component to get started."
+              : "No components found matching your filters."}
           </p>
-          <Button onClick={() => setCreateDialogOpen(true)}>
-            <Plus className="mr-2 h-4 w-4" />
-            Create First Component
-          </Button>
+          {components.length === 0 && (
+            <Button onClick={() => setCreateDialogOpen(true)}>
+              <Plus className="mr-2 h-4 w-4" />
+              Create First Component
+            </Button>
+          )}
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {components.map((component) => (
+          {filteredAndSortedComponents.map((component) => (
             <Card key={component.id}>
               <CardHeader>
                 <div className="flex items-start justify-between">
@@ -137,6 +218,6 @@ export function ComponentLibraryClient({
           onOpenChange={setDeleteDialogOpen}
         />
       )}
-    </div>
+    </>
   );
 }

@@ -37,8 +37,6 @@ export function DeleteProjectDialog({
     if (formState.result && !formState.error) {
       toast.success("Project deleted successfully");
       onOpenChange(false);
-      // Refresh the page to show updated project list
-      window.location.reload();
     }
   }, [formState, onOpenChange]);
 

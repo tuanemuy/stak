@@ -1,8 +1,10 @@
 "use client";
 
-import { MoreVertical, Trash2 } from "lucide-react";
+import { Copy, Edit, MoreVertical, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { toast } from "sonner";
+import { duplicateProjectAction } from "@/actions/project";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -27,6 +29,27 @@ type ProjectCardProps = {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [isDuplicating, setIsDuplicating] = useState(false);
+
+  const handleDuplicate = async () => {
+    setIsDuplicating(true);
+    try {
+      const formData = new FormData();
+      formData.append("projectId", project.id);
+
+      const result = await duplicateProjectAction({ error: null }, formData);
+
+      if (!result.error) {
+        toast.success("Project duplicated successfully");
+      } else {
+        toast.error(result.error.message || "Failed to duplicate project");
+      }
+    } catch {
+      toast.error("An error occurred while duplicating the project");
+    } finally {
+      setIsDuplicating(false);
+    }
+  };
 
   const statusColors = {
     draft: "bg-gray-500",
@@ -52,6 +75,19 @@ export function ProjectCard({ project }: ProjectCardProps) {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
+                <DropdownMenuItem asChild>
+                  <Link href={`/projects/${project.id}`}>
+                    <Edit className="mr-2 h-4 w-4" />
+                    Edit
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={handleDuplicate}
+                  disabled={isDuplicating}
+                >
+                  <Copy className="mr-2 h-4 w-4" />
+                  Duplicate
+                </DropdownMenuItem>
                 <DropdownMenuItem
                   className="text-destructive"
                   onClick={() => setShowDeleteDialog(true)}

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { listPagesAction } from "@/actions/page";
 import { getProjectAction } from "@/actions/project";
+import { AuthenticatedLayout } from "@/components/layout/AuthenticatedLayout";
 import { ProjectDetailClient } from "@/components/project/ProjectDetailClient";
 
 type Props = {
@@ -18,7 +19,11 @@ export default async function ProjectDetailPage({ params }: Props) {
       listPagesAction(projectId),
     ]);
 
-    return <ProjectDetailClient project={project} pages={pagesResult.items} />;
+    return (
+      <AuthenticatedLayout>
+        <ProjectDetailClient project={project} pages={pagesResult.items} />
+      </AuthenticatedLayout>
+    );
   } catch {
     notFound();
   }

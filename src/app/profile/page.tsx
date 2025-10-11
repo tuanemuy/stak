@@ -1,4 +1,5 @@
 import { getUserProfileAction } from "@/actions/profile";
+import { AuthenticatedLayout } from "@/components/layout/AuthenticatedLayout";
 import { AccountDangerZone } from "@/components/profile/AccountDangerZone";
 import { EmailUpdateForm } from "@/components/profile/EmailUpdateForm";
 import { PasswordUpdateForm } from "@/components/profile/PasswordUpdateForm";
@@ -10,8 +11,8 @@ export default async function ProfilePage() {
   const user = await getUserProfileAction();
 
   return (
-    <div className="container max-w-4xl py-8">
-      <div className="space-y-6">
+    <AuthenticatedLayout>
+      <div className="max-w-4xl space-y-6">
         <div>
           <h1 className="text-3xl font-bold">Profile Settings</h1>
           <p className="text-muted-foreground">
@@ -57,6 +58,6 @@ export default async function ProfilePage() {
           </div>
         </div>
       </div>
-    </div>
+    </AuthenticatedLayout>
   );
 }

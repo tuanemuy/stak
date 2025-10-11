@@ -37,7 +37,6 @@ export function ProfileHeader({ user }: ProfileHeaderProps) {
 
     if (result.success) {
       toast.success("Avatar updated successfully");
-      window.location.reload();
     } else {
       toast.error(result.error || "Failed to upload avatar");
     }
