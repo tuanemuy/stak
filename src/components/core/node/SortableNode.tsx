@@ -1,47 +1,26 @@
-import { createContext, useContext } from "react";
 import type { Node, NodeId } from "@/lib/core/node";
-import type { DndState } from "@/lib/core/dnd";
-import { useDnd } from "@/lib/core/dnd/useDnd";
-import { findItemDeep } from "@/lib/core/dnd";
 
-import { DndContext as DndKitContext, DragOverlay } from "@dnd-kit/core";
+import { DragOverlay } from "@dnd-kit/core";
+import { useDndContext } from "@/lib/core/dnd/context";
 import { DroppableWrapper } from "../dnd/DroppableWrapper";
-import { DroppableBorders } from "../dnd/DroppableBorders";
-import { Editable } from "./Editable";
-import { NodeView, NodeTreeView } from "./NodeView";
+import { Indicators } from "../dnd/Indicators";
+import { Draggable } from "../dnd/Draggable";
+import { NodeTreeView } from "./NodeView";
+import { EditableNodeView } from "./EditableNodeView";
+import { useEditorStateContext } from "../editor/context";
 
-type Props = {
-  node: Node;
-  onUpdate?: (node: Node) => void;
-};
-
-export const DndContext = createContext<DndState>({} as DndState);
-
-export function SortableNode({ node, onUpdate }: Props) {
-  const dnd = useDnd({
-    initialNode: node,
-    onUpdate,
-  });
+export function SortableNode() {
+  const { rootNode, activeItem } = useDndContext();
 
   return (
-    <DndKitContext
-      sensors={dnd.sensors}
-      collisionDetection={dnd.collisionDetection}
-      onDragStart={dnd.handleDragStart}
-      onDragMove={dnd.handleDragMove}
-      onDragOver={dnd.handleDragOver}
-      onDragEnd={dnd.handleDragEnd}
-      onDragCancel={dnd.handleDragCancel}
-    >
-      <DndContext value={dnd}>
-        <Sortable node={dnd.node} direction="vertical" />
-      </DndContext>
-      {dnd.activeItem && (
+    <>
+      <Sortable node={rootNode} direction="vertical" />
+      {activeItem && (
         <DragOverlay className="max-w-[90%] cursor-grabbing bg-muted opacity-50 rounded shadow">
-          <NodeTreeView node={dnd.activeItem} />
+          <NodeTreeView node={activeItem} />
         </DragOverlay>
       )}
-    </DndKitContext>
+    </>
   );
 }
 
@@ -52,43 +31,44 @@ type SortableProps = {
 };
 
 export function Sortable({ node, parentId, direction }: SortableProps) {
-  const { activeId, activeItem, moveTarget } = useContext(DndContext);
+  const { elementDefs, focusedNode } = useEditorStateContext();
+  const elementDef = elementDefs.get(node.element);
 
   return (
-    <DroppableWrapper
-      nodeId={node.id}
-      disabled={node.element.name === "text" || node.element.name === "icon"}
-      focused={moveTarget?.parentId === node.id}
-    >
-      <Editable node={node} parentId={parentId}>
-        <NodeView node={node}>
+    <DroppableWrapper nodeId={node.id} disabled={!elementDef?.hasChildren}>
+      <Draggable
+        node={node}
+        parentId={parentId}
+        disabled={focusedNode?.id !== node.id}
+      >
+        <EditableNodeView
+          node={node}
+          parentId={parentId}
+          color={elementDef?.color}
+        >
           {node.items.map((item) => (
             <Sortable
               key={item.id}
               node={item}
               parentId={node.id}
               direction={
-                (node.element.name === "block" &&
-                  node.element.props.layout === "flex") ||
-                (node.element.name === "block" &&
-                  node.element.props.layout === "grid")
+                ("layout" in node.props && node.props.layout === "flex") ||
+                ("layout" in node.props && node.props.layout === "grid")
                   ? "horizontal"
                   : "vertical"
               }
             />
           ))}
-        </NodeView>
-        {/* activeItemにnodeIdが含まれていたら非表示？ */}
-        {node.id !== activeId &&
-          !(activeItem && findItemDeep(activeItem.items, node.id)) &&
-          parentId && (
-            <DroppableBorders
-              nodeId={node.id}
-              parentId={parentId}
-              direction={direction}
-            />
-          )}
-      </Editable>
+        </EditableNodeView>
+        {parentId && (
+          <Indicators
+            nodeId={node.id}
+            parentId={parentId}
+            direction={direction}
+            color={elementDef?.color}
+          />
+        )}
+      </Draggable>
     </DroppableWrapper>
   );
 }

@@ -3,21 +3,26 @@
 import { useRef } from "react";
 import { createPortal } from "react-dom";
 import { useMounted } from "@/hooks/useMounted";
+import { useEditorStateContext } from "./context";
 
 import {
   SidebarProvider,
   SidebarTrigger,
   Sidebar,
   SidebarHeader,
+  SidebarContent,
+  SidebarGroup,
 } from "@/components/ui/sidebar";
+import { Config } from "./Config";
 
 type Props = {
   children?: React.ReactNode;
 };
 
-export function EditorLayout({ children }: Props) {
+export function Layout({ children }: Props) {
   const headerRef = useRef<HTMLDivElement>(null);
   const { mounted } = useMounted(headerRef);
+  const { focusedElementDef } = useEditorStateContext();
 
   return (
     <div className="flex">
@@ -43,8 +48,13 @@ export function EditorLayout({ children }: Props) {
           createPortal(<SidebarTrigger className="rotate-180" />, mounted)}
         <Sidebar side="right">
           <SidebarHeader>
-            <p>Right Sidebar</p>
+            {focusedElementDef ? focusedElementDef.label : "No selection"}
           </SidebarHeader>
+          <SidebarContent>
+            <SidebarGroup>
+              <Config />
+            </SidebarGroup>
+          </SidebarContent>
         </Sidebar>
       </SidebarProvider>
     </div>

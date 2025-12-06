@@ -1,25 +1,41 @@
 import { useDraggable } from "@dnd-kit/core";
-import type { NodeId } from "@/lib/core/node";
+import type { NodeId, Node } from "@/lib/core/node";
+import { useDndContext } from "@/lib/core/dnd/context";
+import { cn } from "@/lib/utils";
 
 type Props = React.ComponentProps<"div"> & {
-  nodeId: NodeId;
+  node: Node;
   disabled?: boolean;
+  parentId?: NodeId | null;
   children?: React.ReactNode;
 };
 
-export function Draggable({ nodeId, disabled, children, ...props }: Props) {
+export function Draggable({
+  node,
+  disabled,
+  parentId,
+  children,
+  ...props
+}: Props) {
   const { setNodeRef, attributes, listeners } = useDraggable({
-    id: nodeId,
+    id: node.id,
   });
 
+  const { activeId } = useDndContext();
+  const isDragged = node.id === (activeId as NodeId);
+
   if (disabled) {
-    return children;
+    return (
+      <div className={cn("relative", isDragged && "opacity-10")}>
+        {children}
+      </div>
+    );
   }
 
   return (
     <div
       ref={setNodeRef}
-      className="relative cursor-grab"
+      className={cn("relative cursor-grab", isDragged && "opacity-50")}
       {...attributes}
       {...listeners}
       {...props}

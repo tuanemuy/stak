@@ -1,3 +1,202 @@
+import type { ElementType } from "./element";
+
+export type CustomPropertyName = string & {
+  readonly __brand: "CustomPropertyName";
+};
+
+export function isCustomPropertyName(name: string): name is CustomPropertyName {
+  return name.startsWith("var(--");
+}
+
+export type CustomProperty = {
+  label: string;
+  name: CustomPropertyName;
+};
+
+type GenerateCustomPropertyArgs = {
+  label: string;
+  name: string;
+};
+export function generateCustomProperty({
+  label,
+  name,
+}: GenerateCustomPropertyArgs): CustomProperty {
+  if (!isCustomPropertyName(name)) {
+    throw new Error(`Invalid custom property name: ${name}`);
+  }
+
+  return { label, name };
+}
+
+export type CustomPropertiesMap = Partial<
+  Record<ElementType, CustomProperty[]>
+>;
+
+export const sampleCustomProperties: CustomPropertiesMap = {
+  color: [
+    generateCustomProperty({
+      label: "Transparent",
+      name: "var(--color-transparent)",
+    }),
+    generateCustomProperty({
+      label: "Background",
+      name: "var(--color-background)",
+    }),
+    generateCustomProperty({
+      label: "Foreground",
+      name: "var(--color-foreground)",
+    }),
+    generateCustomProperty({
+      label: "Primary",
+      name: "var(--color-primary)",
+    }),
+    generateCustomProperty({
+      label: "Primary Foreground",
+      name: "var(--color-primary-foreground)",
+    }),
+    generateCustomProperty({
+      label: "Secondary",
+      name: "var(--color-secondary)",
+    }),
+    generateCustomProperty({
+      label: "Secondary Foreground",
+      name: "var(--color-secondary-foreground)",
+    }),
+    generateCustomProperty({
+      label: "Accent",
+      name: "var(--color-accent)",
+    }),
+    generateCustomProperty({
+      label: "Accent Foreground",
+      name: "var(--color-accent-foreground)",
+    }),
+    generateCustomProperty({
+      label: "Muted",
+      name: "var(--color-muted)",
+    }),
+    generateCustomProperty({
+      label: "Muted Foreground",
+      name: "var(--color-muted-foreground)",
+    }),
+    generateCustomProperty({
+      label: "Destructive",
+      name: "var(--color-destructive)",
+    }),
+    generateCustomProperty({
+      label: "Destructive Foreground",
+      name: "var(--color-destructive-foreground)",
+    }),
+    generateCustomProperty({ label: "Border", name: "var(--color-border)" }),
+  ],
+  spacing: [
+    generateCustomProperty({ label: "0", name: "var(--spacing-0)" }),
+    generateCustomProperty({ label: "2xs", name: "var(--spacing-2xs)" }),
+    generateCustomProperty({ label: "xs", name: "var(--spacing-xs)" }),
+    generateCustomProperty({ label: "sm", name: "var(--spacing-sm)" }),
+    generateCustomProperty({ label: "md", name: "var(--spacing-md)" }),
+    generateCustomProperty({ label: "lg", name: "var(--spacing-lg)" }),
+    generateCustomProperty({ label: "xl", name: "var(--spacing-xl)" }),
+    generateCustomProperty({ label: "2xl", name: "var(--spacing-2xl)" }),
+    generateCustomProperty({ label: "3xl", name: "var(--spacing-3xl)" }),
+  ],
+  fontFamily: [
+    generateCustomProperty({ label: "Sans", name: "var(--font-sans)" }),
+    generateCustomProperty({ label: "Serif", name: "var(--font-serif)" }),
+    generateCustomProperty({ label: "Mono", name: "var(--font-mono)" }),
+  ],
+  fontSize: [
+    generateCustomProperty({ label: "xs", name: "var(--text-xs)" }),
+    generateCustomProperty({ label: "sm", name: "var(--text-sm)" }),
+    generateCustomProperty({ label: "md", name: "var(--text-md)" }),
+    generateCustomProperty({ label: "lg", name: "var(--text-lg)" }),
+    generateCustomProperty({ label: "xl", name: "var(--text-xl)" }),
+    generateCustomProperty({ label: "2xl", name: "var(--text-2xl)" }),
+    generateCustomProperty({ label: "3xl", name: "var(--text-3xl)" }),
+    generateCustomProperty({ label: "4xl", name: "var(--text-4xl)" }),
+    generateCustomProperty({ label: "5xl", name: "var(--text-5xl)" }),
+    generateCustomProperty({ label: "6xl", name: "var(--text-6xl)" }),
+    generateCustomProperty({ label: "7xl", name: "var(--text-7xl)" }),
+    generateCustomProperty({ label: "8xl", name: "var(--text-8xl)" }),
+    generateCustomProperty({ label: "9xl", name: "var(--text-9xl)" }),
+  ],
+  fontWeight: [
+    generateCustomProperty({ label: "Thin", name: "var(--font-weight-thin)" }),
+    generateCustomProperty({
+      label: "Extra Light",
+      name: "var(--font-weight-extralight)",
+    }),
+    generateCustomProperty({
+      label: "Light",
+      name: "var(--font-weight-light)",
+    }),
+    generateCustomProperty({
+      label: "Normal",
+      name: "var(--font-weight-normal)",
+    }),
+    generateCustomProperty({
+      label: "Medium",
+      name: "var(--font-weight-medium)",
+    }),
+    generateCustomProperty({
+      label: "Semi Bold",
+      name: "var(--font-weight-semibold)",
+    }),
+    generateCustomProperty({
+      label: "Bold",
+      name: "var(--font-weight-bold)",
+    }),
+    generateCustomProperty({
+      label: "Extra Bold",
+      name: "var(--font-weight-extrabold)",
+    }),
+    generateCustomProperty({
+      label: "Black",
+      name: "var(--font-weight-black)",
+    }),
+  ],
+  lineHeight: [
+    generateCustomProperty({ label: "Tight", name: "var(--leading-tighter)" }),
+    generateCustomProperty({ label: "Snug", name: "var(--leading-snug)" }),
+    generateCustomProperty({ label: "Normal", name: "var(--leading-normal)" }),
+    generateCustomProperty({
+      label: "Relaxed",
+      name: "var(--leading-relaxed)",
+    }),
+    generateCustomProperty({ label: "Loose", name: "var(--leading-loose)" }),
+  ],
+  letterSpacing: [
+    generateCustomProperty({
+      label: "Tighter",
+      name: "var(--tracking-tighter)",
+    }),
+    generateCustomProperty({ label: "Tight", name: "var(--tracking-tight)" }),
+    generateCustomProperty({
+      label: "Normal",
+      name: "var(--tracking-normal)",
+    }),
+    generateCustomProperty({ label: "Wide", name: "var(--tracking-wide)" }),
+    generateCustomProperty({ label: "Wider", name: "var(--tracking-wider)" }),
+    generateCustomProperty({ label: "Widest", name: "var(--tracking-widest)" }),
+  ],
+  borderRadius: [
+    generateCustomProperty({ label: "0", name: "var(--radius-0)" }),
+    generateCustomProperty({ label: "Small", name: "var(--radius-sm)" }),
+    generateCustomProperty({ label: "Medium", name: "var(--radius-md)" }),
+    generateCustomProperty({ label: "Large", name: "var(--radius-lg)" }),
+    generateCustomProperty({ label: "Full", name: "var(--radius-full)" }),
+  ],
+  boxShadow: [
+    generateCustomProperty({ label: "None", name: "var(--shadow-none)" }),
+    generateCustomProperty({ label: "2xs", name: "var(--shadow-2xs)" }),
+    generateCustomProperty({ label: "xs", name: "var(--shadow-xs)" }),
+    generateCustomProperty({ label: "sm", name: "var(--shadow-sm)" }),
+    generateCustomProperty({ label: "md", name: "var(--shadow-md)" }),
+    generateCustomProperty({ label: "lg", name: "var(--shadow-lg)" }),
+    generateCustomProperty({ label: "xl", name: "var(--shadow-xl)" }),
+    generateCustomProperty({ label: "2xl", name: "var(--shadow-2xl)" }),
+  ],
+};
+
 export const color = [
   {
     label: "Transparent",
@@ -61,7 +260,7 @@ export const spacing = [
   },
   {
     label: "2xs",
-    value: "var(--spacing-xs)",
+    value: "var(--spacing-2xs)",
   },
   {
     label: "xs",

@@ -1,3 +1,4 @@
+import { generateRenderKey } from "./renderer";
 import { render } from "./renderer/html";
 import type { Node } from "./node";
 
@@ -6,7 +7,7 @@ export function renderInIframe(
   customProperties: Record<string, string>,
   viewport?: string,
 ): string {
-  const renderedContent = render("app", node);
+  const renderedContent = render(generateRenderKey("app"), node);
 
   const document = `
 <!DOCTYPE html>

@@ -3,7 +3,8 @@ import type { IconNode } from "../../node";
 import type { IconName } from "../../element";
 import { getValue } from "../../value";
 import { type Screen, breakpoints } from "../../screen";
-import { type HTMLRenderer, printIf } from "./";
+import { printIf } from "../";
+import { type HTMLRenderer } from "./";
 
 export const iconRenderer: HTMLRenderer<IconNode> = (key, node) => {
   const { icon, size, color, offset, gridColumns, gridRows } =

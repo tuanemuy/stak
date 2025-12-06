@@ -16,7 +16,7 @@ export type MoveTarget = {
 };
 
 export type DndState = {
-  node: Node;
+  rootNode: Node;
   activeId: UniqueIdentifier | null;
   overId: UniqueIdentifier | null;
   flattenedNodes: FlattenedNode[];

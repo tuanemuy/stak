@@ -1,67 +1,64 @@
+import type * as z from "zod";
 import type { Node } from "@/lib/core/node";
+import { generateRenderKey } from "@/lib/core/renderer";
+import { parseProps, type ElementDef } from "@/lib/core/element";
 
-import { RootView } from "./RootView";
-import { BlockView } from "./BlockView";
-import { TextView } from "./TextView";
-import { IconView } from "./IconView";
+import { useEditorStateContext } from "../editor/context";
 
-type Props<T extends React.ElementType> = React.ComponentProps<T> & {
+type Props = React.PropsWithChildren<{
   node: Node;
-};
+}>;
 
-export function NodeView<T extends React.ElementType>({
+export function NodeView<T extends z.ZodType = z.ZodType>({
   node,
   children,
-  ref,
-}: Props<T>) {
-  switch (node.element?.name) {
-    case "root":
-      return (
-        <RootView ref={ref} node={node}>
-          {children}
-        </RootView>
-      );
-    case "block":
-      return (
-        <BlockView ref={ref} node={node}>
-          {children}
-        </BlockView>
-      );
-    case "text":
-      return <TextView ref={ref} node={node} />;
-    case "icon":
-      return <IconView ref={ref} node={node} />;
-    default:
-      return undefined;
+}: Props) {
+  const { elementDefs } = useEditorStateContext();
+  const maybeElementDef = elementDefs.get(node.element);
+
+  if (!maybeElementDef) {
+    return null;
   }
+
+  const elementDef = maybeElementDef as ElementDef<T>;
+  const View = elementDef.view;
+
+  const result = parseProps(node.props, elementDef);
+  if (result.isErr()) {
+    return null;
+  }
+
+  const props = result.value;
+
+  if (elementDef?.hasChildren) {
+    return (
+      <View renderKey={generateRenderKey(node.id)} props={props}>
+        {children}
+      </View>
+    );
+  }
+
+  return <View renderKey={generateRenderKey(node.id)} props={props} />;
 }
 
-export function NodeTreeView<T extends React.ElementType>({
-  node,
-  ref,
-}: Props<T>) {
-  switch (node.element?.name) {
-    case "root":
-      return (
-        <RootView ref={ref} node={node}>
-          {node.items.map((item: Node) => (
-            <NodeTreeView key={item.id} node={item} />
-          ))}
-        </RootView>
-      );
-    case "block":
-      return (
-        <BlockView ref={ref} node={node}>
-          {node.items.map((item: Node) => (
-            <NodeTreeView key={item.id} node={item} />
-          ))}
-        </BlockView>
-      );
-    case "text":
-      return <TextView ref={ref} node={node} />;
-    case "icon":
-      return <IconView ref={ref} node={node} />;
-    default:
-      return undefined;
+export function NodeTreeView({ node }: Props) {
+  const { elementDefs } = useEditorStateContext();
+  const elementDef = elementDefs.get(node.element);
+  const View = elementDef?.view;
+
+  if (!View) {
+    return null;
   }
+
+  if (elementDef.hasChildren) {
+    return (
+      <View renderKey={generateRenderKey(node.id)} props={node.props}>
+        {node.items.map((item: Node) => (
+          <NodeTreeView key={item.id} node={item} />
+        ))}
+      </View>
+    );
+  }
+
+  return <View renderKey={generateRenderKey(node.id)} props={node.props} />;
 }

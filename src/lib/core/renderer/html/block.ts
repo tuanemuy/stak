@@ -2,8 +2,8 @@ import type { HTMLRenderer } from "./";
 import type { BlockNode } from "../../node";
 import { getValue } from "../../value";
 import { type Screen, breakpoints } from "../../screen";
-import { generateRenderKey } from "../";
-import { printIf, render } from "./";
+import { generateRenderKey, printIf } from "../";
+import { render } from "./";
 
 export const blockRenderer: HTMLRenderer<BlockNode> = (key, node) => {
   const {

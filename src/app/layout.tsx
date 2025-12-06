@@ -5,12 +5,12 @@ import { Toaster } from "@/components/ui/sonner";
 import "@/styles/index.css";
 
 export const metadata: Metadata = {
-  title: "CC.jsonl",
-  description: "Browse and interact with your Claude Code chat sessions",
+  title: "HazyUp",
+  description: "",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "CC.jsonl",
+    title: "HazyUp",
   },
   manifest: "/manifest.json",
 };

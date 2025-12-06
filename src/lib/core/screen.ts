@@ -4,17 +4,17 @@ export const screenSchema = z.enum(["xs", "sm", "md", "lg", "xl"]);
 export type Screen = z.infer<typeof screenSchema>;
 export const screens = Object.values(screenSchema.enum);
 
-export const breakpoints: Partial<Record<Screen, number>> = {
-  sm: 480,
-  md: 768,
-  lg: 992,
-  xl: 1280,
-};
+export const breakpoints: Map<Screen, number> = new Map([
+  ["sm", 480],
+  ["md", 768],
+  ["lg", 992],
+  ["xl", 1280],
+]);
 
 export function getScreen(width: number): Screen {
   let screen = "xs";
 
-  for (const [key, value] of Object.entries(breakpoints)) {
+  for (const [key, value] of breakpoints.entries()) {
     if (width >= value) {
       screen = key;
     }

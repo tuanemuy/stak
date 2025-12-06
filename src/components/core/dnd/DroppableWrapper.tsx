@@ -4,13 +4,11 @@ import type { NodeId } from "@/lib/core/node";
 type Props = React.ComponentProps<"div"> & {
   nodeId: NodeId;
   disabled?: boolean;
-  focused?: boolean;
 };
 
 export function DroppableWrapper({
   nodeId,
   disabled,
-  focused,
   children,
   ...props
 }: Props) {
@@ -20,13 +18,7 @@ export function DroppableWrapper({
 
   if (!disabled) {
     return (
-      <div
-        ref={setNodeRef}
-        style={{
-          border: focused ? "1px dashed #555" : "none",
-        }}
-        {...props}
-      >
+      <div ref={setNodeRef} className="min-h-[2rem]" {...props}>
         {children}
       </div>
     );

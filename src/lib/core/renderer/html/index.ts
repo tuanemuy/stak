@@ -12,17 +12,6 @@ export type RenderResult = {
 
 export type HTMLRenderer<T extends Node> = Renderer<T, RenderResult>;
 
-export function printIf<T>(
-  condition: boolean,
-  value: T | undefined | null,
-  renderer: (value: T) => string,
-): string | undefined {
-  if (!condition || !value) {
-    return "";
-  }
-  return renderer(value);
-}
-
 export const render: HTMLRenderer<Node> = (key, node) => {
   const name = node.element.name;
   switch (name) {

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import {
-  closestCenter,
+  pointerWithin,
   PointerSensor,
   useSensor,
   useSensors,
@@ -25,9 +25,9 @@ import {
 } from "./";
 import type { DndState, MoveTarget } from "./";
 
-type UseDndArgs = {
+export type UseDndArgs = {
   initialNode: Node;
-  onUpdate?: (node: Node) => void;
+  onUpdate?: (rootNode: Node) => void;
 };
 
 export function useDnd({ initialNode, onUpdate }: UseDndArgs): DndState {
@@ -39,20 +39,20 @@ export function useDnd({ initialNode, onUpdate }: UseDndArgs): DndState {
       },
     }),
   );
-  const collisionDetection = closestCenter;
+  const collisionDetection = pointerWithin;
 
-  const [node, setNode] = useState<Node>(() => initialNode);
+  const [rootNode, setRootNode] = useState<Node>(() => initialNode);
   const [activeId, setActiveId] = useState<UniqueIdentifier | null>(null);
   const [overId, setOverId] = useState<UniqueIdentifier | null>(null);
   const [clonedNode, setClonedNode] = useState<Node | null>(null);
 
   const flattenedNodes = useMemo(() => {
-    const flattened = flattenNode(node);
+    const flattened = flattenNode(rootNode);
     return removeItemsOf(
       flattened,
       activeId !== null ? [activeId as NodeId] : [],
     );
-  }, [activeId, node]);
+  }, [activeId, rootNode]);
 
   const activeItem = activeId
     ? flattenedNodes.find(({ id }) => id === activeId) || null
@@ -68,22 +68,22 @@ export function useDnd({ initialNode, onUpdate }: UseDndArgs): DndState {
   const handleDragStart = ({ active: { id: activeId } }: DragStartEvent) => {
     resetState();
     setActiveId(activeId as NodeId);
-    setClonedNode(JSON.parse(JSON.stringify(node)));
+    setClonedNode(JSON.parse(JSON.stringify(rootNode)));
   };
 
   const handleDragMove = (_event: DragStartEvent) => {};
 
   const moveNode = (activeId: NodeId, moveTarget: MoveTarget) => {
     if (!moveTarget) {
-      return node;
+      return rootNode;
     }
 
     if (moveTarget.parentId === activeId) {
-      return node;
+      return rootNode;
     }
 
     const clonedNodes: FlattenedNode[] = JSON.parse(
-      JSON.stringify(flattenNode(node)),
+      JSON.stringify(flattenNode(rootNode)),
     );
 
     const targetIndex = clonedNodes.findIndex(
@@ -94,7 +94,7 @@ export function useDnd({ initialNode, onUpdate }: UseDndArgs): DndState {
     const activeTreeItem = clonedNodes[activeIndex];
 
     if (findItemDeep(activeTreeItem.items, moveTarget.parentId)) {
-      return node;
+      return rootNode;
     }
 
     clonedNodes[activeIndex] = {
@@ -132,13 +132,13 @@ export function useDnd({ initialNode, onUpdate }: UseDndArgs): DndState {
     resetState();
 
     const newNode = moveNode(active.id as NodeId, moveTarget);
-    setNode(newNode);
+    setRootNode(newNode);
 
     onUpdate?.(newNode);
   };
 
   const handleDragCancel = () => {
-    setNode(clonedNode || node);
+    setRootNode(clonedNode || rootNode);
     resetState();
   };
 
@@ -149,15 +149,15 @@ export function useDnd({ initialNode, onUpdate }: UseDndArgs): DndState {
   };
 
   const handleRemove = (id: UniqueIdentifier) => {
-    setNode((node) => {
-      const newNode = removeItem(node, id as NodeId);
+    setRootNode((rootNode) => {
+      const newNode = removeItem(rootNode, id as NodeId);
       onUpdate?.(newNode);
       return newNode;
     });
   };
 
   return {
-    node,
+    rootNode,
     activeId,
     overId,
     flattenedNodes,

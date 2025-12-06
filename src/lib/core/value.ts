@@ -1,45 +1,64 @@
-import { z } from "zod";
+import * as z from "zod";
 import { type Screen, screenSchema, getNextScreen } from "./screen";
 
-export function zStatic<T>(type: z.ZodType<T>) {
-  return type.optional();
+export function zStatic<T extends z.ZodType = z.ZodType>(
+  type: T,
+  defaultValue: z.infer<T>,
+) {
+  return type.optional().default(defaultValue);
 }
-export type StaticValue<T> = z.infer<ReturnType<typeof zStatic<T>>>;
+export type StaticValue<T = string> = T;
 
-export function zResponsive<T>(type: z.ZodType<T>) {
-  return z.partialRecord(screenSchema, type).optional();
+export function zResponsive<T extends z.ZodType = z.ZodType>(
+  type: T,
+  defaultValue: z.infer<T>,
+) {
+  return z.partialRecord(screenSchema, type).default({
+    xs: defaultValue,
+    sm: defaultValue,
+    md: defaultValue,
+    lg: defaultValue,
+    xl: defaultValue,
+  });
 }
-export type ResponsiveValue<T> = z.infer<ReturnType<typeof zResponsive<T>>>;
+export type ResponsiveValue<T = string> = Partial<Record<Screen, T>>;
 
-export type Value<T> = StaticValue<T> | ResponsiveValue<T>;
+export type Value<T = string> = StaticValue<T> | ResponsiveValue<T>;
 
-export function isStaticValue<T>(value: Value<T>): value is StaticValue<T> {
+export function isStaticValue<T = string>(
+  value: Value<T>,
+): value is StaticValue<T> {
   return typeof value !== "object";
 }
 
-export function isResponsiveValue<T>(
+export function isResponsiveValue<T = string>(
   value: Value<T>,
 ): value is ResponsiveValue<T> {
   return typeof value === "object";
 }
 
-export function getValue<T>(
-  responsive: ResponsiveValue<T>,
-  screen: Screen,
-): T | undefined {
+export function getValue<T = string>(
+  value: Value<T>,
+  screen: Screen = "xl",
+): T | null {
+  if (isStaticValue(value)) {
+    return value;
+  }
+
+  const responsive = value as ResponsiveValue<T>;
   return (
     getValueRecursive(responsive, screen, "positive") ||
     getValueRecursive(responsive, screen, "negative")
   );
 }
 
-export function getValueRecursive<T>(
+export function getValueRecursive<T = string>(
   responsive: ResponsiveValue<T>,
   screen: Screen,
   direction: "positive" | "negative" = "positive",
-): T | undefined {
+): T | null {
   if (!responsive) {
-    return undefined;
+    return null;
   }
 
   const value = responsive[screen];
@@ -50,8 +69,24 @@ export function getValueRecursive<T>(
   const nextScreen = getNextScreen(screen, direction);
 
   if (!nextScreen) {
-    return undefined;
+    return null;
   }
 
   return getValueRecursive(responsive, nextScreen, direction);
+}
+
+export function setValue<T = string>(
+  value: Value<T>,
+  screen: Screen,
+  newValue: T,
+): Value<T> {
+  if (isStaticValue(value)) {
+    return newValue;
+  }
+
+  const responsive = value as ResponsiveValue<T>;
+  return {
+    ...responsive,
+    [screen]: newValue,
+  };
 }
